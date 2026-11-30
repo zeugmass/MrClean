@@ -630,7 +630,7 @@ $global:DetectedGpuVendors = $null
 # AppVersion: Mevcut programin SemVer numarasi. Her release'de elle artirilir + GitHub'a tag olarak push edilir.
 # GitHub Actions tag'i alir, PS2EXE ile EXE compile eder, Release olusturur, SHA256SUMS yazar.
 # Program acilis kontrolu bu sayiyi GitHub'taki en son release tag'i ile karsilastirir.
-$global:AppVersion = "2.0.6"
+$global:AppVersion = "2.0.7"
 
 # v1.3.0: Windows surum bilgisi — Tweaks sekmesi uyumluluk filtresi (tweak.MinBuild / tweak.MaxBuild) ve
 # ust bilgi bandi icin. 24H2=26100, 25H2=26200, 26H2=26300 (ortak servis dali, eKB ile surum degisir).
@@ -847,7 +847,8 @@ $global:Strings = @{
         cr_sub='Olay günlüğü ve log/dump dosyalarını tarar; aynı çökmeleri gruplar'; cr_logs='Log/dump bul'; cr_scan='Tara'; cr_scanning='İnceleniyor...'; cr_logscanning='Taranıyor...'; cr_bb_title='Kara kutu (çökme kaydı)'; cr_bb_checking='Durum kontrol ediliyor...'; cr_bb_enable='Kara kutuyu aç'; cr_bb_disable='Devre dışı bırak'; cr_bb_ok='Açık — WER servisi, mavi ekran dökümü ve uygulama .dmp toplama etkin. Bundan sonraki çökmeler kaydedilir.'; cr_bb_missing='Eksik: {0}. Uygulama .dmp toplama Windows''ta varsayılan olarak kapalıdır; açarsanız bundan sonraki çökmelerde .dmp toplanır. Mevcut dosyalar için Tara yeterli olabilir.'; cr_bb_r_wer='WER servisi devre dışı'; cr_bb_r_bsod='mavi ekran dökümü kapalı'; cr_bb_r_dmp='uygulama .dmp toplama kapalı'; cr_t1h='1 sa'; cr_t4h='4 sa'; cr_t24h='24 sa'; cr_t3d='3 gün'; cr_t7d='7 gün'; cr_search_ph='Tür, modül veya dosya ara... (ör. ntdll, .dmp)'; cr_empty='Henüz tarama yok. Süreyi seçip Tara''ya basın.'; cr_empty_none='Bu aramayla eşleşen kayıt yok'; cr_count='{0} kayıt'; cr_count_f='{0} / {1} kayıt'; cr_copy='Ayrıntıyı kopyala'; cr_search_web='İnternette ara'; cr_open_file='Dosya konumunu aç'; cr_pick='Listeden bir kayıt seçin';
         cr_k_app='Uygulama çökmesi'; cr_k_hang='Uygulama donması'; cr_k_bsod='Mavi ekran'; cr_k_power='Beklenmeyen kapanma'; cr_k_thermal='Aşırı ısınma'; cr_k_gpu='Ekran kartı sürücüsü'; cr_k_ea='EA Anti-Cheat / Desktop'; cr_k_wmi='Güvenilirlik kaydı'; cr_d_app='{0} çöktü. Hatalı modül: {1}.'; cr_d_code='Özel durum kodu {0}: {1}.'; cr_d_dump='Bellek dökümü bulundu.'; cr_h_self='Sık görülen nedenler: programın kendi hatası veya bozuk kurulum. Güncelleme ve (oyunda) dosya bütünlüğü kontrolü denenebilir.'; cr_h_dx='Grafik katmanında (DirectX / ekran kartı sürücüsü) çöktü. Sürücüyü temiz kurun (DDU); GPU hız aşırtması varsa geri alın.'; cr_h_vc='Visual C++ çalışma zamanı kitaplığında çöktü. Program dosyaları eksik ya da bozuk olabilir; dosya bütünlüğünü doğrulayın, VC++ Redistributable paketini onarın.'; cr_h_sys='Windows sistem kitaplığında ({0}) çöktü. Bu tek başına sistem hatası anlamına gelmez; programın kendi hatası da çoğunlukla burada görünür.'; cr_h_other='Çökmeye {0} modülü yol açtı. Modülün hangi programa ait olduğunu aratarak sorumluyu bulabilirsiniz.'; cr_h_mem='Desen: bu sürede {0} farklı program Windows sistem kitaplıklarında çöktü. Bu, RAM/CPU kararsızlığına (XMP/EXPO, hız aşırtma, düşük voltaj) işaret edebilir. Denemek için BIOS''ta XMP/EXPO''yu kapatın; çökmeler sürerse TestMem5 ya da OCCT ile bellek ve işlemci testi yapın.'; cr_ex_av='erişim ihlali (çoğunlukla yazılım hatası)'; cr_ex_ff='yığın koruması / hızlı sonlandırma'; cr_ex_heap='bellek yığını (heap) bozulması'; cr_ex_ill='geçersiz işlemci komutu'; cr_ex_so='yığın taşması (stack overflow)'; cr_ex_net='.NET özel durumu'; cr_ex_bp='kesme noktası (breakpoint)'; cr_ex_dll='DLL başlatılamadı'; cr_ex_unknown='tanımsız kod'; cr_d_hang='{0} yanıt vermeyi durdurdu ve kapatıldı. Genelde aşırı CPU/disk yükünden ya da programın içindeki bir kilitlenmeden kaynaklanır.'; cr_d_bsod='Mavi ekran, durdurma kodu {0}. Kodu aratarak olası sürücü ya da donanım nedenini bulabilirsiniz; küçük döküm C:\Windows\Minidump içinde olur.'; cr_d_power='Sistem düzgün kapatılmadan yeniden başladı; mavi ekran kodu yok. Olası nedenler: elektrik kesintisi, reset ya da güç tuşu, tam donma veya güç kaynağı (PSU) sorunu.'; cr_d_6008='Önceki kapanış beklenmedikti. Elektrik kesintisi ya da reset/güç tuşu olabilir.'; cr_d_thermal='Sistem kritik sıcaklık nedeniyle kapatıldı. İşlemci ve ekran kartı soğutmasını (fanlar, termal macun, toz) kontrol edin.'; cr_d_tdr='Ekran kartı sürücüsü yanıt vermeyi kesti ve sıfırlandı (TDR). Hız aşırtma, düşük voltaj ya da sürücü sorunu olabilir.'; cr_d_gpudrv='Ekran kartı sürücüsü ({0}) hata kaydı yazdı. Sürücüyü güncelleyin ya da temiz kurun; hız aşırtma varsa geri alın.'; cr_d_ea='EA bileşeni hata/sonlandırma kaydı: {0}. EA Anti-Cheat oyunu sessizce kapatıyor olabilir (bu durumda Windows hata raporu oluşmaz).'; cr_d_wmi='Windows Güvenilirlik İzleyicisi kaydı: {0}'; cr_none_events='Seçilen sürede olay günlüğünde çökme kaydı yok. Oyun hiç hata vermeden anında kapanıyorsa Windows kayıt yazamamış olabilir; bu durumda log aramak yerine kararlılık testi gerekir. İlk adım: BIOS''ta XMP/EXPO''yu kapatıp deneyin; sürerse TestMem5, MemTest86 ya da OCCT ile bellek ve işlemci testi yapın.'; cr_f_dump='Dump'; cr_f_bsod='Mavi ekran dökümü'; cr_f_wer='WER raporu'; cr_f_ealog='EA logu'; cr_f_riot='Riot logu'; cr_f_ac='Anti-Cheat'; cr_f_game='Oyun logu'; cr_f_log='Log'; cr_l_crashdumps='Windows çökme dökümü'; cr_l_minidump='Mavi ekran dökümü'; cr_l_tempdump='Geçici dump'; cr_l_wer='Windows hata raporu'; cr_l_werq='Windows hata raporu (kuyruk)'; cr_l_ea='EA / Battlefield logu'; cr_l_eaapp='EA uygulama logu'; cr_l_riot='Riot / Vanguard logu'; cr_l_riot2='Riot logu'; cr_l_be='BattlEye logu'; cr_l_eac='EasyAntiCheat logu'; cr_l_mygames='Oyun logu (My Games)'; cr_l_templog='Geçici log'; cr_bb_r_log='mavi ekran olay kaydı kapalı'; cr_bb_basic='Temel kayıt açık (WER servisi, mavi ekran dökümü ve olay kaydı). Uygulama .dmp toplama kapalı; bu Windows varsayılanıdır. Açarsanız bundan sonraki uygulama çökmelerinde küçük .dmp dosyası toplanır.'
         cr_chip_app='Uygulama'; cr_chip_hang='Donma'; cr_chip_gpu='Ekran kartı'; cr_chip_bsod='Sistem'; cr_chip_file='Dosyalar'; cr_times='{0} kez'; cr_lbl_facts='KAYIT'; cr_lbl_maybe='SIK GÖRÜLEN NEDENLER'; cr_h_own='Çöken modül programın kendi klasöründe ({0}). Sık görülen neden: program hatası veya bozuk dosya.'; cr_d_path='Yol: {0}'; cr_d_repeat='Bu kayıt {0} kez görüldü (son: {1}).'; cr_copied='Ayrıntı panoya kopyalandı.'; cr_bb_confirm='Kara kutu açılınca WER servisi başlar; mavi ekran dökümü kapalıysa Windows varsayılanı (otomatik) açılır ve olay kaydı yazılır; uygulama çökmelerinde küçük .dmp toplanır (en fazla 10 dosya, kullanıcı CrashDumps klasörü). Otomatik yeniden başlatmaya dokunulmaz. Devam edilsin mi?'
-        to_sub='Tanılama ve yardımcı araçlar — tweak etkisini ölç, sistemi izle, geçmişi yönet'; to_grp_measure='ÖLÇÜM VE TEST'; to_grp_system='SİSTEM VE GEÇMİŞ'; to_bench='Benchmark'; to_bench_d='Tweak öncesi ve sonrası ölçüm al, karşılaştır: timer, ping, DNS, DPC, RAM'; to_timer='Timer testi'; to_timer_d='Timer çözünürlüğünü canlı test et; otomatik ince ayar ve stres testi'; to_net='Ağ kalite testi'; to_net_d='Gerçek hız ve yük altında gecikme (bufferbloat); hattına göre öneriler'; to_audio='Otomatik ses (EQ)'; to_audio_d='Equalizer APO kurulumu, aygıt algılama, kulaklık profili (AutoEq), oyun modu'; to_defender='Defender istisnaları'; to_defender_d='Oyun klasörlerini Defender taramasından hariç tut; mağazalar otomatik bulunur'; to_activity='Aktivite geçmişi'; to_activity_d='Uygula / geri al geçmişi — son 100 işlem, tek tek veya toplu geri alma'; to_drivers='Sürücü Yedeği'; to_drivers_d='Kurulu sürücüleri bir klasöre dışa aktarır (DISM); format sonrası geri yüklemek için'
+        to_sub='Tanılama ve yardımcı araçlar — tweak etkisini ölç, sistemi izle, geçmişi yönet'; to_grp_measure='ÖLÇÜM VE TEST'; to_grp_system='SİSTEM VE GEÇMİŞ'; to_bench='Benchmark'; to_bench_d='Tweak öncesi ve sonrası ölçüm al, karşılaştır: timer, ping, DNS, DPC, RAM'; to_timer='Timer testi'; to_timer_d='Timer çözünürlüğünü canlı test et; otomatik ince ayar ve stres testi'; to_net='Ağ kalite testi'; to_net_d='Gerçek hız ve yük altında gecikme (bufferbloat); hattına göre öneriler'; to_audio='Otomatik ses (EQ)'; to_audio_d='Equalizer APO kurulumu, aygıt algılama, kulaklık profili (AutoEq), oyun modu'; to_defender='Defender istisnaları'; to_defender_d='Oyun klasörlerini Defender taramasından hariç tut; mağazalar otomatik bulunur'; to_activity='Aktivite geçmişi'; to_activity_d='Uygula / geri al geçmişi — son 100 işlem, tek tek veya toplu geri alma'; to_drivers='Sürücü Yedeği'; to_drivers_d='Kurulu sürücüleri bir klasöre dışa aktarır (DISM); format sonrası geri yüklemek için'; to_diag='Tanı Raporu'; to_diag_d='Bir sorun olduğunda tarar, olası nedenleri ve ilgili tweak''leri gösterir; paylaşılabilir rapor dosyası hazırlar'
+        dr_sub='Yaşadığınız sorunu seçin. MrClean bilgisayarı yalnız okuyarak tarar, olası nedenleri listeler ve masaüstüne bir rapor dosyası kaydeder. Hiçbir şey otomatik gönderilmez.'; dr_q1='1. SORUN NE?'; dr_t_boot='Açılış / siyah ekran'; dr_t_clip='Kopyala-yapıştır / ekran alıntısı'; dr_t_sound='Ses (sonra)'; dr_t_net='İnternet / ağ (sonra)'; dr_t_game='Oyun / takılma (sonra)'; dr_t_other='Diğer'; dr_since='Sorun ilk ne zaman başladı? (isteğe bağlı, gg.aa.yyyy)'; dr_q2='2. RAPORDA OLACAKLAR'; dr_inc_sys='Sistem: Windows sürümü, işlemci, ekran kartı, anakart, sürücüler'; dr_inc_mc='MrClean: sürüm, uygulanan tweak''ler (tarihiyle), etkin görünmeyenler, işlem geçmişi'; dr_inc_ev='Windows olayları (son 14 gün): beklenmeyen kapanma, mavi ekran, sürücü çökmesi, Update hataları'; dr_inc_sp='Seçilen soruna özel denetimler'; dr_mask='Kullanıcı adı, bilgisayar adı ve IP adresleri maskelenir'; dr_start='Taramayı başlat'; dr_time='Yalnız okur, hiçbir ayarı değiştirmez'; dr_q3='3. SONUÇ'; dr_open='Klasörü aç'; dr_read='Raporu oku'; dr_copy='Özeti panoya kopyala'; dr_undo='Bu tweak''i geri al'
         rp_sub='Seçtiğiniz onarımlar Başlat ile sırayla çalışır · ilerleme işlem kayıtlarında görünür'; rp_col_item='ONARIM'; rp_col_note='NOT'; rp_quick='TEK TIKLA ONARIM'; rp_fixupdate='Windows Update onar'; rp_fixupdate_d='Update servislerini ve önbelleğini sıfırlar'; rp_resetnet='Ağ ayarlarını sıfırla'; rp_resetnet_d='TCP/IP, WinSock ve DNS sıfırlanır; sürücülere dokunmaz'; rp_fixamd='AMD yonga seti onar'; rp_fixamd_d='Bozuk AMD yükleyici kayıtlarını yedekleyip temizler'; rp_none='Henüz onarım seçilmedi'; rp_warn='Dikkat: {0}'
         cl_sub_none='Henüz analiz yapılmadı — boyutları görmek için Analiz et''e basın'; cl_sub='Son analiz {0} · {1} öğe ölçüldü'; cl_sub_after='Temizlik yapıldı {0} · boyutlar için yeniden analiz edin'; cl_search_ph='Öğe ara...'; cl_select_all='Tümünü seç'; cl_unselect='Seçimi kaldır'; cl_chip_privacy='Gizlilik izleri'; cl_col_item='ÖĞE'; cl_col_size='BOYUT'; cl_selected='SEÇİLİ'; cl_selected_sub='{0} öğe seçili · {1} dosya'; cl_unmeasured='{0} seçili öğe henüz ölçülmedi'; cl_by_cat='KATEGORİYE GÖRE'; cl_history='SON TEMİZLİKLER'; cl_history_none='Henüz kayıt yok'; cl_method='SİLME YÖNTEMİ'; cl_m_fast='Hızlı'; cl_m_zero='Sıfırla'; cl_m_random='Rastgele'; cl_items='{0} öğe'; cl_reg='{0} kayıt'; cl_age_now='az önce'; cl_age_min='{0} dk önce'; cl_age_hour='{0} sa önce'; cl_age_day='{0} gün önce'; cl_today='Bugün'; cl_files='{0} dosya'
         nav_grp_general  = 'GENEL'
@@ -974,7 +975,8 @@ $global:Strings = @{
         cr_sub='Scans the event log and log/dump files; groups repeated crashes'; cr_logs='Find log/dump'; cr_scan='Scan'; cr_scanning='Analyzing...'; cr_logscanning='Scanning...'; cr_bb_title='Black box (crash recording)'; cr_bb_checking='Checking status...'; cr_bb_enable='Turn on black box'; cr_bb_disable='Turn off'; cr_bb_ok='On — WER service, blue screen dump and app .dmp collection are enabled. Future crashes will be recorded.'; cr_bb_missing='Missing: {0}. App .dmp collection is off by default in Windows; if you turn it on, future crashes produce a .dmp. For existing files, Scan may be enough.'; cr_bb_r_wer='WER service disabled'; cr_bb_r_bsod='blue screen dump off'; cr_bb_r_dmp='app .dmp collection off'; cr_t1h='1 h'; cr_t4h='4 h'; cr_t24h='24 h'; cr_t3d='3 days'; cr_t7d='7 days'; cr_search_ph='Search type, module or file... (e.g. ntdll, .dmp)'; cr_empty='No scan yet. Pick a time range, then press Scan.'; cr_empty_none='No records match this search'; cr_count='{0} records'; cr_count_f='{0} / {1} records'; cr_copy='Copy details'; cr_search_web='Search the web'; cr_open_file='Open file location'; cr_pick='Select a record from the list';
         cr_k_app='App crash'; cr_k_hang='App hang'; cr_k_bsod='Blue screen'; cr_k_power='Unexpected shutdown'; cr_k_thermal='Overheating'; cr_k_gpu='Graphics driver'; cr_k_ea='EA Anti-Cheat / Desktop'; cr_k_wmi='Reliability record'; cr_d_app='{0} crashed. Faulting module: {1}.'; cr_d_code='Exception code {0}: {1}.'; cr_d_dump='Memory dump found.'; cr_h_self='Common possibilities: a bug in the program or a broken install. Try updates, and for a game verify file integrity.'; cr_h_dx='Crashed in the graphics layer (DirectX / GPU driver). Clean-install the driver (DDU); undo any GPU overclock.'; cr_h_vc='Crashed in the Visual C++ runtime library. Program files may be missing or corrupt; verify file integrity and repair the VC++ Redistributable.'; cr_h_sys='Crashed in a Windows system library ({0}). This alone does not mean a system fault; the program''s own bugs usually surface here too.'; cr_h_other='The {0} module caused the crash. Search the module name to find which program it belongs to.'; cr_h_mem='Pattern: {0} different programs crashed in Windows system libraries in this period. This can point to RAM/CPU instability (XMP/EXPO, overclock, undervolt). To test, disable XMP/EXPO in BIOS; if crashes continue, run a memory and CPU test with TestMem5 or OCCT.'; cr_ex_av='access violation (usually a software bug)'; cr_ex_ff='stack buffer overrun / fail-fast'; cr_ex_heap='heap corruption'; cr_ex_ill='illegal CPU instruction'; cr_ex_so='stack overflow'; cr_ex_net='.NET exception'; cr_ex_bp='breakpoint'; cr_ex_dll='DLL initialization failed'; cr_ex_unknown='unknown code'; cr_d_hang='{0} stopped responding and was closed. Usually caused by heavy CPU/disk load or a deadlock inside the program.'; cr_d_bsod='Blue screen, stop code {0}. Search the code to find the likely driver or hardware cause; the minidump is in C:\Windows\Minidump.'; cr_d_power='The system restarted without shutting down cleanly; no blue screen code. Possible causes: power loss, reset or power button, a hard freeze, or a power supply (PSU) problem.'; cr_d_6008='The previous shutdown was unexpected. Possibly a power loss or the reset/power button.'; cr_d_thermal='The system shut down due to critical temperature. Check CPU and GPU cooling (fans, thermal paste, dust).'; cr_d_tdr='The graphics driver stopped responding and was reset (TDR). Possibly an overclock, undervolt or driver problem.'; cr_d_gpudrv='The graphics driver ({0}) logged an error. Update or clean-install the driver; undo any overclock.'; cr_d_ea='EA component error/termination log: {0}. EA Anti-Cheat may be closing the game silently (no Windows error report is created).'; cr_d_wmi='Windows Reliability Monitor record: {0}'; cr_none_events='No crash records in the event log for this period. If a game closes instantly without any error, Windows may not have had time to log it; then a stability test is needed rather than log searching. First step: disable XMP/EXPO in BIOS and try again; if it continues, test memory and CPU with TestMem5, MemTest86 or OCCT.'; cr_f_dump='Dump'; cr_f_bsod='Blue screen dump'; cr_f_wer='WER report'; cr_f_ealog='EA log'; cr_f_riot='Riot log'; cr_f_ac='Anti-Cheat'; cr_f_game='Game log'; cr_f_log='Log'; cr_l_crashdumps='Windows crash dump'; cr_l_minidump='Blue screen dump'; cr_l_tempdump='Temporary dump'; cr_l_wer='Windows error report'; cr_l_werq='Windows error report (queue)'; cr_l_ea='EA / Battlefield log'; cr_l_eaapp='EA app log'; cr_l_riot='Riot / Vanguard log'; cr_l_riot2='Riot log'; cr_l_be='BattlEye log'; cr_l_eac='EasyAntiCheat log'; cr_l_mygames='Game log (My Games)'; cr_l_templog='Temporary log'; cr_bb_r_log='blue screen event logging off'; cr_bb_basic='Basic recording is on (WER service, blue screen dump and event logging). App .dmp collection is off, which is the Windows default. If you turn it on, future app crashes will produce a small .dmp file.'
         cr_chip_app='App'; cr_chip_hang='Hang'; cr_chip_gpu='Graphics'; cr_chip_bsod='System'; cr_chip_file='Files'; cr_times='{0}×'; cr_lbl_facts='RECORD'; cr_lbl_maybe='COMMON POSSIBILITIES'; cr_h_own='The faulting module is in the program folder ({0}). Common cause: a program bug or a corrupt file.'; cr_d_path='Path: {0}'; cr_d_repeat='Seen {0} times (latest: {1}).'; cr_copied='Details copied to the clipboard.'; cr_bb_confirm='Turning on the black box starts the WER service, turns on an automatic blue-screen dump if dumps are off, writes the event log, and collects small .dmp files on app crashes (up to 10, in the user CrashDumps folder). Auto-reboot is left unchanged. Continue?'
-        to_sub='Diagnostics and utilities — measure tweak impact, monitor the system, manage history'; to_grp_measure='MEASURE AND TEST'; to_grp_system='SYSTEM AND HISTORY'; to_bench='Benchmark'; to_bench_d='Take before/after snapshots and compare: timer, ping, DNS, DPC, RAM'; to_timer='Timer test'; to_timer_d='Live timer resolution test; auto-tune and stress bench'; to_net='Network quality test'; to_net_d='Real speed and latency under load (bufferbloat); advice for your line'; to_audio='Auto audio (EQ)'; to_audio_d='Equalizer APO setup, device detection, headphone profile (AutoEq), game mode'; to_defender='Defender exclusions'; to_defender_d='Exclude game folders from Defender scans; stores detected automatically'; to_activity='Activity history'; to_activity_d='Apply / undo history — last 100 actions, undo one or all'; to_drivers='Driver Backup'; to_drivers_d='Exports installed drivers to a folder (DISM); to restore after a clean install'
+        to_sub='Diagnostics and utilities — measure tweak impact, monitor the system, manage history'; to_grp_measure='MEASURE AND TEST'; to_grp_system='SYSTEM AND HISTORY'; to_bench='Benchmark'; to_bench_d='Take before/after snapshots and compare: timer, ping, DNS, DPC, RAM'; to_timer='Timer test'; to_timer_d='Live timer resolution test; auto-tune and stress bench'; to_net='Network quality test'; to_net_d='Real speed and latency under load (bufferbloat); advice for your line'; to_audio='Auto audio (EQ)'; to_audio_d='Equalizer APO setup, device detection, headphone profile (AutoEq), game mode'; to_defender='Defender exclusions'; to_defender_d='Exclude game folders from Defender scans; stores detected automatically'; to_activity='Activity history'; to_activity_d='Apply / undo history — last 100 actions, undo one or all'; to_drivers='Driver Backup'; to_drivers_d='Exports installed drivers to a folder (DISM); to restore after a clean install'; to_diag='Diagnostic Report'; to_diag_d='When something breaks: scans, shows likely causes and related tweaks, saves a shareable report file'
+        dr_sub='Pick the problem you have. MrClean scans read-only, lists likely causes and saves a report file to the Desktop. Nothing is sent automatically.'; dr_q1='1. WHAT IS WRONG?'; dr_t_boot='Startup / black screen'; dr_t_clip='Copy-paste / screen snip'; dr_t_sound='Sound (later)'; dr_t_net='Internet / network (later)'; dr_t_game='Games / stutter (later)'; dr_t_other='Other'; dr_since='When did it start? (optional, dd.mm.yyyy)'; dr_q2='2. IN THE REPORT'; dr_inc_sys='System: Windows version, CPU, GPU, motherboard, drivers'; dr_inc_mc='MrClean: version, applied tweaks (with dates), ones that look inactive, history'; dr_inc_ev='Windows events (last 14 days): unexpected shutdowns, blue screens, driver crashes, Update errors'; dr_inc_sp='Checks for the selected problem'; dr_mask='User name, computer name and IP addresses are masked'; dr_start='Start scan'; dr_time='Read-only, changes nothing'; dr_q3='3. RESULT'; dr_open='Open folder'; dr_read='Read report'; dr_copy='Copy summary'; dr_undo='Undo this tweak'
         rp_sub='Selected repairs run in order when you press Start · progress appears in the activity log'; rp_col_item='REPAIR'; rp_col_note='NOTE'; rp_quick='ONE-CLICK REPAIRS'; rp_fixupdate='Repair Windows Update'; rp_fixupdate_d='Resets Update services and cache'; rp_resetnet='Reset network settings'; rp_resetnet_d='Resets TCP/IP, WinSock and DNS; drivers untouched'; rp_fixamd='Repair AMD chipset'; rp_fixamd_d='Backs up and removes broken AMD installer records'; rp_none='No repairs selected'; rp_warn='Caution: {0}'
         cl_sub_none='Not analyzed yet — press Analyze to see sizes'; cl_sub='Last analysis {0} · {1} items measured'; cl_sub_after='Cleaned {0} · analyze again to see sizes'; cl_search_ph='Search items...'; cl_select_all='Select all'; cl_unselect='Clear selection'; cl_chip_privacy='Privacy traces'; cl_col_item='ITEM'; cl_col_size='SIZE'; cl_selected='SELECTED'; cl_selected_sub='{0} items selected · {1} files'; cl_unmeasured='{0} selected items not measured yet'; cl_by_cat='BY CATEGORY'; cl_history='RECENT CLEANUPS'; cl_history_none='No records yet'; cl_method='DELETION METHOD'; cl_m_fast='Fast'; cl_m_zero='Zero fill'; cl_m_random='Random'; cl_items='{0} items'; cl_reg='{0} keys'; cl_age_now='just now'; cl_age_min='{0} min ago'; cl_age_hour='{0} h ago'; cl_age_day='{0} days ago'; cl_today='Today'; cl_files='{0} files'
         nav_grp_general  = 'GENERAL'
@@ -1101,7 +1103,8 @@ $global:Strings = @{
         cr_sub='Analyse le journal d''événements et les fichiers log/dump ; regroupe les plantages répétés'; cr_logs='Trouver log/dump'; cr_scan='Analyser'; cr_scanning='Analyse...'; cr_logscanning='Recherche...'; cr_bb_title='Boîte noire (enregistrement des plantages)'; cr_bb_checking='Vérification...'; cr_bb_enable='Activer la boîte noire'; cr_bb_disable='Désactiver'; cr_bb_ok='Active — service WER, vidage écran bleu et collecte .dmp des applications activés. Les prochains plantages seront enregistrés.'; cr_bb_missing='Manquant : {0}. La collecte .dmp des applications est désactivée par défaut dans Windows ; si vous l''activez, les prochains plantages produiront un .dmp. Pour les fichiers existants, Analyser peut suffire.'; cr_bb_r_wer='service WER désactivé'; cr_bb_r_bsod='vidage écran bleu désactivé'; cr_bb_r_dmp='collecte .dmp des applications désactivée'; cr_t1h='1 h'; cr_t4h='4 h'; cr_t24h='24 h'; cr_t3d='3 jours'; cr_t7d='7 jours'; cr_search_ph='Rechercher type, module ou fichier... (ex. ntdll, .dmp)'; cr_empty='Aucune analyse. Choisissez une période, puis Analyser.'; cr_empty_none='Aucun enregistrement ne correspond'; cr_count='{0} enregistrements'; cr_count_f='{0} / {1} enregistrements'; cr_copy='Copier les détails'; cr_search_web='Rechercher sur le web'; cr_open_file='Ouvrir l''emplacement'; cr_pick='Sélectionnez un enregistrement';
         cr_k_app='Plantage d''application'; cr_k_hang='Application figée'; cr_k_bsod='Écran bleu'; cr_k_power='Arrêt inattendu'; cr_k_thermal='Surchauffe'; cr_k_gpu='Pilote graphique'; cr_k_ea='EA Anti-Cheat / Desktop'; cr_k_wmi='Enregistrement de fiabilité'; cr_d_app='{0} a planté. Module en cause : {1}.'; cr_d_code='Code d''exception {0} : {1}.'; cr_d_dump='Vidage mémoire trouvé.'; cr_h_self='Causes fréquentes : bogue du programme ou installation endommagée. Essayez les mises à jour ; pour un jeu, vérifiez l''intégrité.'; cr_h_dx='Plantage dans la couche graphique (DirectX / pilote GPU). Réinstallez proprement le pilote (DDU) ; annulez tout overclock GPU.'; cr_h_vc='Plantage dans la bibliothèque d''exécution Visual C++. Des fichiers peuvent manquer ou être corrompus ; vérifiez l''intégrité et réparez le VC++ Redistributable.'; cr_h_sys='Plantage dans une bibliothèque système Windows ({0}). Cela ne signifie pas à lui seul une panne système ; les bugs du programme apparaissent souvent ici aussi.'; cr_h_other='Le module {0} a causé le plantage. Recherchez son nom pour savoir à quel programme il appartient.'; cr_h_mem='Motif : {0} programmes différents ont planté dans des bibliothèques système Windows sur cette période. Cela peut indiquer une instabilité RAM/CPU (XMP/EXPO, overclock, sous-tension). Pour tester, désactivez XMP/EXPO dans le BIOS ; si les plantages continuent, testez la mémoire et le processeur avec TestMem5 ou OCCT.'; cr_ex_av='violation d''accès (généralement un bug logiciel)'; cr_ex_ff='dépassement de pile protégé / arrêt rapide'; cr_ex_heap='corruption du tas'; cr_ex_ill='instruction processeur illégale'; cr_ex_so='dépassement de pile (stack overflow)'; cr_ex_net='exception .NET'; cr_ex_bp='point d''arrêt'; cr_ex_dll='échec d''initialisation de DLL'; cr_ex_unknown='code inconnu'; cr_d_hang='{0} ne répondait plus et a été fermé. Souvent dû à une forte charge CPU/disque ou à un blocage interne du programme.'; cr_d_bsod='Écran bleu, code d''arrêt {0}. Recherchez le code pour trouver la cause probable (pilote ou matériel) ; le minidump se trouve dans C:\Windows\Minidump.'; cr_d_power='Le système a redémarré sans arrêt propre ; pas de code d''écran bleu. Causes possibles : coupure de courant, bouton reset ou marche, blocage complet ou problème d''alimentation (PSU).'; cr_d_6008='L''arrêt précédent était inattendu. Peut-être une coupure de courant ou le bouton reset/marche.'; cr_d_thermal='Le système s''est arrêté à cause d''une température critique. Vérifiez le refroidissement CPU et GPU (ventilateurs, pâte thermique, poussière).'; cr_d_tdr='Le pilote graphique a cessé de répondre et a été réinitialisé (TDR). Possiblement un overclock, une sous-tension ou un problème de pilote.'; cr_d_gpudrv='Le pilote graphique ({0}) a enregistré une erreur. Mettez à jour ou réinstallez proprement le pilote ; annulez tout overclock.'; cr_d_ea='Journal d''erreur/arrêt d''un composant EA : {0}. EA Anti-Cheat ferme peut-être le jeu silencieusement (aucun rapport d''erreur Windows n''est créé).'; cr_d_wmi='Enregistrement de l''Analyseur de fiabilité Windows : {0}'; cr_none_events='Aucun plantage dans le journal d''événements sur cette période. Si un jeu se ferme instantanément sans erreur, Windows n''a peut-être pas eu le temps de l''enregistrer ; il faut alors un test de stabilité plutôt qu''une recherche de journaux. Première étape : désactivez XMP/EXPO dans le BIOS et réessayez ; si cela continue, testez la mémoire et le processeur avec TestMem5, MemTest86 ou OCCT.'; cr_f_dump='Dump'; cr_f_bsod='Vidage écran bleu'; cr_f_wer='Rapport WER'; cr_f_ealog='Journal EA'; cr_f_riot='Journal Riot'; cr_f_ac='Anti-Cheat'; cr_f_game='Journal de jeu'; cr_f_log='Journal'; cr_l_crashdumps='Vidage de plantage Windows'; cr_l_minidump='Vidage écran bleu'; cr_l_tempdump='Dump temporaire'; cr_l_wer='Rapport d''erreur Windows'; cr_l_werq='Rapport d''erreur Windows (file)'; cr_l_ea='Journal EA / Battlefield'; cr_l_eaapp='Journal de l''application EA'; cr_l_riot='Journal Riot / Vanguard'; cr_l_riot2='Journal Riot'; cr_l_be='Journal BattlEye'; cr_l_eac='Journal EasyAntiCheat'; cr_l_mygames='Journal de jeu (My Games)'; cr_l_templog='Journal temporaire'; cr_bb_r_log='journalisation des écrans bleus désactivée'; cr_bb_basic='L''enregistrement de base est actif (service WER, vidage écran bleu et journalisation). La collecte .dmp des applications est désactivée, c''est le réglage par défaut de Windows. Si vous l''activez, les prochains plantages d''applications produiront un petit fichier .dmp.'
         cr_chip_app='Application'; cr_chip_hang='Figée'; cr_chip_gpu='Graphique'; cr_chip_bsod='Système'; cr_chip_file='Fichiers'; cr_times='{0}×'; cr_lbl_facts='ENREGISTREMENT'; cr_lbl_maybe='CAUSES FRÉQUENTES'; cr_h_own='Le module en cause est dans le dossier du programme ({0}). Cause fréquente : bogue ou fichier corrompu.'; cr_d_path='Chemin : {0}'; cr_d_repeat='Vu {0} fois (dernier : {1}).'; cr_copied='Détails copiés dans le Presse-papiers.'; cr_bb_confirm='Activer la boîte noire démarre le service WER, active un vidage automatique si les vidages sont désactivés, écrit le journal, et collecte de petits .dmp (10 max, dossier CrashDumps). Le redémarrage auto n''est pas modifié. Continuer ?'
-        to_sub='Diagnostic et utilitaires — mesurez l''effet des tweaks, surveillez le système, gérez l''historique'; to_grp_measure='MESURE ET TEST'; to_grp_system='SYSTÈME ET HISTORIQUE'; to_bench='Benchmark'; to_bench_d='Mesures avant/après et comparaison : timer, ping, DNS, DPC, RAM'; to_timer='Test timer'; to_timer_d='Test en direct de la résolution du timer ; réglage auto et stress test'; to_net='Test qualité réseau'; to_net_d='Débit réel et latence en charge (bufferbloat) ; conseils pour votre ligne'; to_audio='Audio auto (EQ)'; to_audio_d='Installation d''Equalizer APO, détection des périphériques, profil casque (AutoEq), mode jeu'; to_defender='Exclusions Defender'; to_defender_d='Exclure les dossiers de jeux des analyses Defender ; boutiques détectées automatiquement'; to_activity='Historique d''activité'; to_activity_d='Historique appliquer / annuler — 100 dernières actions, annulation unitaire ou totale'; to_drivers='Sauvegarde des pilotes'; to_drivers_d='Exporte les pilotes installés dans un dossier (DISM) ; pour les restaurer après une réinstallation'
+        to_sub='Diagnostic et utilitaires — mesurez l''effet des tweaks, surveillez le système, gérez l''historique'; to_grp_measure='MESURE ET TEST'; to_grp_system='SYSTÈME ET HISTORIQUE'; to_bench='Benchmark'; to_bench_d='Mesures avant/après et comparaison : timer, ping, DNS, DPC, RAM'; to_timer='Test timer'; to_timer_d='Test en direct de la résolution du timer ; réglage auto et stress test'; to_net='Test qualité réseau'; to_net_d='Débit réel et latence en charge (bufferbloat) ; conseils pour votre ligne'; to_audio='Audio auto (EQ)'; to_audio_d='Installation d''Equalizer APO, détection des périphériques, profil casque (AutoEq), mode jeu'; to_defender='Exclusions Defender'; to_defender_d='Exclure les dossiers de jeux des analyses Defender ; boutiques détectées automatiquement'; to_activity='Historique d''activité'; to_activity_d='Historique appliquer / annuler — 100 dernières actions, annulation unitaire ou totale'; to_drivers='Sauvegarde des pilotes'; to_drivers_d='Exporte les pilotes installés dans un dossier (DISM) ; pour les restaurer après une réinstallation'; to_diag='Rapport de diagnostic'; to_diag_d='En cas de problème : analyse, montre les causes probables et les tweaks liés, enregistre un rapport à partager'
+        dr_sub='Choisissez le problème. MrClean analyse en lecture seule, liste les causes probables et enregistre un rapport sur le Bureau. Rien n''est envoyé automatiquement.'; dr_q1='1. QUEL PROBLÈME ?'; dr_t_boot='Démarrage / écran noir'; dr_t_clip='Copier-coller / capture d''écran'; dr_t_sound='Son (plus tard)'; dr_t_net='Internet / réseau (plus tard)'; dr_t_game='Jeux / saccades (plus tard)'; dr_t_other='Autre'; dr_since='Depuis quand ? (facultatif, jj.mm.aaaa)'; dr_q2='2. CONTENU DU RAPPORT'; dr_inc_sys='Système : version de Windows, processeur, carte graphique, carte mère, pilotes'; dr_inc_mc='MrClean : version, tweaks appliqués (avec dates), ceux qui semblent inactifs, historique'; dr_inc_ev='Événements Windows (14 derniers jours) : arrêts inattendus, écrans bleus, plantages de pilote, erreurs Update'; dr_inc_sp='Vérifications du problème choisi'; dr_mask='Nom d''utilisateur, nom de l''ordinateur et adresses IP masqués'; dr_start='Lancer l''analyse'; dr_time='Lecture seule, ne modifie rien'; dr_q3='3. RÉSULTAT'; dr_open='Ouvrir le dossier'; dr_read='Lire le rapport'; dr_copy='Copier le résumé'; dr_undo='Annuler ce tweak'
         rp_sub='Les réparations cochées s''exécutent dans l''ordre avec Démarrer · progression dans le journal'; rp_col_item='RÉPARATION'; rp_col_note='NOTE'; rp_quick='RÉPARATIONS EN UN CLIC'; rp_fixupdate='Réparer Windows Update'; rp_fixupdate_d='Réinitialise les services et le cache de mise à jour'; rp_resetnet='Réinitialiser le réseau'; rp_resetnet_d='TCP/IP, WinSock et DNS réinitialisés ; pilotes intacts'; rp_fixamd='Réparer le chipset AMD'; rp_fixamd_d='Sauvegarde et supprime les entrées d''installation AMD corrompues'; rp_none='Aucune réparation cochée'; rp_warn='Attention : {0}'
         cl_sub_none='Pas encore analysé — cliquez sur Analyser pour voir les tailles'; cl_sub='Dernière analyse {0} · {1} éléments mesurés'; cl_sub_after='Nettoyé {0} · relancez l''analyse pour les tailles'; cl_search_ph='Rechercher...'; cl_select_all='Tout cocher'; cl_unselect='Tout décocher'; cl_chip_privacy='Traces privées'; cl_col_item='ÉLÉMENT'; cl_col_size='TAILLE'; cl_selected='SÉLECTION'; cl_selected_sub='{0} éléments cochés · {1} fichiers'; cl_unmeasured='{0} éléments cochés pas encore mesurés'; cl_by_cat='PAR CATÉGORIE'; cl_history='DERNIERS NETTOYAGES'; cl_history_none='Aucun historique'; cl_method='MÉTHODE DE SUPPRESSION'; cl_m_fast='Rapide'; cl_m_zero='Zéros'; cl_m_random='Aléatoire'; cl_items='{0} éléments'; cl_reg='{0} clés'; cl_age_now='à l''instant'; cl_age_min='il y a {0} min'; cl_age_hour='il y a {0} h'; cl_age_day='il y a {0} j'; cl_today='Aujourd''hui'; cl_files='{0} fichiers'
         nav_grp_general  = 'GÉNÉRAL'
@@ -2310,9 +2313,27 @@ public class SpiFx {
             @{
                 Name="Pano Geçmişini (Win+V) Kapat"; Since="2.0.0";
                 SubCategory="Genel";
-                Risk="Low"; RestartExplorer=$false;
-                Description="Windows pano geçmişini (Win+V ile açılan, kopyalanan son öğeler listesi) ilkeyle kapatır. Kopyala / yapıştır normal çalışır; sadece geçmiş tutulmaz (parola, kart numarası gibi kopyalanan bilgiler bellekte birikmez).`n`nℹ️ Bulut senkronizasyonu ayrı tweaktir: 'Pano Bulut Eşitlemesini Kapat (Cloud Clipboard)'. Geri alma ilkeyi kaldırır, Ayarlar > Sistem > Pano'dan yeniden açılabilir.";
-                Key="HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"; ValueName="AllowClipboardHistory"; Type="DWord"; Data=0; Undo="DELETE_VALUE"
+                # §180: Gezgin Win+V kisayolunu yalniz acilista (ilke yokken) kaydeder; pano servisi ilkeyi acilista okur.
+                # Geri almadan sonra Win+V calismadi ve Ayarlar'daki anahtar gri kaldi (30 Kasim 2026, kullanicinin PC'si):
+                # cbdhsvc yeniden baslatilinca anahtar acildi, Gezgin yeniden baslatilinca Win+V calisti.
+                Risk="Low"; RestartExplorer="Hard";
+                Description="Windows pano geçmişini (Win+V ile açılan, kopyalanan son öğeler listesi) ilkeyle kapatır. Kopyala / yapıştır normal çalışır; sadece geçmiş tutulmaz (parola, kart numarası gibi kopyalanan bilgiler bellekte birikmez).`n`nℹ️ Uygulama ve geri almada pano servisi yeniden başlatılır (o anda panodaki içerik silinir) ve Gezgin yeniden başlatılır: Win+V kısayolu ancak böyle açılır / kapanır.`nℹ️ Bulut senkronizasyonu ayrı tweaktir: 'Pano Bulut Eşitlemesini Kapat (Cloud Clipboard)'. Geri alma ilkeyi kaldırır, Ayarlar > Sistem > Pano'dan yeniden açılabilir.";
+                DetectScript='return ("$((Get-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\System" -Name "AllowClipboardHistory" -ErrorAction SilentlyContinue).AllowClipboardHistory)" -eq "0")';
+                Batch=@(
+                    @{ Key="HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"; ValueName="AllowClipboardHistory"; Type="DWord"; Data=0; Undo="DELETE_VALUE" },
+                    @{
+                        Command='
+                            $s = @(Get-Service -Name "cbdhsvc_*" -ErrorAction SilentlyContinue)
+                            if ($s.Count -eq 0) { Write-Host "[Pano] Pano kullanici servisi bulunamadi; degisiklik oturum yeniden acilinca gecerli olur." }
+                            foreach ($x in $s) { try { Restart-Service -InputObject $x -Force -ErrorAction Stop; Write-Host "[Pano] $($x.Name) yeniden baslatildi." } catch { Write-Host "[Pano] $($x.Name) yeniden baslatilamadi ($($_.Exception.Message)); oturumu kapatip acin." } }
+                        ';
+                        UndoCommand='
+                            $s = @(Get-Service -Name "cbdhsvc_*" -ErrorAction SilentlyContinue)
+                            if ($s.Count -eq 0) { Write-Host "[Pano] Pano kullanici servisi bulunamadi; degisiklik oturum yeniden acilinca gecerli olur." }
+                            foreach ($x in $s) { try { Restart-Service -InputObject $x -Force -ErrorAction Stop; Write-Host "[Pano] $($x.Name) yeniden baslatildi." } catch { Write-Host "[Pano] $($x.Name) yeniden baslatilamadi ($($_.Exception.Message)); oturumu kapatip acin." } }
+                        '
+                    }
+                )
             },
 
 
@@ -2815,6 +2836,94 @@ public class SpiFx {
                     @{ Key="HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate"; ValueName="RemoveDesktopShortcutDefault"; Type="DWord"; Data=1; Undo="DELETE_VALUE" },
                     @{ Key="HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate"; ValueName="RemoveDesktopShortcut{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}"; Type="DWord"; Data=1; Undo="DELETE_VALUE" }
                 )
+            },
+            # §177: Edge tamamen kaldirilir (kullanici verisi dahil). WebView2 (EdgeWebView / EdgeCore) ve Edge Update (servis, gorevler,
+            # EdgeUpdate klasorleri / anahtarlari) korunur: WebView2 kullanan uygulamalar ve guncellemesi bunlara bagli.
+            # Kaldirici yalniz Windows klasorundeki dllhost.exe den cagrilinca kabul eder (Ayarlar boyle cagirir); EdgeUpdateDev\AllowUninstall
+            # (topluluk yontemi, Microsoft belgesi yok) yalniz kaldirma suresince yazilir. Bolge FR (EEA) cihazda denendi; EEA disi denenmedi.
+            # Install{Stable}=0: Microsoft yalniz etki alanina bagli PC icin belgeliyor; ev PC sinde etkisi dogrulanmadi.
+            @{
+                Name="Microsoft Edge'i Tamamen Kaldır (Verileriyle)";
+                SubCategory="Tarayıcılar"; Since="2.0.7";
+                Risk="High"; RestartExplorer=$false;
+                Description="Microsoft Edge'i kendi kaldırıcısıyla kaldırır, ardından Edge'e ait her şeyi siler: yer imleri, kayıtlı şifreler, geçmiş, eklentiler, profil klasörleri, kısayollar ve kayıt defteri anahtarları. Edge'in yeniden kurulmasını engelleyen Edge Update ilkesi (Install = 0) yazılır.`n`n✅ WebView2 Çalışma Zamanı ve Edge Update korunur — Widgets, Office, Teams gibi WebView2 kullanan uygulamalar çalışmaya devam eder.`n`n⚠️ Yer imleri ve şifreler KALICI olarak silinir; saklamak istiyorsanız önce Edge'den dışa aktarın.`n⚠️ Windows, Avrupa Ekonomik Alanı dışında Edge kaldırmayı engelleyebilir; kaldırıcı reddederse hiçbir şey silinmez ve işlem kaydına yazılır.`n⚠️ Yeniden kurulum ilkesi Microsoft belgesine göre etki alanına bağlı bilgisayarlar içindir; ev bilgisayarında Windows Update Edge'i yeniden kurabilir.`n`n↩️ Geri alma ilkeyi kaldırır ve Edge'i winget ile yeniden kurar (internet gerekir); silinen yer imleri ve şifreler geri gelmez.";
+                DetectScript='
+                    $inst = (Test-Path "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") -or (Test-Path "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe")
+                    $pol = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate" -Name "Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}" -ErrorAction SilentlyContinue)."Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}"
+                    return ((-not $inst) -and "$pol" -eq "0")
+                ';
+                Command='
+                    $exes = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe")
+                    $exe = $exes | Where-Object { Test-Path $_ } | Select-Object -First 1
+                    if ($exe) {
+                        Write-Host "[Edge] Edge surecleri kapatiliyor (WebView2 surecleri msedgewebview2 dokunulmaz)..."
+                        Get-Process -Name "msedge" -ErrorAction SilentlyContinue | Where-Object { "$($_.Path)" -like "*\Microsoft\Edge\Application\*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+                        $setup = Get-ChildItem -Path (Split-Path $exe) -Filter "setup.exe" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Directory.Name -eq "Installer" } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+                        if (-not $setup) { throw "Edge kaldiricisi (Installer\setup.exe) bulunamadi; hicbir sey silinmedi." }
+                        $dev = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdateDev"
+                        $hadDev = Test-Path $dev
+                        if (-not $hadDev) { New-Item -Path $dev -Force | Out-Null }
+                        Set-ItemProperty -Path $dev -Name "AllowUninstall" -Value "" -Type String -Force
+                        # Kaldirici cagiran sureci denetler ("Caller is not under windir"): powershell.exe ve System32\cmd.exe reddedildi (532),
+                        # %SystemRoot%\SystemTemp\dllhost.exe adli cmd.exe kopyasi kabul edildi (19) - 29 Kasim 2026, 26300 olculdu. Kopya hemen silinir.
+                        $launcher = Join-Path $env:SystemRoot "SystemTemp\dllhost.exe"
+                        Write-Host "[Edge] Kaldirici calisiyor: $($setup.FullName) (baslatici: gecici $launcher)"
+                        $code = "?"
+                        try {
+                            Copy-Item -Path (Join-Path $env:SystemRoot "System32\cmd.exe") -Destination $launcher -Force -ErrorAction Stop
+                            $psi = New-Object System.Diagnostics.ProcessStartInfo
+                            $psi.FileName = $launcher
+                            $psi.Arguments = "/d /c `"`"$($setup.FullName)`" --uninstall --system-level --force-uninstall --verbose-logging`""
+                            $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+                            $p = [System.Diagnostics.Process]::Start($psi); $p.WaitForExit()
+                            $code = $p.ExitCode
+                        } finally {
+                            Remove-ItemProperty -Path $dev -Name "AllowUninstall" -Force -ErrorAction SilentlyContinue
+                            if (-not $hadDev) { Remove-Item -Path $dev -Force -ErrorAction SilentlyContinue }
+                            Start-Sleep -Milliseconds 500
+                            Remove-Item -Path $launcher -Force -ErrorAction SilentlyContinue
+                            if (Test-Path $launcher) { Write-Host "[Edge] UYARI: gecici $launcher silinemedi; elle silin." }
+                        }
+                        Write-Host "[Edge] Kaldirici cikis kodu: $code"
+                        for ($i = 0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
+                        if (Test-Path $exe) { throw "Windows Edge kaldirmaya izin vermedi (cikis kodu $code); veriler ve kalintilar silinmedi. Kaldirici gunlugu: %TEMP% veya C:\Windows\Temp altinda msedge_installer.log" }
+                        Write-Host "[Edge] Edge kaldirildi."
+                    } else { Write-Host "[Edge] Edge kurulu degil; kalintilar temizleniyor." }
+
+                    Write-Host "[Edge] Kullanici verisi ve kalintilar siliniyor (yer imleri, sifreler, gecmis dahil; EdgeWebView / EdgeCore / EdgeUpdate korunur)..."
+                    $dirs = @("$env:LOCALAPPDATA\Microsoft\Edge", "$env:APPDATA\Microsoft\Edge", "${env:ProgramFiles(x86)}\Microsoft\Edge", "$env:ProgramFiles\Microsoft\Edge")
+                    $desk = [Environment]::GetFolderPath("Desktop")
+                    $lnks = @("$desk\Microsoft Edge.lnk", "$env:PUBLIC\Desktop\Microsoft Edge.lnk",
+                              "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk",
+                              "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch\Microsoft Edge.lnk", "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Microsoft Edge.lnk")
+                    $keys = @("HKCU:\Software\Microsoft\Edge", "HKLM:\SOFTWARE\Microsoft\Edge", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Edge",
+                              "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge")
+                    $fail = 0
+                    foreach ($x in @($dirs + $lnks + $keys)) {
+                        if (-not (Test-Path -LiteralPath $x)) { continue }
+                        try { Remove-Item -LiteralPath $x -Recurse -Force -ErrorAction Stop; Write-Host "  silindi: $x" }
+                        catch { $fail++; Write-Host "  SILINEMEDI: $x ($($_.Exception.Message))" }
+                    }
+
+                    $pk = "HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate"
+                    if (-not (Test-Path $pk)) { New-Item -Path $pk -Force | Out-Null }
+                    Set-ItemProperty -Path $pk -Name "Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}" -Value 0 -Type DWord -Force
+                    Write-Host "[Edge] Yeniden kurulum ilkesi yazildi (Edge Update: Install = 0). WebView2 ilkelerine dokunulmadi."
+                    if ($fail -gt 0) { Write-Host "[Edge] $fail oge silinemedi (yukarida); yeniden baslattiktan sonra tekrar Uygula deneyin." }
+                ';
+                UndoCommand='
+                    Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate" -Name "Install{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}" -Force -ErrorAction SilentlyContinue
+                    Write-Host "[Edge] Yeniden kurulum ilkesi kaldirildi."
+                    $exes = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe")
+                    if ($exes | Where-Object { Test-Path $_ }) { Write-Host "[Edge] Edge zaten kurulu."; return }
+                    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "winget bulunamadi; Edge i microsoft.com/edge adresinden elle kurun." }
+                    Write-Host "[Edge] winget ile yeniden kuruluyor (internet gerekir, birkac dakika surebilir)..."
+                    $out = @(& winget install --id Microsoft.Edge -e --silent --accept-source-agreements --accept-package-agreements --source winget 2>&1)
+                    $wc = $LASTEXITCODE
+                    $out | Select-Object -Last 4 | ForEach-Object { Write-Host "  $_" }
+                    if (-not ($exes | Where-Object { Test-Path $_ })) { throw "Edge kurulamadi (winget cikis kodu $wc)." }
+                    Write-Host "[Edge] Edge yeniden kuruldu. Silinen yer imleri ve sifreler geri gelmez."
+                '
             },
             @{
                 Name="Firefox Telemetrisini ve Varsayılan Tarayıcı Ajanını Kapat";
@@ -7674,6 +7783,10 @@ $xaml = @"
                                     <Button x:Name="btnDriverBackup" Style="{StaticResource ToolCardBtn}" ToolTip="DISM ile kurulu sürücüleri seçtiğiniz klasöre dışa aktarır">
                                         <StackPanel> <Border Style="{StaticResource ToolCardIconBox}"><TextBlock Style="{StaticResource ToolCardIcon}" Text="&#xE7B8;"/></Border> <TextBlock Text="@@to_drivers@@" Style="{StaticResource ToolCardTitle}"/> <TextBlock Text="@@to_drivers_d@@" Style="{StaticResource ToolCardDesc}"/> </StackPanel>
                                     </Button>
+                                    <!-- v2.0.7 (§178, Onizleme22 onaylı): Tanı Raporu -->
+                                    <Button x:Name="btnDiagReport" Style="{StaticResource ToolCardBtn}" ToolTip="Sorun olduğunda salt okur tarama + paylaşılabilir rapor (zip, masaüstü)">
+                                        <StackPanel> <Border Style="{StaticResource ToolCardIconBox}"><TextBlock Style="{StaticResource ToolCardIcon}" Text="&#xEBE8;"/></Border> <TextBlock Text="@@to_diag@@" Style="{StaticResource ToolCardTitle}"/> <TextBlock Text="@@to_diag_d@@" Style="{StaticResource ToolCardDesc}"/> </StackPanel>
+                                    </Button>
                                 </UniformGrid>
                             </StackPanel>
                         </ScrollViewer>
@@ -10328,6 +10441,7 @@ $btnNetQuality   = $Win.FindName('btnNetQuality')
 $btnAudioProfile = $Win.FindName('btnAudioProfile')
 $btnActivityLog = $Win.FindName('btnActivityLog')
 $btnDriverBackup = $Win.FindName('btnDriverBackup')
+$btnDiagReport = $Win.FindName('btnDiagReport')
 $btnBenchmark = $Win.FindName('btnBenchmark')
 $btnDefenderExc = $Win.FindName('btnDefenderExc')
 $tvShellBags = $Win.FindName('tvShellBags'); $tvWinget = $Win.FindName('tvWinget')
@@ -18872,7 +18986,21 @@ function Update-MrCleanAdminLauncherCopy {
             Copy-Item -Path $self -Destination $dst -Force
             WpfLog "[Baslatici] Yonetici kopyasi guncellendi (yeni surum)."
         }
-    } catch {}
+        # §176: gorev baska turu calistiriyorsa (EXE ile kurulup Baslat.cmd ile .ps1 acildi ya da tersi) kopya guncellense de
+        # kisayol eski dosyayi acar. Gorev acilan ture yeniden kurulur, Program Files'taki obur turun eski kopyasi silinir.
+        $task = Get-ScheduledTask -TaskName $global:MrCleanElevTask -ErrorAction SilentlyContinue
+        $act = if ($task) { @($task.Actions)[0] } else { $null }
+        $isExe = $dst -like "*.exe"
+        $pointsHere = if (-not $act) { $false } elseif ($isExe) { "$($act.Execute)" -eq $dst } else { "$($act.Arguments)" -like "*`"$dst`"*" }
+        if (-not $pointsHere) {
+            $old = if ($act) { if ("$($act.Execute)" -like "*.exe") { "$($act.Execute)" } else { "$($act.Arguments)" } } else { "-" }
+            if (@(Enable-MrCleanAdminLauncher)[-1] -eq $true) {
+                $other = [IO.Path]::ChangeExtension($dst, $(if ($isExe) { ".ps1" } else { ".exe" }))
+                if (Test-Path $other) { Remove-Item -Path $other -Force -ErrorAction Stop }
+                WpfLog "[Baslatici] Kisayol artik $([IO.Path]::GetFileName($dst)) dosyasini aciyor (onceki: $old)."
+            }
+        }
+    } catch { WpfLog "[Baslatici] Yonetici kopyasi / gorev guncellenemedi: $($_.Exception.Message)" }
 }
 
 # Ilk yonetici acilisinda BIR KEZ sorar
@@ -22589,6 +22717,447 @@ function Send-Feedback {
     } catch {
         return @{ Success = $false; Error = $_.Exception.Message }
     }
+}
+
+# =========================================================
+# v2.0.7 (§178): TANI RAPORU (Araclar > Sistem ve Gecmis, Onizleme22 onayli)
+# Sorun olunca SALT OKUR tarama: sistem, MrClean durumu, 14 gunluk Windows olaylari, secilen soruna ozel denetimler.
+# Bulgu = @{ Level = warn / info / ok; Title; Detail; Tweak (ilgili tweak adi; warn ise "geri al" dugmesi) }.
+# Belirti -> tweak eslemesi $script:MrCleanDiagSymptoms; yeni sorun turu eklenirken oraya ve Invoke-MrCleanDiagScan'a eklenir.
+# Rapor masaustune zip: rapor.txt (okunur), makine.json (sabit bicim), tweak_history / session log kuyrugu. Kullanici adi,
+# bilgisayar adi, IP ve e-posta maskelenir. Bulgu metinleri yalniz Turkce (rapor gelistiriciye gider).
+# =========================================================
+$script:MrCleanDiagSymptoms = @{
+    clip = @(
+        @{ Name = "Arka Plan Uygulamalarını Kapat (Tüm Kullanıcılar — İlke)"; Level = "warn"; Why = "Mağaza uygulamalarının arka plan izni ilkeyle kapalı (istisna yalnız Game Bar). Ekran Alıntısı Aracı da Mağaza uygulaması; topluluk raporlarına göre arka plan izni olmadan yakalamayı panoya aktaramayabilir (Microsoft belgesi yok)." },
+        @{ Name = "Arka Plan Uygulamalarını Kapat (Yalnız Bu Kullanıcı)"; Level = "warn"; Why = "Bu kullanıcıda Mağaza uygulamalarının arka planda çalışması kapalı; Ekran Alıntısı Aracı da etkilenebilir (doğrulanmadı)." },
+        @{ Name = "Pano Geçmişi Servisini Kapat (cbdhsvc)"; Level = "warn"; Why = "Pano kullanıcı servisi devre dışı. Win+V ve bazı modern uygulamaların panoya yazması bu servise bağlı olabilir." },
+        @{ Name = "Pano Geçmişini (Win+V) Kapat"; Level = "info"; Why = "Kopyala / yapıştırı bozmaz; yalnız geçmiş tutulmaz." },
+        @{ Name = "Pano Bulut Eşitlemesini Kapat (Cloud Clipboard)"; Level = "info"; Why = "Yalnız cihazlar arası eşitleme kapalı; yerel kopyala / yapıştırı etkilemez." },
+        @{ Name = "Keyboard Data Queue Size (Tamponu Artır)"; Level = "info"; Why = "Klavye sürücüsünün tampon boyutu değişti; kısayol kaybıyla ilişkisi bilinmiyor, bilgi için." }
+    )
+    boot = @(
+        @{ Name = "Masaüstü Vsync Boşta Zaman Aşımını Kapat (VsyncIdleTimeout)"; Level = "warn"; Why = "Ekran sürücüsünün açılışta okuduğu zamanlayıcı değeri (GraphicsDrivers\Scheduler)." },
+        @{ Name = "Hardware Accelerated GPU Scheduling Aç (HAGS)"; Level = "warn"; Why = "Ekran kartı zamanlayıcısı açılışta sürücüyle birlikte yüklenir (HwSchMode)." },
+        @{ Name = "MSI Mode (GPU Interrupt) Aç"; Level = "warn"; Why = "Ekran kartının kesme modu değişir; açılışta sürücüyle birlikte geçerli olur." },
+        @{ Name = "Servis İşlemlerini Birleştir (svchost Sayısını Azalt)"; Level = "warn"; Why = "Servislerin açılışta nasıl gruplandığını değiştirir (SvcHostSplitThresholdInKB)." },
+        @{ Name = "TSC Sync Policy: Enhanced (Multi-CPU)"; Level = "warn"; Why = "Açılış yapılandırmasını (bcdedit) değiştirir." },
+        @{ Name = "Bellek Bütünlüğü (HVCI / Çekirdek Yalıtımı) Kapat - Oyun FPS"; Level = "info"; Why = "Açılışta yüklenen güvenlik katmanını değiştirir." },
+        @{ Name = "Anakart Yazılım Enjeksiyonunu Engelle (WPBT — Armoury Crate vb.)"; Level = "info"; Why = "Açılışta anakart yazılımının yüklenmesini engeller." },
+        @{ Name = "Hızlı Başlatmayı Kapat (Fast Startup)"; Level = "info"; Why = "Kapatma ve açılış biçimini değiştirir." },
+        @{ Name = "Logitech G HUB Sanal Oyun Kumandası Sürücülerini Kapat"; Level = "info"; Why = "Bir aygıt sürücüsü devre dışı; açılışta yüklenen sürücü listesini değiştirir." },
+        @{ Name = "SteelSeries Sonar Sanal Ses Sürücüsünü Kapat"; Level = "info"; Why = "Bir aygıt sürücüsü devre dışı; açılışta yüklenen sürücü listesini değiştirir." },
+        @{ Name = "Mouse Data Queue Size (Tamponu Artır)"; Level = "info"; Why = "Fare sürücüsü parametresi; açılışta okunur." },
+        @{ Name = "Keyboard Data Queue Size (Tamponu Artır)"; Level = "info"; Why = "Klavye sürücüsü parametresi; açılışta okunur." }
+    )
+}
+
+# tweak_history.log'dan her tweak'in son "Uygula" tarihi (sonradan geri alindiysa listeden cikar)
+function Get-MrCleanTweakApplyDates {
+    $d = @{}
+    try {
+        $p = Join-Path $LogsDir "tweak_history.log"
+        if (-not (Test-Path $p)) { return $d }
+        $cur = $null
+        foreach ($l in [IO.File]::ReadAllLines($p)) {
+            if ($l -match '^\W*=== \[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]') { $cur = [datetime]::ParseExact($Matches[1], "yyyy-MM-dd HH:mm:ss", [Globalization.CultureInfo]::InvariantCulture); continue }
+            if (-not $cur) { continue }
+            if ($l -match '^  \+ (.+)$') { $d[$Matches[1].Trim()] = $cur }
+            elseif ($l -match '^  - (.+)$') { [void]$d.Remove($Matches[1].Trim()) }
+        }
+    } catch {}
+    return $d
+}
+
+# Paylasilacak metinden kisisel bilgileri cikarir
+function Protect-MrCleanDiagText([string]$Text) {
+    if (-not $Text) { return $Text }
+    $names = @(@($env:USERNAME, $env:COMPUTERNAME, $env:USERDOMAIN) | Where-Object { $_ -and $_.Length -ge 3 } | Sort-Object Length -Descending -Unique)
+    foreach ($n in $names) { $Text = [regex]::Replace($Text, "(?<![\w])" + [regex]::Escape($n) + "(?![\w])", "<gizli>", [Text.RegularExpressions.RegexOptions]::IgnoreCase) }
+    $oct = '(?:25[0-5]|2[0-4]\d|1?\d?\d)'
+    $Text = [regex]::Replace($Text, "(?<![\d.])$oct\.$oct\.$oct\.$oct(?![\d.])", '<ip>')
+    $Text = [regex]::Replace($Text, '[\w.+-]+@[\w-]+\.[\w.-]+', '<e-posta>')
+    return $Text
+}
+
+function New-MrCleanDiagFinding([string]$Level, [string]$Title, [string]$Detail, [string]$Tweak = "") {
+    return [pscustomobject]@{ Level = $Level; Title = $Title; Detail = $Detail; Tweak = $Tweak }
+}
+
+# Tarama. $Type: boot / clip / other. $Since: [datetime] ya da $null. $Progress: { param($msg) } (arayuz durum satiri)
+function Invoke-MrCleanDiagScan([string]$Type, $Since, [scriptblock]$Progress) {
+    $F = New-Object System.Collections.Generic.List[object]
+    $L = New-Object System.Collections.Generic.List[string]
+    $Mach = [ordered]@{ Type = $Type; Since = $(if ($Since) { $Since.ToString("yyyy-MM-dd") } else { "" }); Created = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); MrClean = "$($global:AppVersion)" }
+    $step = { param($m) try { if ($Progress) { & $Progress $m } } catch {} }
+    $sec = { param($t) $L.Add(""); $L.Add("=== $t ===") }
+
+    # 1) Sistem
+    & $step "Sistem bilgisi okunuyor..."
+    & $sec "Sistem"
+    try {
+        $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+        $L.Add("Windows: $($os.Caption) $($os.Version) (derleme $($os.BuildNumber).$($global:WinUBR))  son açılış: $($os.LastBootUpTime)")
+        $Mach["Windows"] = "$($os.Caption) $($os.BuildNumber).$($global:WinUBR)"
+        $bb = Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue; $bios = Get-CimInstance Win32_BIOS -ErrorAction SilentlyContinue
+        $L.Add("Anakart: $($bb.Manufacturer) $($bb.Product)   BIOS: $($bios.SMBIOSBIOSVersion)")
+        $cpu = @(Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name)".Trim() }); $L.Add("İşlemci: $($cpu -join ' | ')"); $Mach["Cpu"] = ($cpu -join ' | ')
+        $gpus = @(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name) (sürücü $($_.DriverVersion))" }); foreach ($g in $gpus) { $L.Add("Ekran kartı: $g") }; $Mach["Gpu"] = $gpus
+        $ram = [math]::Round(((Get-CimInstance Win32_PhysicalMemory -ErrorAction SilentlyContinue | Measure-Object Capacity -Sum).Sum) / 1GB, 1); $L.Add("RAM: $ram GB")
+        $geo = (Get-ItemProperty "HKCU:\Control Panel\International\Geo" -Name Name -ErrorAction SilentlyContinue).Name; $L.Add("Bölge: $geo")
+    } catch { $L.Add("Sistem bilgisi okunamadı: $($_.Exception.Message)") }
+
+    # 2) MrClean durumu
+    & $step "MrClean ayarları denetleniyor..."
+    & $sec "MrClean"
+    $applied = @(@((Get-ItemProperty -Path "HKCU:\Software\MrClean" -Name "AppliedTweaks" -ErrorAction SilentlyContinue).AppliedTweaks) | Where-Object { $_ })
+    $dates = Get-MrCleanTweakApplyDates
+    $L.Add("Sürüm: $($global:AppVersion)   Uygulanan ayar: $($applied.Count)")
+    $inactive = New-Object System.Collections.Generic.List[string]
+    $appliedRows = New-Object System.Collections.Generic.List[object]
+    foreach ($n in $applied) {
+        $tw = Find-TweakByName $n
+        $on = $null
+        if ($tw) {
+            if ($global:TweakStatusCache -and $global:TweakStatusCache.ContainsKey($n)) { $on = [bool]$global:TweakStatusCache[$n] }
+            else { try { $on = [bool](Test-TweakApplied $tw) } catch {} }
+            if ($on -eq $false) { $inactive.Add($n) }
+        }
+        $dt = if ($dates.ContainsKey($n)) { $dates[$n].ToString("yyyy-MM-dd") } else { "?" }
+        $appliedRows.Add([pscustomobject]@{ Name = $n; Date = $dt; Active = $on })
+        Do-Events
+    }
+    $L.Add("--- Uygulanan ayarlar (tarih | durum | ad) ---")
+    foreach ($r in ($appliedRows | Sort-Object Date)) { $L.Add(("{0} | {1} | {2}" -f $r.Date, $(if ($r.Active -eq $true) { "etkin" } elseif ($r.Active -eq $false) { "ETKIN DEGIL" } else { "?" }), $r.Name)) }
+    $Mach["Applied"] = @($appliedRows | ForEach-Object { [ordered]@{ Name = $_.Name; Date = $_.Date; Active = $_.Active } })
+    if ($inactive.Count -gt 0) {
+        $F.Add((New-MrCleanDiagFinding "info" "$($inactive.Count) uygulanan ayar etkin görünmüyor" ("Windows ya da başka bir program değiştirmiş olabilir: " + (($inactive | Select-Object -First 5) -join "; ") + $(if ($inactive.Count -gt 5) { " ..." } else { "" }))))
+    }
+
+    # Belirtiyle ilgili uygulanmis tweak'ler
+    $listed = @{}
+    foreach ($s in @($script:MrCleanDiagSymptoms[$Type])) {
+        if (-not ($applied -contains $s.Name)) { continue }
+        $dt = if ($dates.ContainsKey($s.Name)) { $dates[$s.Name] } else { $null }
+        $det = $s.Why
+        if ($dt) { $det += "  Uygulandı: $($dt.ToString('dd.MM.yyyy'))." }
+        if ($dt -and $Since) { $gun = [int][math]::Floor(($Since.Date - $dt.Date).TotalDays); if ($gun -ge 0 -and $gun -le 10) { $det += " Sorun başlamadan $gun gün önce." } }
+        $F.Add((New-MrCleanDiagFinding $s.Level "İlgili ayar uygulanmış: $($s.Name)" $det $s.Name))
+        $listed[$s.Name] = $true
+    }
+    # Sorun tarihinden onceki gunlerde uygulananlar (zaman iliskisi). Tek tek yalniz son 3 gun (en fazla 8); toplu uygulamalar
+    # (ilk kurulumda 150+ ayar) listeyi bogmasin diye 4-10 gun oncesi yalniz sayi olarak verilir, tam liste raporda.
+    if ($Since) {
+        $ago = { param($n) ($Since.Date - $dates[$n].Date).TotalDays }
+        $cand = @($dates.Keys | Where-Object { -not $listed.ContainsKey($_) -and ($applied -contains $_) })
+        $near = @($cand | Where-Object { (& $ago $_) -ge 0 -and (& $ago $_) -le 3 } | Sort-Object { $dates[$_] } -Descending)
+        $mid  = @($cand | Where-Object { (& $ago $_) -gt 3 -and (& $ago $_) -le 10 })
+        foreach ($n in ($near | Select-Object -First 8)) { $F.Add((New-MrCleanDiagFinding "info" "Sorundan kısa süre önce uygulandı: $n" ("Uygulandı: " + $dates[$n].ToString("dd.MM.yyyy") + ". Belirtiyle bağı bilinmiyor; sorun bundan sonra başladıysa geri alıp deneyebilirsiniz.") $n)) }
+        $rest = [math]::Max(0, $near.Count - 8) + $mid.Count
+        if ($rest -gt 0) { $F.Add((New-MrCleanDiagFinding "info" "Sorundan önceki 10 günde $rest ayar daha uygulandı" "Tarihli tam liste raporda (MrClean bölümü). Önce yukarıdaki, belirtiyle ilgili ayarları deneyin.")) }
+    }
+
+    # 3) Windows olaylari (son 14 gun)
+    & $step "Windows olay günlükleri okunuyor (son 14 gün)..."
+    & $sec "Windows olayları (son 14 gün)"
+    $from = (Get-Date).AddDays(-14)
+    $evs = @()
+    try { $evs = @(Get-WinEvent -FilterHashtable @{ LogName = "System"; StartTime = $from; Id = 41, 6008, 1001, 4101, 20, 12, 13, 1074 } -ErrorAction Stop) } catch {}
+    $whea = @(); try { $whea = @(Get-WinEvent -FilterHashtable @{ LogName = "System"; StartTime = $from; ProviderName = "Microsoft-Windows-WHEA-Logger" } -ErrorAction Stop) } catch {}
+    # Id 1000'i baska saglayicilar da kullanir (or. oyun istemcisi "The game ... exited") -> yalniz "Application Error"
+    $crash = @(); try { $crash = @(Get-WinEvent -FilterHashtable @{ LogName = "Application"; StartTime = $from; Id = 1000; ProviderName = "Application Error" } -MaxEvents 200 -ErrorAction Stop) } catch {}
+    Do-Events
+    $unexp = @($evs | Where-Object { $_.Id -in 41, 6008 })
+    $bug   = @($evs | Where-Object { $_.Id -eq 1001 -and $_.ProviderName -match "BugCheck|WER-SystemErrorReporting" })
+    $tdr   = @($evs | Where-Object { $_.Id -eq 4101 })
+    $wuf   = @($evs | Where-Object { $_.Id -eq 20 -and $_.ProviderName -match "WindowsUpdateClient" })
+    $fmtD  = { param($arr) (@($arr | Sort-Object TimeCreated -Descending | Select-Object -First 4 | ForEach-Object { $_.TimeCreated.ToString("dd.MM HH:mm") }) -join ", ") }
+    if ($unexp.Count) { $F.Add((New-MrCleanDiagFinding "warn" "$($unexp.Count) beklenmeyen kapanma / yeniden başlama" ("Son: " + (& $fmtD $unexp) + ". Elektrik kesintisi, donma ya da açılamama sonrası güç düğmesiyle kapatma bunu yazar."))) }
+    if ($bug.Count)   { $F.Add((New-MrCleanDiagFinding "warn" "$($bug.Count) mavi ekran (BugCheck)" ("Son: " + (& $fmtD $bug) + ". Ayrıntı raporda."))) }
+    if ($tdr.Count)   { $F.Add((New-MrCleanDiagFinding "warn" "Ekran kartı sürücüsü $($tdr.Count) kez yanıt vermeyi kesti ve kurtarıldı" ("Son: " + (& $fmtD $tdr) + "."))) }
+    if ($whea.Count)  { $F.Add((New-MrCleanDiagFinding "warn" "$($whea.Count) donanım hatası kaydı (WHEA)" ("Son: " + (& $fmtD $whea) + ". İşlemci, bellek ya da PCIe aygıtı hata bildirdi; hız aşırtma / XMP ile ilişkili olabilir."))) }
+    if ($wuf.Count)   { $F.Add((New-MrCleanDiagFinding "info" "$($wuf.Count) Windows Update kurulum hatası" ("Son: " + (& $fmtD $wuf) + "."))) }
+    if ($crash.Count) {
+        $top = @($crash | ForEach-Object { try { "$($_.Properties[0].Value)" } catch { "?" } } | Group-Object | Sort-Object Count -Descending | Select-Object -First 4 | ForEach-Object { "$($_.Name) ($($_.Count))" })
+        $F.Add((New-MrCleanDiagFinding "info" "$($crash.Count) program çökmesi" ("En çok: " + ($top -join ", ") + ".")))
+    }
+    if (-not ($unexp.Count + $bug.Count + $tdr.Count + $whea.Count)) { $F.Add((New-MrCleanDiagFinding "ok" "Son 14 günde kapanma, mavi ekran, sürücü çökmesi ya da donanım hatası yok" "")) }
+    foreach ($e in (@($evs) + @($whea) | Sort-Object TimeCreated)) {
+        $m = ("$($e.Message)" -replace "\s+", " "); if ($m.Length -gt 220) { $m = $m.Substring(0, 220) }
+        $L.Add(("{0:yyyy-MM-dd HH:mm:ss}  {1,-5} {2}: {3}" -f $e.TimeCreated, $e.Id, $e.ProviderName, $m))
+    }
+    $Mach["Events"] = [ordered]@{ Unexpected = $unexp.Count; BugCheck = $bug.Count; GpuReset = $tdr.Count; Whea = $whea.Count; WuFail = $wuf.Count; AppCrash = $crash.Count }
+
+    # 4) Soruna ozel denetimler
+    if ($Type -eq "clip") {
+        & $step "Pano ve ekran alıntısı denetleniyor..."
+        & $sec "Pano / ekran alıntısı"
+        $svc = @(Get-Service -Name "cbdhsvc_*" -ErrorAction SilentlyContinue | Select-Object -First 1)
+        $st = (Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\cbdhsvc" -Name Start -ErrorAction SilentlyContinue).Start
+        $L.Add("cbdhsvc: $(if ($svc) { $svc[0].Status } else { 'yok' })  Start=$st")
+        if ($svc -and "$($svc[0].Status)" -eq "Running") { $F.Add((New-MrCleanDiagFinding "ok" "Pano servisi çalışıyor" "cbdhsvc: Çalışıyor.")) }
+        elseif (-not $listed.ContainsKey("Pano Geçmişi Servisini Kapat (cbdhsvc)")) { $F.Add((New-MrCleanDiagFinding "warn" "Pano servisi çalışmıyor" "cbdhsvc durumu: $(if ($svc) { $svc[0].Status } else { 'bulunamadı' }), Start=$st.")) }
+        try {
+            if (-not ("MrClean.DiagU32" -as [type])) {
+                Add-Type -Namespace MrClean -Name DiagU32 -MemberDefinition '[DllImport("user32.dll")] public static extern IntPtr GetOpenClipboardWindow(); [DllImport("user32.dll")] public static extern IntPtr GetClipboardOwner(); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);'
+            }
+            $h = [MrClean.DiagU32]::GetOpenClipboardWindow()
+            if ($h -ne [IntPtr]::Zero) {
+                $cpid = [uint32]0; [void][MrClean.DiagU32]::GetWindowThreadProcessId($h, [ref]$cpid)
+                $pn = (Get-Process -Id $cpid -ErrorAction SilentlyContinue).ProcessName
+                $F.Add((New-MrCleanDiagFinding "warn" "Pano şu an kilitli: $pn" "Bu program panoyu açık tutuyor; o açık kaldıkça başka uygulama kopyalayamaz. Programı kapatıp deneyin."))
+                $L.Add("Panoyu açık tutan: $pn (PID $cpid)")
+            } else { $F.Add((New-MrCleanDiagFinding "ok" "Pano şu an kilitli değil" "Sorun yeniden olduğunda raporu o anda alırsanız panoyu tutan program yakalanır.")) }
+        } catch { $L.Add("Pano sahibi okunamadı: $($_.Exception.Message)") }
+        $sk = Get-AppxPackage -Name "Microsoft.ScreenSketch" -ErrorAction SilentlyContinue
+        $L.Add("Ekran Alıntısı Aracı: $(if ($sk) { $sk.Version } else { 'kurulu değil' })")
+        if (-not $sk) { $F.Add((New-MrCleanDiagFinding "warn" "Ekran Alıntısı Aracı kurulu değil" "PrtSc ve Win+Shift+S bu uygulamayı kullanır; Microsoft Store'dan kurulabilir.")) }
+        $ap = Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -ErrorAction SilentlyContinue
+        $allow = @($ap.LetAppsRunInBackground_ForceAllowTheseApps)
+        $L.Add("LetAppsRunInBackground=$($ap.LetAppsRunInBackground)  istisnalar: $($allow -join ', ')")
+        if ("$($ap.LetAppsRunInBackground)" -eq "2" -and -not ($allow -like "Microsoft.ScreenSketch*") -and -not $listed.ContainsKey("Arka Plan Uygulamalarını Kapat (Tüm Kullanıcılar — İlke)")) {
+            $F.Add((New-MrCleanDiagFinding "warn" "Ekran Alıntısı Aracı arka planda çalışamıyor" "Mağaza uygulamalarının arka plan izni ilkeyle kapalı (MrClean dışında ayarlanmış)."))
+        }
+        $prt = (Get-ItemProperty "HKCU:\Control Panel\Keyboard" -Name PrintScreenKeyForSnippingEnabled -ErrorAction SilentlyContinue).PrintScreenKeyForSnippingEnabled
+        $L.Add("PrintScreenKeyForSnippingEnabled: $prt")
+        if ("$prt" -eq "0") { $F.Add((New-MrCleanDiagFinding "info" "PrtSc tuşu Ekran Alıntısı'nı açmıyor" "Ayarlar > Erişilebilirlik > Klavye'de kapatılmış; PrtSc yalnız ekranı panoya kopyalar ya da başka bir program (OneDrive, Lightshot, ShareX) tuşu alır.")) }
+        $cl = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match "^(Razer|RazerAppEngine|RazerLite|nvcontainer|NVIDIA Overlay|Discord|ShareX|Greenshot|Lightshot|Ditto|ClipboardFusion|PowerToys|TeamViewer|AnyDesk|rdpclip|vmtoolsd|VBoxTray|OneDrive)" } | Select-Object -ExpandProperty ProcessName -Unique)
+        $L.Add("Panoyla çalışabilecek açık programlar: $($cl -join ', ')")
+        if ($cl.Count) { $F.Add((New-MrCleanDiagFinding "info" "Panoyla çalışabilecek programlar açık" (($cl -join ", ") + ". Sorun olduğu anda bunlardan biri panoyu tutuyor olabilir."))) }
+    }
+    elseif ($Type -eq "boot") {
+        & $step "Açılış ayarları denetleniyor..."
+        & $sec "Açılış"
+        $srt = Join-Path $env:SystemRoot "System32\LogFiles\Srt\SrtTrail.txt"
+        if (Test-Path $srt) {
+            $wt = (Get-Item $srt).LastWriteTime
+            $L.Add("SrtTrail.txt ($wt):"); try { Get-Content $srt -Tail 40 -ErrorAction Stop | ForEach-Object { $L.Add("  $_") } } catch {}
+            if ($wt -gt $from) { $F.Add((New-MrCleanDiagFinding "warn" "Windows Başlangıç Onarımı çalışmış ($($wt.ToString('dd.MM.yyyy HH:mm')))" "Onarımın bulduğu neden raporda (SrtTrail.txt).")) }
+        } else { $L.Add("SrtTrail.txt yok") }
+        $boots = @($evs | Where-Object { $_.Id -eq 12 }).Count
+        $L.Add("Son 14 günde açılış: $boots")
+        $gd = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" -ErrorAction SilentlyContinue
+        $sch = Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler" -ErrorAction SilentlyContinue
+        $L.Add("GraphicsDrivers: HwSchMode=$($gd.HwSchMode) TdrDelay=$($gd.TdrDelay) TdrLevel=$($gd.TdrLevel)  Scheduler: VsyncIdleTimeout=$($sch.VsyncIdleTimeout) EnablePreemption=$($sch.EnablePreemption)")
+        $L.Add("SvcHostSplitThresholdInKB: $((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control' -Name SvcHostSplitThresholdInKB -ErrorAction SilentlyContinue).SvcHostSplitThresholdInKB)")
+        $L.Add("HiberbootEnabled: $((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power' -Name HiberbootEnabled -ErrorAction SilentlyContinue).HiberbootEnabled)")
+        try { Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Enum\PCI" -ErrorAction Stop | ForEach-Object { Get-ChildItem $_.PSPath -ErrorAction SilentlyContinue } | ForEach-Object {
+                $cls = (Get-ItemProperty $_.PSPath -Name Class -ErrorAction SilentlyContinue).Class
+                if ($cls -eq "Display") { $msi = (Get-ItemProperty (Join-Path $_.PSPath "Device Parameters\Interrupt Management\MessageSignaledInterruptProperties") -Name MSISupported -ErrorAction SilentlyContinue).MSISupported; $L.Add("Ekran kartı MSISupported: $msi  ($((Get-ItemProperty $_.PSPath -Name DeviceDesc -ErrorAction SilentlyContinue).DeviceDesc))") }
+            } } catch {}
+        try { $bcd = @(& bcdedit /enum "{current}" 2>&1); $L.Add("--- bcdedit {current} ---"); foreach ($b in $bcd) { $L.Add("  $b") } } catch {}
+    }
+    else { & $sec "Diğer"; $L.Add("Soruna özel denetim yok; genel bilgiler ve zaman ilişkisi kullanıldı.") }
+
+    $Mach["Findings"] = @($F | ForEach-Object { [ordered]@{ Level = $_.Level; Title = $_.Title; Tweak = $_.Tweak } })
+    & $step ""
+    return [pscustomobject]@{ Type = $Type; Since = $Since; Findings = $F; Lines = $L; Machine = $Mach }
+}
+
+# Raporu masaustune zip olarak yazar; okunur kopya %TEMP%'te kalir. Donus: @{ Zip; Txt; Summary }
+function Export-MrCleanDiagReport($R) {
+    $ts = Get-Date -Format "yyyyMMdd_HHmmss"
+    $dir = Join-Path $env:TEMP "MrClean_Tani_$ts"
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    $utf8 = New-Object Text.UTF8Encoding($true)
+    $tn = @{ boot = "Açılış / siyah ekran"; clip = "Kopyala-yapıştır / ekran alıntısı"; other = "Diğer" }
+    $sum = New-Object System.Collections.Generic.List[string]
+    $sum.Add("MrClean Tanı Raporu — $(Get-Date -Format 'dd.MM.yyyy HH:mm') — sorun: $($tn[$R.Type])$(if ($R.Since) { ', başlangıç ' + $R.Since.ToString('dd.MM.yyyy') }) — MrClean v$($global:AppVersion)")
+    foreach ($f in $R.Findings) {
+        $mark = switch ($f.Level) { "warn" { "[!]" } "ok" { "[ok]" } default { "[i]" } }
+        $sum.Add("$mark $($f.Title)$(if ($f.Detail) { ' — ' + $f.Detail })")
+    }
+    $all = @($sum) + @("") + @($R.Lines)
+    $txt = Join-Path $dir "rapor.txt"
+    [IO.File]::WriteAllText($txt, (Protect-MrCleanDiagText ($all -join "`r`n")), $utf8)
+    [IO.File]::WriteAllText((Join-Path $dir "makine.json"), (Protect-MrCleanDiagText ($R.Machine | ConvertTo-Json -Depth 6)), $utf8)
+    try {
+        $th = Join-Path $LogsDir "tweak_history.log"
+        if (Test-Path $th) { [IO.File]::WriteAllText((Join-Path $dir "tweak_history_son.log"), (Protect-MrCleanDiagText ((Get-Content $th -Tail 400 -Encoding UTF8) -join "`r`n")), $utf8) }
+        $i = 0
+        foreach ($sf in @(Get-ChildItem $LogsDir -Filter "session*.log" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 2)) {
+            $i++; [IO.File]::WriteAllText((Join-Path $dir "oturum$i.log"), (Protect-MrCleanDiagText ((Get-Content $sf.FullName -Tail 400 -Encoding UTF8) -join "`r`n")), $utf8)
+        }
+    } catch {}
+    $zip = Join-Path ([Environment]::GetFolderPath("Desktop")) "MrClean_Tani_$ts.zip"
+    Compress-Archive -Path (Join-Path $dir "*") -DestinationPath $zip -Force
+    return @{ Zip = $zip; Txt = $txt; Summary = (Protect-MrCleanDiagText ($sum -join "`r`n")) }
+}
+
+# §180: tek tek geri alma / yeniden uygulama sonrasi (Tani Raporu, Aktivite gecmisi) Uygula akisindaki sonraki adim:
+# yeniden baslatma isteyen varsa Show-RestartDialog (Gezgin'i de kapsar); yoksa RestartExplorer "Hard" icin sorulur, "Soft" icin yenilenir.
+function Complete-MrCleanSingleReverse($Tweaks, [string]$Source = "") {
+    $tw = @($Tweaks | Where-Object { $_ })
+    if ($tw.Count -eq 0) { return }
+    $rb = @($tw | Where-Object { Test-TweakNeedsReboot $_ })
+    if ($rb.Count -gt 0) { WpfLog "[$Source] Yeniden başlatma gerekiyor: $(@($rb | ForEach-Object { $_.Name }) -join ', ')"; Show-RestartDialog; return }
+    $hard = @($tw | Where-Object { "$($_.RestartExplorer)" -eq "Hard" -or "$($_.RestartExplorer)" -eq "True" })
+    $soft = @($tw | Where-Object { "$($_.RestartExplorer)" -eq "Soft" })
+    if ($hard.Count -gt 0) {
+        $msg = "Bu değişikliğin geçerli olması için Windows Gezgini'nin yeniden başlatılması gerekiyor:`n`n  " + (@($hard | ForEach-Object { $_.Name }) -join "`n  ") + "`n`nAçık Gezgin pencereleri kapanır, görev çubuğu bir an kaybolup geri gelir. Şimdi yapılsın mı?"
+        if ((Show-MrCleanMessage -Text $msg -Title "Gezgin'i yeniden başlat" -Buttons YesNo -Icon Question) -eq "Yes") { Invoke-ExplorerHardRestart }
+        else { WpfLog "[$Source] Gezgin yeniden başlatılmadı; değişiklik Gezgin yeniden başlayınca (ya da oturum yeniden açılınca) geçerli olur." }
+    } elseif ($soft.Count -gt 0) { try { Invoke-ShellSoftRefresh } catch {} }
+}
+
+# Rapordaki "geri al" dugmesi: tek tweak'i normal Geri Al yoluyla geri alir (aktivite gecmisi ve uygulanan liste guncellenir)
+function Undo-MrCleanDiagTweak([string]$Name) {
+    $tw = Find-TweakByName $Name
+    if (-not $tw) { return @{ Ok = $false; Reason = "Tweak tanımı bulunamadı: $Name" } }
+    $r = Invoke-SingleActivityReverse -Entry ([pscustomobject]@{ TweakName = $Name; Action = 'Apply' })
+    if ($r.Ok) {
+        Write-TweakAuditLog -Operation "DiagReportUndo" -Undone @($tw)
+        Update-MrCleanAppliedList -Enabled @() -Disabled @($tw)
+        try { if ($global:TweakStatusCache) { [void]$global:TweakStatusCache.Remove($Name) } } catch {}
+        # §179: Tweaks sekmesindeki kosulun aynisi (RequiresReboot, NetProfile, gecikme alt kategorileri...)
+        $r.Reboot = [bool](Test-TweakNeedsReboot $tw)
+        $r.Tweak = $tw
+        WpfLog "[Tanı Raporu] Geri alındı: $Name$(if ($r.Reboot) { ' (yeniden başlatma gerekiyor)' })"
+    } else { WpfLog "[Tanı Raporu] Geri alınamadı: $Name ($($r.Reason))" }
+    return $r
+}
+
+function Show-MrCleanDiagReport {
+    try {
+        $xd = @"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@to_diag@@" Height="760" Width="760" MinWidth="620" MinHeight="520"
+        Background="#0F1115" Foreground="#E6E8EB" FontFamily="{DynamicResource UiFont}" FontSize="14" WindowStartupLocation="CenterScreen" WindowStyle="ToolWindow" ResizeMode="CanResize">
+    <Window.Resources>
+$($global:SubTheme)
+        <Style x:Key="DrChip" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#A9B0BB"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Bd" Height="30" CornerRadius="15" Background="#161920" BorderBrush="#2A2F39" BorderThickness="1" Padding="12,0">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#3E4552"/><Setter Property="Foreground" Value="#E6E8EB"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Bd" Property="Background" Value="#1C2433"/><Setter TargetName="Bd" Property="BorderBrush" Value="#4C8DFF"/><Setter Property="Foreground" Value="White"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="22,18">
+        <TextBlock Text="@@to_diag@@" Style="{StaticResource SwTitle}"/>
+        <TextBlock Text="@@dr_sub@@" Foreground="#8A919C" FontSize="13" Margin="0,3,0,0" TextWrapping="Wrap"/>
+        <TextBlock Text="@@dr_q1@@" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+        <WrapPanel>
+            <RadioButton x:Name="drBoot" GroupName="DrType" Style="{StaticResource DrChip}" Content="@@dr_t_boot@@"/>
+            <RadioButton x:Name="drClip" GroupName="DrType" Style="{StaticResource DrChip}" Content="@@dr_t_clip@@"/>
+            <RadioButton GroupName="DrType" Style="{StaticResource DrChip}" Content="@@dr_t_sound@@" IsEnabled="False"/>
+            <RadioButton GroupName="DrType" Style="{StaticResource DrChip}" Content="@@dr_t_net@@" IsEnabled="False"/>
+            <RadioButton GroupName="DrType" Style="{StaticResource DrChip}" Content="@@dr_t_game@@" IsEnabled="False"/>
+            <RadioButton x:Name="drOther" GroupName="DrType" Style="{StaticResource DrChip}" Content="@@dr_t_other@@"/>
+        </WrapPanel>
+        <TextBlock Text="@@dr_since@@" Foreground="#A9B0BB" FontSize="13" Margin="0,6,0,6"/>
+        <TextBox x:Name="drSince" Width="220" HorizontalAlignment="Left" Height="32" Padding="8,5" Background="#0F1115" Foreground="#E6E8EB" BorderBrush="#2C313B" CaretBrush="#E6E8EB" FontSize="13"/>
+        <TextBlock Text="@@dr_q2@@" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+        <TextBlock Text="✓  @@dr_inc_sys@@" FontSize="13" Margin="0,2" TextWrapping="Wrap"/>
+        <TextBlock Text="✓  @@dr_inc_mc@@" FontSize="13" Margin="0,2" TextWrapping="Wrap"/>
+        <TextBlock Text="✓  @@dr_inc_ev@@" FontSize="13" Margin="0,2" TextWrapping="Wrap"/>
+        <TextBlock Text="✓  @@dr_inc_sp@@" FontSize="13" Margin="0,2" TextWrapping="Wrap"/>
+        <TextBlock Text="🔒  @@dr_mask@@" Foreground="#8A919C" FontSize="12.5" Margin="0,6,0,0"/>
+        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+            <Button x:Name="drStart" Style="{StaticResource SwBtnPrimary}" Content="@@dr_start@@" MinWidth="150" IsEnabled="False"/>
+            <TextBlock x:Name="drStatus" Text="@@dr_time@@" Foreground="#6B7280" FontSize="12.5" VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </StackPanel>
+        <Border x:Name="drSep" Height="1" Background="#232831" Margin="0,18,0,14" Visibility="Collapsed"/>
+        <TextBlock x:Name="drQ3" Text="@@dr_q3@@" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,0,0,8" Visibility="Collapsed"/>
+        <StackPanel x:Name="drRes"/>
+        <Border x:Name="drSaved" Background="#16241A" BorderBrush="#2E5A3A" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,12,0,0" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="drSavedTxt" FontSize="13" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="drOpen" Style="{StaticResource SwBtn}" Content="@@dr_open@@" Margin="0,0,8,0"/>
+                    <Button x:Name="drRead" Style="{StaticResource SwBtn}" Content="@@dr_read@@" Margin="0,0,8,0"/>
+                    <Button x:Name="drCopy" Style="{StaticResource SwBtn}" Content="@@dr_copy@@"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+    </ScrollViewer>
+</Window>
+"@
+        $dw = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader ([xml](Localize-Xaml $xd))))
+        Initialize-SubWindow $dw
+        $c = @{}
+        foreach ($n in 'drBoot', 'drClip', 'drOther', 'drSince', 'drStart', 'drStatus', 'drSep', 'drQ3', 'drRes', 'drSaved', 'drSavedTxt', 'drOpen', 'drRead', 'drCopy') { $c[$n] = $dw.FindName($n) }
+        $script:DiagCtl = $c
+        $script:DiagOut = $null
+        $enable = { $script:DiagCtl.drStart.IsEnabled = $true }
+        foreach ($n in 'drBoot', 'drClip', 'drOther') { $c[$n].Add_Checked($enable) }
+
+        $c.drStart.Add_Click({
+            $k = $script:DiagCtl
+            $type = if ($k.drBoot.IsChecked) { "boot" } elseif ($k.drClip.IsChecked) { "clip" } else { "other" }
+            $since = $null; $raw = "$($k.drSince.Text)".Trim()
+            if ($raw) {
+                $d = [datetime]::MinValue
+                if ([datetime]::TryParseExact($raw, [string[]]@("dd.MM.yyyy", "d.M.yyyy", "dd/MM/yyyy", "d/M/yyyy", "yyyy-MM-dd"), [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$d)) { $since = $d }
+            }
+            $k.drStart.IsEnabled = $false; $k.drRes.Children.Clear(); $k.drSaved.Visibility = 'Collapsed'
+            $k.drSep.Visibility = 'Visible'; $k.drQ3.Visibility = 'Visible'
+            WpfLog "[Tanı Raporu] Tarama başladı (sorun: $type$(if ($since) { ', başlangıç ' + $since.ToString('dd.MM.yyyy') }))."
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            try {
+                $prog = { param($m) $script:DiagCtl.drStatus.Text = $m; Do-Events }
+                $res = Invoke-MrCleanDiagScan -Type $type -Since $since -Progress $prog
+                $bc = New-Object Windows.Media.BrushConverter
+                $order = @{ warn = 0; info = 1; ok = 2 }
+                foreach ($f in ($res.Findings | Sort-Object { $order[$_.Level] })) {
+                    $col = switch ($f.Level) { "warn" { "#F2C46D" } "ok" { "#7BD88F" } default { "#8CB4FF" } }
+                    $sym = switch ($f.Level) { "warn" { [string][char]0x26A0 } "ok" { [string][char]0x2713 } default { [string][char]0x2139 } }
+                    $bd = New-Object Windows.Controls.Border
+                    $bd.Background = $bc.ConvertFromString("#171A20"); $bd.BorderBrush = $bc.ConvertFromString("#232831"); $bd.BorderThickness = 1
+                    $bd.CornerRadius = 8; $bd.Padding = "14,10"; $bd.Margin = "0,0,0,8"
+                    $g = New-Object Windows.Controls.Grid
+                    foreach ($gl in @([Windows.GridLength]::Auto, (New-Object Windows.GridLength(1, [Windows.GridUnitType]::Star)), [Windows.GridLength]::Auto)) { $cd = New-Object Windows.Controls.ColumnDefinition; $cd.Width = $gl; [void]$g.ColumnDefinitions.Add($cd) }
+                    $ic = New-Object Windows.Controls.TextBlock; $ic.Text = $sym; $ic.FontSize = 16; $ic.Foreground = $bc.ConvertFromString($col); $ic.Margin = "0,0,12,0"; [void]$g.Children.Add($ic)
+                    $sp = New-Object Windows.Controls.StackPanel; [Windows.Controls.Grid]::SetColumn($sp, 1)
+                    $t1 = New-Object Windows.Controls.TextBlock; $t1.Text = $f.Title; $t1.FontWeight = "SemiBold"; $t1.FontSize = 13.5; $t1.TextWrapping = "Wrap"; [void]$sp.Children.Add($t1)
+                    if ($f.Detail) { $t2 = New-Object Windows.Controls.TextBlock; $t2.Text = $f.Detail; $t2.Foreground = $bc.ConvertFromString("#8A919C"); $t2.FontSize = 12.5; $t2.TextWrapping = "Wrap"; $t2.Margin = "0,3,0,0"; [void]$sp.Children.Add($t2) }
+                    [void]$g.Children.Add($sp)
+                    if ($f.Tweak -and $f.Level -ne "ok") {
+                        $ub = New-Object Windows.Controls.Button; $ub.Content = (T "dr_undo"); $ub.Tag = $f.Tweak; $ub.VerticalAlignment = "Center"; $ub.Margin = "12,0,0,0"
+                        try { $ub.Style = $dw.FindResource("SwBtn") } catch {}
+                        [Windows.Controls.Grid]::SetColumn($ub, 2)
+                        $ub.Add_Click({
+                            $nm = "$($this.Tag)"
+                            if ((Show-MrCleanMessage -Text "'$nm' geri alınsın mı?`n`nNormal Geri Al gibi çalışır; işlem geçmişine yazılır. Bazı ayarlar yeniden başlatınca geçerli olur." -Title "Tanı Raporu" -Buttons YesNo -Icon Question) -ne "Yes") { return }
+                            $rr = Undo-MrCleanDiagTweak $nm
+                            if ($rr.Ok) {
+                                $this.Content = $(if ($rr.Reboot) { "Geri alındı — yeniden başlatın" } else { "Geri alındı" }); $this.IsEnabled = $false
+                                Complete-MrCleanSingleReverse @($rr.Tweak) "Tanı Raporu"
+                            }
+                            else { Show-MrCleanMessage -Text "Geri alınamadı: $($rr.Reason)" -Title "Tanı Raporu" -Icon Warning | Out-Null }
+                        })
+                        [void]$g.Children.Add($ub)
+                    }
+                    $bd.Child = $g; [void]$k.drRes.Children.Add($bd)
+                }
+                $out = Export-MrCleanDiagReport $res
+                $script:DiagOut = $out
+                $kb = [math]::Round((Get-Item $out.Zip).Length / 1KB)
+                $k.drSavedTxt.Text = [string][char]0x2705 + " " + $out.Zip + " ($kb KB)"
+                $k.drSaved.Visibility = "Visible"
+                $k.drStatus.Text = "{0:N0} sn" -f $sw.Elapsed.TotalSeconds
+                WpfLog "[Tanı Raporu] Bitti ($([int]$sw.Elapsed.TotalSeconds) sn): $(@($res.Findings | Where-Object { $_.Level -eq 'warn' }).Count) uyarı. Rapor: $($out.Zip)"
+            } catch {
+                $k.drStatus.Text = "Hata: $($_.Exception.Message)"
+                WpfLog "[Tanı Raporu] Hata: $($_.Exception.Message)"
+            } finally { $k.drStart.IsEnabled = $true }
+        })
+        $c.drOpen.Add_Click({ try { if ($script:DiagOut) { Start-Process explorer.exe -ArgumentList "/select,`"$($script:DiagOut.Zip)`"" } } catch {} })
+        $c.drRead.Add_Click({ try { if ($script:DiagOut) { Start-Process notepad.exe -ArgumentList "`"$($script:DiagOut.Txt)`"" } } catch {} })
+        $c.drCopy.Add_Click({ try { if ($script:DiagOut) { [System.Windows.Clipboard]::SetText($script:DiagOut.Summary) } } catch {} })
+        try { $dw.Owner = $script:Win } catch {}
+        [void]$dw.ShowDialog()
+    } catch { WpfLog "[Tanı Raporu] Pencere açılamadı: $($_.Exception.Message)" }
 }
 
 # Show-FeedbackWindow: modal form'u acar
@@ -28844,6 +29413,8 @@ $($global:SubTheme)
             }
             $resultMsg += "`n`nTweaks sekmesi otomatik yenilendi. Bazi ayarlar icin Explorer veya reboot gerekebilir."
             [void](Show-MrCleanMessage -Text $resultMsg -Title "Geri Al Sonucu" -Icon Info)
+            # §179 / §180: yeniden baslatma ya da Gezgin yeniden baslatma isteyen tweak geri alindiysa / yeniden uygulandiysa
+            Complete-MrCleanSingleReverse (@($newApplied) + @($newUndone)) "Aktivite"
 
             Refresh-ActivityList
         }
@@ -31454,6 +32025,8 @@ $btnActivityLog.Add_Click({
 
 # v1.3.0 (§78): Sürücü yedeği (DISM driver export) — eski Araçlar menüsünden Araçlar sayfasındaki karta taşındı.
 $btnDriverBackup.Add_Click($script:ExportDriversBlock)
+# v2.0.7 (§178): Tanı Raporu
+if ($btnDiagReport) { $btnDiagReport.Add_Click({ Show-MrCleanDiagReport }) }
 
 # v1.2.10: Performans Benchmark — 6 metrikli olcum suite (timer/ping/dns/dpc/ram/system).
 # Tweak Apply oncesi+sonrasi snapshot alip karsilastirma ile gercek etkiyi gosterir.
