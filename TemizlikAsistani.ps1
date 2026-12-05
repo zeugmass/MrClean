@@ -12,6 +12,8 @@
 # PS2EXE -NoConsole modu: pipeline output (orn. $true/$false) Out-Default uzerinden
 # MessageBox'a yonlendiriliyor, "False" spam veriyor. Out-Default'u no-op yaparak
 # tum default output'u susturuyoruz (GUI app oldugu icin console output zaten anlamsiz).
+# §182: betigin ilk satiri — surec baslangicindan buraya: PowerShell / .NET yuklenmesi + betigin okunup derlenmesi
+$global:BootScriptT0 = [DateTime]::Now
 function global:Out-Default {
     [CmdletBinding()]
     param([Parameter(ValueFromPipeline=$true)] $InputObject)
@@ -404,7 +406,9 @@ public class CpuStress {
 }
 "@
 # Derleyici sadece 1 kez çalışır
+$global:BootAddTypeT0 = [DateTime]::Now   # §182: soguk acilista C# derlemesinin (csc.exe) suresi
 Add-Type -TypeDefinition $nativeCode -Language CSharp
+$global:BootAddTypeMs = [int]([DateTime]::Now - $global:BootAddTypeT0).TotalMilliseconds
 
 # --- KONSOL PENCERESİNİ GİZLEME VE DEBUG SWITCH İÇİN GLOBAL HANDLE ---
 # Defansif: PS2EXE Console mode'da console acilirsa hemen gizle.
@@ -559,6 +563,11 @@ try {
     $global:BootT0 = [Diagnostics.Stopwatch]::StartNew()
 } catch {}
 if (-not $global:BootT0) { $global:BootT0 = [Diagnostics.Stopwatch]::StartNew() }
+# §182: soguk baslangic olcumu — surecin baslamasindan (EXE'ye tiklama / gorev) betigin bu satirina kadar gecen sure ve
+# bilgisayarin ne zamandir acik oldugu (Stopwatch zaman damgasi Windows'ta acilistan beri sayar). Yeniden baslatma sonrasi
+# ilk acilis yavas sikayeti (3-4 sn pencere yok): gecikmenin betikten once mi sonra mi oldugunu ayirmak icin.
+try { $global:BootProcMs = [int]((Get-Date) - [Diagnostics.Process]::GetCurrentProcess().StartTime).TotalMilliseconds } catch { $global:BootProcMs = $null }
+try { $global:BootUpMin = [int]([Diagnostics.Stopwatch]::GetTimestamp() / [Diagnostics.Stopwatch]::Frequency / 60) } catch { $global:BootUpMin = $null }
 
 $Winapp2Path = "$DatabaseDir\Winapp2.ini"
 $UserConfigPath = "$ConfigDir\user_config.json"
@@ -630,7 +639,7 @@ $global:DetectedGpuVendors = $null
 # AppVersion: Mevcut programin SemVer numarasi. Her release'de elle artirilir + GitHub'a tag olarak push edilir.
 # GitHub Actions tag'i alir, PS2EXE ile EXE compile eder, Release olusturur, SHA256SUMS yazar.
 # Program acilis kontrolu bu sayiyi GitHub'taki en son release tag'i ile karsilastirir.
-$global:AppVersion = "2.0.7"
+$global:AppVersion = "2.0.8"
 
 # v1.3.0: Windows surum bilgisi — Tweaks sekmesi uyumluluk filtresi (tweak.MinBuild / tweak.MaxBuild) ve
 # ust bilgi bandi icin. 24H2=26100, 25H2=26200, 26H2=26300 (ortak servis dali, eKB ile surum degisir).
@@ -12150,7 +12159,15 @@ $script:MrCleanSvcDefaults = @{
     logi_joy_bus_enum='3|'; logi_joy_vir_hid='3|'; SteelSeries_Sonar_VAD='3|'
 }
 function Test-MrCleanServicesExist([string[]]$Names) {
-    foreach ($n in $Names) { if (Test-Path -LiteralPath "HKLM:\SYSTEM\CurrentControlSet\Services\$n") { return $true } }
+    # §183: .NET ile acilir (Test-Path saglayicisi olmayan anahtarda ad basina ~25 ms); ayni soru, ayni sonuc
+    foreach ($n in $Names) {
+        if (-not $n) { continue }
+        $k = $null
+        try { $k = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("SYSTEM\CurrentControlSet\Services\$n") }
+        catch [System.Security.SecurityException] { return $true }   # okuma izni yok = anahtar var
+        catch {}
+        if ($k) { $k.Close(); return $true }
+    }
     return $false
 }
 # Bu Windows'ta bulunan servislerin hepsi istenen Start degerindeyse $true; hicbiri yoksa $false.
@@ -15016,6 +15033,9 @@ function Load-Tweak-Tree {
     }
     $script:TweakTreeBuilding = $true
     $script:TweakTreeRebuildQueued = $false
+    # §183: sure ayrintisi (satir kurma / acilis arayuz pompasi / EndInit / sonraki adimlar) — kayda [ÖLÇÜM] satiri
+    $ttSw = [Diagnostics.Stopwatch]::StartNew(); $ttPumpMs = 0; $ttRows = 0
+    $script:TweakHwReasonMemo = @{}   # §183: donanim gerekcesi bellegi yalniz bu kurulum + ozet suresince
     # BeginInit: WPF layout hesaplamalarını toplu yapar, her ekleme sonrası render yapmaz → daha hızlı
     $tvTweaks.BeginInit()
     $tvTweaks.Items.Clear()
@@ -15075,7 +15095,7 @@ function Load-Tweak-Tree {
                     foreach ($tweak in $group.Group) {
                         try {
                             $tweakItem = Create-Tweak-Item $tweak $true "$catName · $($group.Name)"
-                            $subCatItem.Items.Add($tweakItem) | Out-Null
+                            $subCatItem.Items.Add($tweakItem) | Out-Null; $ttRows++
                         } catch { WpfLog "[UYARI] Tweak yüklenemedi: $($tweak.Name) — $($_.Exception.Message)" }
                     }
                     $catItem.Items.Add($subCatItem) | Out-Null
@@ -15084,25 +15104,32 @@ function Load-Tweak-Tree {
                     foreach ($tweak in $group.Group) {
                         try {
                             $tweakItem = Create-Tweak-Item $tweak $false $catName
-                            $catItem.Items.Add($tweakItem) | Out-Null
+                            $catItem.Items.Add($tweakItem) | Out-Null; $ttRows++
                         } catch { WpfLog "[UYARI] Tweak yüklenemedi: $($tweak.Name) — $($_.Exception.Message)" }
                     }
                 }
             }
             $tvTweaks.Items.Add($catItem) | Out-Null
-            if (Test-BootOverlayVisible) { Pump-BootUi }
+            if (Test-BootOverlayVisible) { $pSw = [Diagnostics.Stopwatch]::StartNew(); Pump-BootUi; $ttPumpMs += $pSw.ElapsedMilliseconds }
         }
     } catch {
         WpfLog "[HATA] Tweak ağacı yüklenirken sorun oluştu: $($_.Exception.Message)"
     } finally {
+        $ttBuildMs = $ttSw.ElapsedMilliseconds
         $tvTweaks.EndInit()
+        $ttEndMs = $ttSw.ElapsedMilliseconds - $ttBuildMs
         $script:TweakTreeBuilding = $false
         $script:TweakTreeReady = $true
     }
     # v1.3.0: Windows surum bandi + (agac yeniden yuklendiyse) aktif arama filtresini yeniden uygula
+    $ttPostT = $ttSw.ElapsedMilliseconds
     try { Update-TweakSummary $global:TweakStatusCache } catch {}
+    $ttSumMs = $ttSw.ElapsedMilliseconds - $ttPostT
     try { Update-TweakCategoryList } catch {}
+    $ttCatMs = $ttSw.ElapsedMilliseconds - $ttPostT - $ttSumMs
     try { if (($txtTweakSearch -and $txtTweakSearch.Text) -or $script:TweakChipMode -ne "all" -or $script:TweakCatFilter) { Apply-TweakFilter } } catch {}
+    $script:TweakHwReasonMemo = $null
+    try { WpfLog ("[ÖLÇÜM] Tweak ağacı: " + $ttRows + " satır kuruldu " + ($ttBuildMs - $ttPumpMs) + " ms + açılış ekranı yenileme " + $ttPumpMs + " ms | EndInit " + $ttEndMs + " ms | özet / kategori / filtre " + ($ttSw.ElapsedMilliseconds - $ttPostT) + " ms (özet " + $ttSumMs + ", kategori listesi " + $ttCatMs + ")") } catch {}
     # v1.3.0: yumusak acilis (fade-in + hafif yukari kayma)
     try {
         $tvTweaks.Opacity = 0
@@ -15124,7 +15151,7 @@ function Load-Tweak-Tree {
 }
 
 # --- İPUCU (TOOLTIP) GÖRSEL TASARIM MOTORU ---
-function Attach-ToolTip($uiElement, [string]$text) {
+function Attach-ToolTip($uiElement, [string]$text, [switch]$Lazy) {
     if ([string]::IsNullOrWhiteSpace($text)) { 
         $uiElement.ToolTip = $null 
         return 
@@ -15139,6 +15166,64 @@ function Attach-ToolTip($uiElement, [string]$text) {
             $b = [System.Windows.Media.SolidColorBrush][System.Windows.Media.ColorConverter]::ConvertFromString($c); $b.Freeze(); $script:TipBrushes[$c] = $b
         }
     }
+    $tt = New-Object System.Windows.Controls.ToolTip
+    $tt.Template = $script:TipTemplate
+    # §183: $Lazy (Tweaks satirlari) — kutunun icerigi acilista kurulmaz; metin DataContext'te bekler, ilk gosterimde
+    # (ToolTipOpening ya da tekerlek sonrasi elle acilis) Initialize-MrCleanTipContent kurar. Gorunum / konum ayni.
+    if ($Lazy) { $tt.DataContext = $text } else { $tt.Content = New-MrCleanTipContent $text }
+    $tt.Placement = [System.Windows.Controls.Primitives.PlacementMode]::Bottom
+    $tt.VerticalOffset = 2
+    # v1.3.0 (§105): tekerlekle kaydirirken her satirda kutu aciliyordu (kullanici). (1) gecikme 1 sn; (2) BetweenShowDelay 0 —
+    # Windows'un 'ardisik ipucu' kurali (bir kutu acildiktan sonra yan ogede beklemeden acma) kapali; (3) tekerlek cevrilince acik
+    # kutu kapanir ve son tekerlekten 1 sn gecmeden yeni kutu acilmaz (fare satirda hareketsiz durunca / yeniden girince acilir).
+    [System.Windows.Controls.ToolTipService]::SetInitialShowDelay($uiElement, 1000)
+    [System.Windows.Controls.ToolTipService]::SetBetweenShowDelay($uiElement, 0)
+    [System.Windows.Controls.ToolTipService]::SetShowDuration($uiElement, 60000)
+    $tt.Add_Opened({ $script:TipOpen = $this })
+    $tt.Tag = 'MrCleanTip'
+    $uiElement.Add_ToolTipOpening({
+        param($s, $e)
+        if ($script:TipLastWheel -and ([DateTime]::UtcNow - $script:TipLastWheel).TotalMilliseconds -lt 1000) { $e.Handled = $true; return }
+        Initialize-MrCleanTipContent $this.ToolTip
+    })
+    # Elle acilan kutu fare ogeden cikinca kapanir (ToolTipService yalniz kendi actigini kapatir)
+    $uiElement.Add_MouseLeave({ $t = $this.ToolTip; if ($t -is [System.Windows.Controls.ToolTip] -and $t.IsOpen) { $t.IsOpen = $false } })
+    if (-not $script:TipWheelHooked -and $Win) {
+        $script:TipWheelHooked = $true
+        # §105 duzeltme: kaydirma durunca kutu bazen acilip bazen acilmiyordu (Windows'un 1 sn sayaci ile son tekerlek zamani yaris
+        # halindeydi: 995 ms -> iptal, bir daha denenmez). Artik son tekerlekten 1 sn sonra imlecin altindaki ogenin kutusu elle acilir.
+        $script:TipWheelTimer = New-Object System.Windows.Threading.DispatcherTimer
+        $script:TipWheelTimer.Interval = [TimeSpan]::FromMilliseconds(1000)
+        $script:TipWheelTimer.Add_Tick({
+            $script:TipWheelTimer.Stop()
+            try {
+                $o = [System.Windows.Input.Mouse]::DirectlyOver
+                while ($o -and -not ($o -is [System.Windows.FrameworkElement] -and $o.ToolTip -is [System.Windows.Controls.ToolTip] -and "$($o.ToolTip.Tag)" -eq 'MrCleanTip')) {
+                    $o = if ($o -is [System.Windows.Media.Visual] -or $o -is [System.Windows.Media.Media3D.Visual3D]) { [System.Windows.Media.VisualTreeHelper]::GetParent($o) } else { $null }
+                }
+                if ($o -and $o.IsMouseOver -and $o.IsVisible) { $t = $o.ToolTip; Initialize-MrCleanTipContent $t; $t.PlacementTarget = $o; $t.IsOpen = $true }
+            } catch {}
+        })
+        $Win.Add_PreviewMouseWheel({
+            $script:TipLastWheel = [DateTime]::UtcNow
+            if ($script:TipOpen -and $script:TipOpen.IsOpen) { $script:TipOpen.IsOpen = $false }
+            $script:TipWheelTimer.Stop(); $script:TipWheelTimer.Start()
+        })
+    }
+    $uiElement.ToolTip = $tt
+}
+
+# §183: tembel kutu — icerik yoksa DataContext'teki metinden bir kez kurar (sonraki gosterimlerde hazir icerik kullanilir)
+function Initialize-MrCleanTipContent($tt) {
+    try {
+        if ($tt -is [System.Windows.Controls.ToolTip] -and $null -eq $tt.Content -and $tt.DataContext -is [string] -and $tt.DataContext) {
+            $tt.Content = New-MrCleanTipContent ([string]$tt.DataContext)
+        }
+    } catch {}
+}
+
+# §183: kutunun icerigi (eskiden Attach-ToolTip icindeydi; davranis ayni). Fircalar / sablon Attach-ToolTip'in ilk cagrisinda hazirlanir.
+function New-MrCleanTipContent([string]$text) {
     $br = $script:TipBrushes
     $bd = New-Object System.Windows.Controls.Border
     $bd.Background = $br['#1F2430']; $bd.BorderBrush = $br['#3A4354']; $bd.BorderThickness = New-Object System.Windows.Thickness(1)
@@ -15167,45 +15252,7 @@ function Attach-ToolTip($uiElement, [string]$text) {
     $bar.Background = $br['#4C8DFF']; $bar.HorizontalAlignment = 'Left'; $bar.Margin = New-Object System.Windows.Thickness(-9, 1, 0, 1)
     [void]$g.Children.Add($tb); [void]$g.Children.Add($bar)
     $bd.Child = $g
-    $tt = New-Object System.Windows.Controls.ToolTip
-    $tt.Template = $script:TipTemplate
-    $tt.Content = $bd
-    $tt.Placement = [System.Windows.Controls.Primitives.PlacementMode]::Bottom
-    $tt.VerticalOffset = 2
-    # v1.3.0 (§105): tekerlekle kaydirirken her satirda kutu aciliyordu (kullanici). (1) gecikme 1 sn; (2) BetweenShowDelay 0 —
-    # Windows'un 'ardisik ipucu' kurali (bir kutu acildiktan sonra yan ogede beklemeden acma) kapali; (3) tekerlek cevrilince acik
-    # kutu kapanir ve son tekerlekten 1 sn gecmeden yeni kutu acilmaz (fare satirda hareketsiz durunca / yeniden girince acilir).
-    [System.Windows.Controls.ToolTipService]::SetInitialShowDelay($uiElement, 1000)
-    [System.Windows.Controls.ToolTipService]::SetBetweenShowDelay($uiElement, 0)
-    [System.Windows.Controls.ToolTipService]::SetShowDuration($uiElement, 60000)
-    $tt.Add_Opened({ $script:TipOpen = $this })
-    $tt.Tag = 'MrCleanTip'
-    $uiElement.Add_ToolTipOpening({ param($s, $e) if ($script:TipLastWheel -and ([DateTime]::UtcNow - $script:TipLastWheel).TotalMilliseconds -lt 1000) { $e.Handled = $true } })
-    # Elle acilan kutu fare ogeden cikinca kapanir (ToolTipService yalniz kendi actigini kapatir)
-    $uiElement.Add_MouseLeave({ $t = $this.ToolTip; if ($t -is [System.Windows.Controls.ToolTip] -and $t.IsOpen) { $t.IsOpen = $false } })
-    if (-not $script:TipWheelHooked -and $Win) {
-        $script:TipWheelHooked = $true
-        # §105 duzeltme: kaydirma durunca kutu bazen acilip bazen acilmiyordu (Windows'un 1 sn sayaci ile son tekerlek zamani yaris
-        # halindeydi: 995 ms -> iptal, bir daha denenmez). Artik son tekerlekten 1 sn sonra imlecin altindaki ogenin kutusu elle acilir.
-        $script:TipWheelTimer = New-Object System.Windows.Threading.DispatcherTimer
-        $script:TipWheelTimer.Interval = [TimeSpan]::FromMilliseconds(1000)
-        $script:TipWheelTimer.Add_Tick({
-            $script:TipWheelTimer.Stop()
-            try {
-                $o = [System.Windows.Input.Mouse]::DirectlyOver
-                while ($o -and -not ($o -is [System.Windows.FrameworkElement] -and $o.ToolTip -is [System.Windows.Controls.ToolTip] -and "$($o.ToolTip.Tag)" -eq 'MrCleanTip')) {
-                    $o = if ($o -is [System.Windows.Media.Visual] -or $o -is [System.Windows.Media.Media3D.Visual3D]) { [System.Windows.Media.VisualTreeHelper]::GetParent($o) } else { $null }
-                }
-                if ($o -and $o.IsMouseOver -and $o.IsVisible) { $t = $o.ToolTip; $t.PlacementTarget = $o; $t.IsOpen = $true }
-            } catch {}
-        })
-        $Win.Add_PreviewMouseWheel({
-            $script:TipLastWheel = [DateTime]::UtcNow
-            if ($script:TipOpen -and $script:TipOpen.IsOpen) { $script:TipOpen.IsOpen = $false }
-            $script:TipWheelTimer.Stop(); $script:TipWheelTimer.Start()
-        })
-    }
-    $uiElement.ToolTip = $tt
+    return $bd
 }
 
 function Sync-Children($parentItem, $isChecked) { foreach ($item in $parentItem.Items) { $chk = Get-CheckFromItem $item; $chk.IsChecked = $isChecked; if ($item.Items.Count -gt 0) { Sync-Children $item $isChecked } } }
@@ -15357,6 +15404,19 @@ function Get-MrCleanHwSummary {
 # Tweak bu donanimda uygulanabilir mi? Uygulanamazsa kisa gerekce, uygulanabilirse "".
 function Get-TweakHardwareReason($tweak) {
     if (-not $tweak) { return "" }
+    # §183: yalniz Load-Tweak-Tree suresince (uyumluluk / rozet / ipucu / ozet ayni satiri 4 kez soruyordu) bellek;
+    # agac bitince silinir — Uygula, Ayar Denetimi vb. her zaman taze hesaplar
+    $memo = $script:TweakHwReasonMemo; $mk = $null
+    if ($null -ne $memo) {
+        $mk = "$($tweak.Name)|$($tweak.Vendor)|" + (@($tweak.Requires) -join ',') + "|$global:CurrentLang"
+        if ($memo.ContainsKey($mk)) { return $memo[$mk] }
+        $res = Get-TweakHardwareReasonCore $tweak
+        $memo[$mk] = $res
+        return $res
+    }
+    return (Get-TweakHardwareReasonCore $tweak)
+}
+function Get-TweakHardwareReasonCore($tweak) {
     $hw = Get-MrCleanHwProfile
     foreach ($r in @($tweak.Requires)) {
         if (-not $r) { continue }
@@ -16063,7 +16123,7 @@ function Create-Tweak-Item($tweak, [bool]$nested = $false, [string]$caption = ""
     $item.Header = $stack
     $item.Tag = $tweak 
     $item.ContextMenu = $Win.Resources["TweakItemMenu"]
-    
+
     # --- TOOLTIP KONTROLÜ (GÜNCELLENDİ) ---
     $finalDesc = ""
     # 1. Eğer kod içinde (hardcoded) Description tanımlıysa onu al
@@ -16079,7 +16139,8 @@ function Create-Tweak-Item($tweak, [bool]$nested = $false, [string]$caption = ""
         [System.Windows.Controls.ToolTipService]::SetShowOnDisabled($chk, $true)
     }
 
-    if ($finalDesc) { Attach-ToolTip $chk $finalDesc }
+    # §183: Tweaks satirinda kutu icerigi ilk gosterimde kurulur (277 satirda acilista ~0,6 sn olculdu)
+    if ($finalDesc) { Attach-ToolTip $chk $finalDesc -Lazy }
 
     return $item
 }
@@ -19067,6 +19128,182 @@ function Show-MrCleanDriftFixNotes {
     [void](Show-MrCleanMessage -Text ($head + ($n -join "`n`n")) -Title "Ayar Denetimi" -Icon Info)
 }
 
+# =========================================================
+# §181 (Onizleme23 onayli): SURUM DEGISIKLIKLERI TABLOSU — guncellemeden sonraki ilk acilista "Bu surumde sizi etkileyen
+# degisiklikler" penceresi. Bir tweak duzeltildiginde buraya satir eklenir (kural: DEVIR_NOTU / CLAUDE.md):
+#   Kind = "reapply": duzeltme ancak yeniden uygulanınca gecerli. Yalniz tweak uygulanmis VE simdi etkin gorunmuyorsa listelenir
+#          (denetimi eski hali "etkin degil" gorecek sekilde yazilmali); "Yeniden uygula" dugmesi.
+#   Kind = "info":    kullanicinin bir sey yapmasi gerekmez; tweak uygulanmissa (ya da Condition $true ise) bilgi olarak.
+#   Kendiliginden onarimlar ayri fonksiyonlarda kalir (or. Repair-MrCleanSensorService) ve notlari $script:DriftFixNotes'a yazar.
+# Version: degisikligin geldigi surum; LastRunVersion < Version <= AppVersion olan satirlar gosterilir. Metinler yalniz Turkce.
+# =========================================================
+$script:MrCleanVersionChanges = @(
+    @{ Version = "2.0.4"; Kind = "reapply"; Tweak = "İşlemci Minimum Durumu %100 — Yalnız Oyun Açıkken (Prizde)"; Text = "Oyun ajanı artık oyun açıkken EPP'yi de 0 yapıyor. Sizdeki ajan eski sürümden; yeni hali yeniden uygulanınca kurulur." },
+    @{ Version = "2.0.7"; Kind = "info"; Tweak = "Pano Geçmişini (Win+V) Kapat"; Text = "Uygulama ve geri almada artık pano servisi yeniden başlatılır ve Gezgin'in yeniden başlatılması sorulur (eskiden geri alınca Win+V çalışmıyor, Ayarlar'daki anahtar gri kalıyordu). Sizde şu an bir sorun yok." },
+    @{ Version = "2.0.7"; Kind = "info"; Tweak = ""; Title = "Masaüstü kısayolu"; Condition = { (Get-ItemProperty -Path "HKCU:\Software\MrClean" -Name "AdminLauncher" -ErrorAction SilentlyContinue).AdminLauncher -eq 1 }; Text = "Kısayol artık en son açtığınız MrClean dosyasını (EXE ya da Baslat.cmd ile betik) açar; Program Files'taki eski kopya silinir." }
+)
+
+# LastRunVersion < Version <= AppVersion araligindaki satirlar (eski surum bilinmiyorsa hepsi)
+function Get-MrCleanVersionChanges([string]$FromVersion) {
+    $cur = [version]"0.0.0"; try { $cur = [version]"$($global:AppVersion)" } catch {}
+    $from = [version]"0.0.0"; try { if ($FromVersion) { $from = [version]($FromVersion -replace '^v', '') } } catch {}
+    return @($script:MrCleanVersionChanges | Where-Object { $v = [version]"0.0.0"; try { $v = [version]$_.Version } catch {}; $v -gt $from -and $v -le $cur })
+}
+
+# Secilen tweak'leri tek tek yeniden uygular (Aktivite gecmisindeki yol): aktivite kaydi + uygulanan liste + yeniden baslatma / Gezgin sorusu
+function Invoke-MrCleanReapplyTweaks([string[]]$Names, [string]$Source = "Güncelleme") {
+    $ok = New-Object System.Collections.Generic.List[object]; $fail = New-Object System.Collections.Generic.List[string]
+    foreach ($n in @($Names | Where-Object { $_ })) {
+        $tw = Find-TweakByName $n
+        if (-not $tw) { $fail.Add("$n (tanım bulunamadı)"); continue }
+        $r = Invoke-SingleActivityReverse -Entry ([pscustomobject]@{ TweakName = $n; Action = 'Undo' })   # Undo'nun tersi = uygula
+        if ($r.Ok) { $ok.Add($tw); try { if ($global:TweakStatusCache) { [void]$global:TweakStatusCache.Remove($n) } } catch {} }
+        else { $fail.Add("$n ($($r.Reason))") }
+    }
+    if ($ok.Count -gt 0) {
+        Write-TweakAuditLog -Operation "UpdateReapply" -Applied @($ok)
+        Update-MrCleanAppliedList -Enabled @($ok) -Disabled @()
+        WpfLog "[$Source] Yeniden uygulandı: $(@($ok | ForEach-Object { $_.Name }) -join ' | ')"
+    }
+    foreach ($f in $fail) { WpfLog "[$Source] Yeniden uygulanamadı: $f" }
+    if ($ok.Count -gt 0) { Complete-MrCleanSingleReverse @($ok) $Source }
+    return @{ Ok = @($ok); Fail = @($fail) }
+}
+
+# Guncelleme sonrasi pencere. $Inactive: denetimde etkin gorunmeyen uygulanmis ayarlar (adlar). Bos bolum gosterilmez;
+# hicbir satir yoksa pencere acilmaz. Etkin gorunmeyenler icin bir secim yapilmadan kapatilirsa uygulanan liste degismez.
+function Show-MrCleanUpdateChanges([string[]]$Inactive) {
+    $applied = @(@((Get-ItemProperty -Path "HKCU:\Software\MrClean" -Name "AppliedTweaks" -ErrorAction SilentlyContinue).AppliedTweaks) | Where-Object { $_ })
+    $inact = @($Inactive | Where-Object { $_ })
+    $fromTxt = "$($script:DriftUpdateFrom)"
+    $ch = Get-MrCleanVersionChanges ($fromTxt -replace '^v', '' -replace 'önceki sürüm', '')
+    $auto = if ($null -ne $script:DriftFixNotes) { @($script:DriftFixNotes) } else { @() }; $script:DriftFixNotes = $null
+    $re = @($ch | Where-Object { $_.Kind -eq "reapply" -and ($applied -contains $_.Tweak) -and ($inact -contains $_.Tweak) })
+    $info = @($ch | Where-Object { $_.Kind -eq "info" -and ((($_.Tweak) -and ($applied -contains $_.Tweak)) -or ((-not $_.Tweak) -and $_.Condition -and (& $_.Condition))) })
+    $reNames = @($re | ForEach-Object { $_.Tweak })
+    $drift = @($inact | Where-Object { $reNames -notcontains $_ })
+    if (($auto.Count + $re.Count + $info.Count + $drift.Count) -eq 0) { return }
+    WpfLog "[Denetim] Güncelleme penceresi: onarım $($auto.Count), yeniden uygula $($re.Count), bilgi $($info.Count), etkin görünmeyen $($drift.Count)."
+    try {
+        $xu = @"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MrClean v$($global:AppVersion)" Height="760" Width="800" MinWidth="620" MinHeight="420"
+        Background="#0F1115" Foreground="#E6E8EB" FontFamily="{DynamicResource UiFont}" FontSize="14" WindowStartupLocation="CenterScreen" WindowStyle="ToolWindow" ResizeMode="CanResize">
+    <Window.Resources>
+$($global:SubTheme)
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20,24,8">
+            <TextBlock x:Name="uTitle" Style="{StaticResource SwTitle}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="uSub" Foreground="#8A919C" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            <StackPanel x:Name="uAutoBox" Visibility="Collapsed">
+                <TextBlock Text="KENDİLİĞİNDEN DÜZELTİLDİ" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+                <StackPanel x:Name="uAuto"/>
+            </StackPanel>
+            <StackPanel x:Name="uReBox" Visibility="Collapsed">
+                <TextBlock Text="YENİDEN UYGULAMANIZ GEREKİYOR" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+                <StackPanel x:Name="uRe"/>
+                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                    <Button x:Name="uReAll" Style="{StaticResource SwBtnPrimary}" MinWidth="200"/>
+                    <TextBlock Text="  Yeniden başlatma gerekirse sonunda bir kez sorulur." Foreground="#6B7280" FontSize="12.5" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="uInfoBox" Visibility="Collapsed">
+                <TextBlock Text="BİLGİ — YAPMANIZ GEREKEN BİR ŞEY YOK" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+                <StackPanel x:Name="uInfo"/>
+            </StackPanel>
+            <StackPanel x:Name="uDriftBox" Visibility="Collapsed">
+                <TextBlock Text="ETKİN GÖRÜNMEYEN DİĞER AYARLAR" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+                <TextBlock Foreground="#8A919C" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,8" Text="Bu sürümde değişmediler ama şu an uygulanmış görünmüyorlar; büyük olasılıkla bir Windows / sürücü güncellemesi geri aldı ya da başka bir program değiştirdi."/>
+                <StackPanel x:Name="uDrift"/>
+                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                    <Button x:Name="uMark" Style="{StaticResource SwBtn}" Content="Tweaks sekmesinde işaretle" Margin="0,0,8,0"/>
+                    <Button x:Name="uDrop" Style="{StaticResource SwBtn}" Content="Uyguladıklarımdan çıkar"/>
+                </StackPanel>
+                <TextBlock x:Name="uDriftNote" Foreground="#6B7280" FontSize="12.5" Margin="0,6,0,0" TextWrapping="Wrap" Text="Seçim yapmadan kapatırsanız liste olduğu gibi kalır; bir sonraki denetimde yeniden sorulur."/>
+            </StackPanel>
+        </StackPanel>
+        </ScrollViewer>
+        <Grid Grid.Row="1" Margin="24,8,24,16">
+            <TextBlock x:Name="uNotes" Text="Sürüm notunun tamamı" Foreground="#8CB4FF" FontSize="13" VerticalAlignment="Center" TextDecorations="Underline" Cursor="Hand"/>
+            <Button x:Name="uClose" Style="{StaticResource SwBtn}" Content="Kapat" HorizontalAlignment="Right" MinWidth="100"/>
+        </Grid>
+    </Grid>
+</Window>
+"@
+        $uw = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader ([xml]$xu)))
+        Initialize-SubWindow $uw
+        $u = @{}; foreach ($n in 'uTitle', 'uSub', 'uAutoBox', 'uAuto', 'uReBox', 'uRe', 'uReAll', 'uInfoBox', 'uInfo', 'uDriftBox', 'uDrift', 'uMark', 'uDrop', 'uDriftNote', 'uNotes', 'uClose') { $u[$n] = $uw.FindName($n) }
+        $script:UpdCtl = $u; $script:UpdDrift = $drift; $script:UpdWin = $uw
+        $u.uTitle.Text = "MrClean v$($global:AppVersion) sürümüne güncellendi"
+        $u.uSub.Text = $(if ($fromTxt) { "$fromTxt sürümünden geliyorsunuz. " } else { "" }) + "Aşağıda yalnız sizin uyguladığınız ayarlarla ilgili değişiklikler var; uygulamadığınız ayarlar listelenmez."
+        $bc = New-Object Windows.Media.BrushConverter
+        $addRow = {
+            param($panel, [string]$level, [string]$title, [string]$detail, [string]$tweak)
+            $col = switch ($level) { 'ok' { '#7BD88F' } 'warn' { '#F2C46D' } default { '#8CB4FF' } }
+            $sym = switch ($level) { 'ok' { [string][char]0x2713 } 'warn' { [string][char]0x21BB } default { [string][char]0x2139 } }
+            $bd = New-Object Windows.Controls.Border
+            $bd.Background = $bc.ConvertFromString('#171A20'); $bd.BorderBrush = $bc.ConvertFromString('#232831'); $bd.BorderThickness = 1
+            $bd.CornerRadius = 8; $bd.Padding = '14,10'; $bd.Margin = '0,0,0,8'
+            $g = New-Object Windows.Controls.Grid
+            foreach ($gl in @([Windows.GridLength]::Auto, (New-Object Windows.GridLength(1, [Windows.GridUnitType]::Star)), [Windows.GridLength]::Auto)) { $cd = New-Object Windows.Controls.ColumnDefinition; $cd.Width = $gl; [void]$g.ColumnDefinitions.Add($cd) }
+            $ic = New-Object Windows.Controls.TextBlock; $ic.Text = $sym; $ic.FontSize = 16; $ic.Foreground = $bc.ConvertFromString($col); $ic.Margin = '0,0,12,0'; [void]$g.Children.Add($ic)
+            $sp = New-Object Windows.Controls.StackPanel; [Windows.Controls.Grid]::SetColumn($sp, 1)
+            $t1 = New-Object Windows.Controls.TextBlock; $t1.Text = $title; $t1.FontWeight = 'SemiBold'; $t1.FontSize = 13.5; $t1.TextWrapping = 'Wrap'; [void]$sp.Children.Add($t1)
+            if ($detail) { $t2 = New-Object Windows.Controls.TextBlock; $t2.Text = $detail; $t2.Foreground = $bc.ConvertFromString('#8A919C'); $t2.FontSize = 12.5; $t2.TextWrapping = 'Wrap'; $t2.Margin = '0,3,0,0'; [void]$sp.Children.Add($t2) }
+            [void]$g.Children.Add($sp)
+            if ($tweak) {
+                $b = New-Object Windows.Controls.Button; $b.Content = "Yeniden uygula"; $b.Tag = $tweak; $b.VerticalAlignment = 'Center'; $b.Margin = '12,0,0,0'
+                try { $b.Style = $script:UpdWin.FindResource("SwBtn") } catch {}
+                [Windows.Controls.Grid]::SetColumn($b, 2)
+                $b.Add_Click({
+                    $res = Invoke-MrCleanReapplyTweaks @("$($this.Tag)")
+                    if ($res.Ok.Count -gt 0) { $this.Content = "Uygulandı"; $this.IsEnabled = $false }
+                    else { Show-MrCleanMessage -Text "Yeniden uygulanamadı:`n$($res.Fail -join "`n")" -Title "MrClean" -Icon Warning | Out-Null }
+                })
+                [void]$g.Children.Add($b)
+            }
+            $bd.Child = $g; [void]$panel.Children.Add($bd)
+        }
+        foreach ($a in $auto) { & $addRow $u.uAuto 'ok' 'Onarıldı' "$a" '' }
+        foreach ($e in $re) { & $addRow $u.uRe 'warn' $e.Tweak $e.Text $e.Tweak }
+        foreach ($e in $info) { & $addRow $u.uInfo 'info' $(if ($e.Tweak) { $e.Tweak } else { $e.Title }) $e.Text '' }
+        foreach ($d in $drift) { & $addRow $u.uDrift 'warn' $d '' '' }
+        if ($auto.Count) { $u.uAutoBox.Visibility = 'Visible' }
+        if ($re.Count) { $u.uReBox.Visibility = 'Visible'; $u.uReAll.Content = "Hepsini yeniden uygula ($($re.Count))"; $u.uReAll.Tag = $reNames }
+        if ($info.Count) { $u.uInfoBox.Visibility = 'Visible' }
+        if ($drift.Count) { $u.uDriftBox.Visibility = 'Visible' }
+        $u.uReAll.Add_Click({
+            $k = $script:UpdCtl
+            $res = Invoke-MrCleanReapplyTweaks @($this.Tag)
+            foreach ($row in $k.uRe.Children) { try { $btn = $row.Child.Children[2]; if ($btn -and ($res.Ok | Where-Object { $_.Name -eq "$($btn.Tag)" })) { $btn.Content = "Uygulandı"; $btn.IsEnabled = $false } } catch {} }
+            if ($res.Fail.Count -eq 0) { $this.IsEnabled = $false; $this.Content = "Hepsi uygulandı" }
+            else { Show-MrCleanMessage -Text "Yeniden uygulanamayanlar:`n$($res.Fail -join "`n")" -Title "MrClean" -Icon Warning | Out-Null }
+        })
+        $u.uMark.Add_Click({
+            $script:PendingReapply = @($script:UpdDrift)
+            try { $tabTweaks.IsSelected = $true } catch {}
+            if ($global:TweaksLoaded -and -not ($script:TweakScanTimer -and $script:TweakScanTimer.IsEnabled)) { Set-MrCleanPendingReapply }
+            WpfLog "[Denetim] $(@($script:UpdDrift).Count) ayar Tweaks sekmesinde işaretlendi; UYGULA ile geri getirebilirsiniz."
+            $script:UpdWin.Close()
+        })
+        $u.uDrop.Add_Click({
+            Update-MrCleanAppliedList @() @($script:UpdDrift | ForEach-Object { [pscustomobject]@{ Name = "$_" } })
+            WpfLog "[Denetim] Kullanıcı istemedi; $(@($script:UpdDrift).Count) ayar uygulanan listeden çıkarıldı: $(@($script:UpdDrift) -join ' | ')"
+            $k = $script:UpdCtl; $k.uMark.IsEnabled = $false; $k.uDrop.IsEnabled = $false; $k.uDriftNote.Text = "Uyguladıklarınızdan çıkarıldı; bir daha sorulmaz."
+        })
+        $u.uNotes.Add_MouseLeftButtonUp({ try { if ($global:AppRepo) { Start-Process "https://github.com/$($global:AppRepo)/releases/tag/v$($global:AppVersion)" } } catch {} })
+        $u.uClose.Add_Click({ $script:UpdWin.Close() })
+        try { $uw.Owner = $script:Win } catch {}
+        [void]$uw.ShowDialog()
+    } catch { WpfLog "[Denetim] Güncelleme penceresi açılamadı: $($_.Exception.Message)" }
+}
+
+# §181: denetim bitince bildirim — program guncellemesinde yeni pencere, aksi halde eski onarim notu iletisi
+function Complete-MrCleanDriftNotify([string[]]$Inactive) { if ($script:DriftUpdateFrom) { Show-MrCleanUpdateChanges $Inactive } else { Show-MrCleanDriftFixNotes } }
+
 function Start-MrCleanDriftCheck {
     try {
         $root = "HKCU:\Software\MrClean"
@@ -19121,7 +19358,7 @@ function Start-MrCleanDriftCheck {
         $stale = $true
         try { $stale = ((Get-Date) - [datetime]$old.EnvCheckedAt).TotalDays -ge 7 } catch {}
         & $saveFp
-        if ($applied.Count -eq 0 -or ($changes.Count -eq 0 -and -not $stale)) { Show-MrCleanDriftFixNotes; return }
+        if ($applied.Count -eq 0 -or ($changes.Count -eq 0 -and -not $stale)) { Complete-MrCleanDriftNotify @(); return }
         if ($changes.Count -eq 0) { $changes.Add("haftalık denetim") }
 
         $byName = @{}
@@ -19129,7 +19366,7 @@ function Start-MrCleanDriftCheck {
         # v2.0.3 (§159): DNS ve guc plani "birini sec" ayarlari; baskasini kullanmak kullanicinin tercihi, guncellemenin
         # bozdugu bir sey degil (ornek: CleanBrowsing kullanirken Cloudflare soruluyordu) — denetime girmez.
         $queue = @($applied | Where-Object { $byName.ContainsKey("$_") } | ForEach-Object { $byName["$_"] } | Where-Object { @("DNS", "PowerPlan") -notcontains "$($_.Group)" } | Where-Object { Test-TweakBuildCompatible $_ })
-        if ($queue.Count -eq 0) { Show-MrCleanDriftFixNotes; return }
+        if ($queue.Count -eq 0) { Complete-MrCleanDriftNotify @(); return }
         try { Refresh-PowerCfg-Cache; Refresh-BcdEdit-Cache; Refresh-NetshTcp-Cache } catch {}
         $script:DriftQueue = $queue; $script:DriftIdx = 0; $script:DriftChanges = @($changes)
         $script:DriftReverted = New-Object System.Collections.Generic.List[string]
@@ -19146,8 +19383,10 @@ function Start-MrCleanDriftCheck {
             if ($script:DriftIdx -lt $script:DriftQueue.Count) { return }
             $script:DriftTimer.Stop()
             $rev = @($script:DriftReverted)
-            if ($rev.Count -eq 0) { WpfLog "[Denetim] $($script:DriftChanges -join ", ") sonrasi ayarlariniz yerinde ($($script:DriftQueue.Count) kontrol edildi)."; Show-MrCleanDriftFixNotes; return }
+            if ($rev.Count -eq 0) { WpfLog "[Denetim] $($script:DriftChanges -join ", ") sonrasi ayarlariniz yerinde ($($script:DriftQueue.Count) kontrol edildi)."; Complete-MrCleanDriftNotify @(); return }
             WpfLog "[Denetim] $($rev.Count) ayar varsayilana donmus: $($rev -join " | ")"
+            # §181: program guncellemesinde ileti kutusu yerine 'Bu surumde sizi etkileyen degisiklikler' penceresi
+            if ($script:DriftUpdateFrom) { Show-MrCleanUpdateChanges $rev; return }
             $list = ($rev | Select-Object -First 15 | ForEach-Object { "  • $_" }) -join "`n"
             if ($rev.Count -gt 15) { $list += "`n  … +$($rev.Count - 15)" }
             # v2.0.2 (§151): metin sebebi degisiklige baglamiyor (ornek: surucu guncellemesinde DNS / guc plani soruluyordu);
@@ -33848,6 +34087,24 @@ try {
     $preMs = 0
     if ($global:BootT0) { $preMs = [int]$global:BootT0.ElapsedMilliseconds }
     WpfLog ("[BOOT] ShowDialog oncesi: " + $preMs + " ms")
+    # §182: EXE baslangicindan betige gecen sure + ilk cizim (pencerenin ekranda gorundugu an)
+    if ($null -ne $global:BootProcMs) { WpfLog ("[BOOT] EXE başladı → betik başladı: " + $global:BootProcMs + " ms (bilgisayar " + $global:BootUpMin + " dk önce açıldı)") }
+    # §182: ayrinti — surec -> betigin ilk satiri (PowerShell yukleme + derleme), C# derlemesi (Add-Type), calistiran surec
+    try {
+        $ps0 = [DateTime]$global:BootScriptT0; $pst = [Diagnostics.Process]::GetCurrentProcess()
+        $toLine1 = [int]($ps0 - $pst.StartTime).TotalMilliseconds
+        $line1To559 = if ($null -ne $global:BootProcMs) { $global:BootProcMs - $toLine1 } else { "?" }
+        WpfLog ("[BOOT] ayrıntı: süreç → betiğin ilk satırı " + $toLine1 + " ms | ilk satır → ölçüm başlangıcı " + $line1To559 + " ms (bunun " + $global:BootAddTypeMs + " ms'si C# derlemesi) | süreç: " + $pst.ProcessName)
+    } catch {}
+    $Win.Add_ContentRendered({
+        if ($script:BootFirstPaintDone) { return }
+        $script:BootFirstPaintDone = $true
+        try {
+            $sm = [int]$global:BootT0.ElapsedMilliseconds
+            $tot = if ($null -ne $global:BootProcMs) { " | EXE başlangıcından toplam " + ($sm + $global:BootProcMs) + " ms" } else { "" }
+            WpfLog ("[BOOT] pencere ekranda: betik başlangıcından " + $sm + " ms" + $tot)
+        } catch {}
+    })
     if ($script:UiFontOk) { WpfLog ("[BOOT] yazı tipi Inter: " + $script:UiFontSw.ElapsedMilliseconds + " ms") }
     else { WpfLog "[UYARI] Inter yazı tipi yüklenemedi; arayüz Segoe UI Variable ile açıldı." }
 } catch {}
