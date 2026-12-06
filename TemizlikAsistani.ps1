@@ -639,7 +639,7 @@ $global:DetectedGpuVendors = $null
 # AppVersion: Mevcut programin SemVer numarasi. Her release'de elle artirilir + GitHub'a tag olarak push edilir.
 # GitHub Actions tag'i alir, PS2EXE ile EXE compile eder, Release olusturur, SHA256SUMS yazar.
 # Program acilis kontrolu bu sayiyi GitHub'taki en son release tag'i ile karsilastirir.
-$global:AppVersion = "2.0.8"
+$global:AppVersion = "2.0.9"
 
 # v1.3.0: Windows surum bilgisi — Tweaks sekmesi uyumluluk filtresi (tweak.MinBuild / tweak.MaxBuild) ve
 # ust bilgi bandi icin. 24H2=26100, 25H2=26200, 26H2=26300 (ortak servis dali, eKB ile surum degisir).
@@ -1988,7 +1988,7 @@ public class SpiFx {
 			}
         )
 		"Oyun" = @(
-			@{ Name="Kol ile Game Bar Açmayı Kapat"; Risk="Low"; Aliases=@("Kol ile Game Bar Acmayi Kapat"); Key="HKCU:\Software\Microsoft\GameBar"; ValueName="UseNexusForGameBarEnabled"; Type="DWord"; Data=0; Undo=1; RestartExplorer=$false;
+			@{ Name="Kol ile Game Bar Açmayı Kapat"; Risk="Low"; Aliases=@("Kol ile Game Bar Acmayi Kapat", "Gamebar Kapat"); Key="HKCU:\Software\Microsoft\GameBar"; ValueName="UseNexusForGameBarEnabled"; Type="DWord"; Data=0; Undo=1; RestartExplorer=$false;
 			   Description="Kumandadaki Xbox (Nexus) tuşuna basınca Game Bar'ın açılmasını kapatır — oyun sırasında yanlışlıkla açılan Game Bar paneli ve odak kaybı biter.`n`nℹ️ Game Bar'ı KALDIRMAZ (bilerek): Oyun Modu algılaması, Xbox kablosuz kulaklık/kumanda ve çift CCD'li Ryzen X3D (7950X3D / 9950X3D) çekirdek park etme mekanizması Game Bar'a ihtiyaç duyar." },
 			@{ Name="Oyun Çubuğu Başlangıç İpuçlarını Kapat"; Since="2.0.0"; Risk="Low"; RestartExplorer=$false;
 			   Description="Oyun başlarken Game Bar'ın gösterdiği 'Win+G ile Oyun Çubuğunu açın' ipucu/panelini kapatır.`n`n✅ Game Bar'ın kendisi KAPANMAZ — çift CCD'li Ryzen X3D çekirdek yönlendirmesi, Oyun Modu ve Xbox aksesuarları etkilenmez.`n📚 Kaynak: Sophia Script, RyTuneX, optimizer.";
@@ -5740,6 +5740,7 @@ public class SpiMenu {
             # --- D: DEPOLAMA (SSD) ---
             @{
                 Name="SSD Optimize (8.3 Filename + Last Access)"; Requires=@("SSD");
+                Aliases=@("SSD Optimize (8.3 Filename + Last Access + SysMain Disable)");   # §184: eski ad (SysMain kismi cikarildi)
                 SubCategory="Depolama (SSD)";
                 Risk="Low"; RestartExplorer=$false;
                 Description="SSD / NVMe için iki NTFS ayarı:`n• 8.3 kısa dosya adı oluşturmayı kapatır — her yeni dosyada ek kısa ad yazımı kalkar (modern uygulamalar kullanmaz)`n• Son erişim zamanı güncellemesini kapatır — her dosya okumada meta veri yazımı kalkar`n`n↩️ Geri alma iki ayarı da Windows varsayılanına döner.`n📚 Kaynak: Microsoft NTFS / fsutil belgeleri, valleyofdoom/PC-Tuning.";
@@ -11839,6 +11840,8 @@ function Load-All-Settings {
             "[TEST] NVIDIA Düşük Gecikme = Açık (Ultra yerine)",
             "[TEST] NVIDIA Threaded Optimization = Kapalı"
         )
+        # §184: Get-RetiredTweakDefs'e eklenen her ad da ayar dosyasindan geri gelmez (iki yere yazmak gerekmez)
+        try { $retiredOfficialTweaks += @(Get-RetiredTweakDefs | ForEach-Object { "$($_.Name)" }) } catch {}
         $currentOfficialNames = New-Object 'System.Collections.Generic.HashSet[string]'
         foreach ($dcat in $defaults.Keys) {
             foreach ($dt in @($defaults[$dcat])) {
@@ -19178,12 +19181,16 @@ function Show-MrCleanUpdateChanges([string[]]$Inactive) {
     $fromTxt = "$($script:DriftUpdateFrom)"
     $ch = Get-MrCleanVersionChanges ($fromTxt -replace '^v', '' -replace 'önceki sürüm', '')
     $auto = if ($null -ne $script:DriftFixNotes) { @($script:DriftFixNotes) } else { @() }; $script:DriftFixNotes = $null
+    # §184: emekli tweak sonuclari (Invoke-RetiredTweakCleanup). Program guncellenmeden acildiysa surum satirlari gosterilmez.
+    if (-not $script:DriftUpdateFrom) { $ch = @() }
+    if ($null -ne $script:RetiredAutoNotes) { $auto = @($auto) + $script:RetiredAutoNotes.ToArray() }; $script:RetiredAutoNotes = $null
+    $ret = if ($null -ne $script:RetiredOffers) { $script:RetiredOffers.ToArray() } else { @() }; $script:RetiredOffers = $null
     $re = @($ch | Where-Object { $_.Kind -eq "reapply" -and ($applied -contains $_.Tweak) -and ($inact -contains $_.Tweak) })
     $info = @($ch | Where-Object { $_.Kind -eq "info" -and ((($_.Tweak) -and ($applied -contains $_.Tweak)) -or ((-not $_.Tweak) -and $_.Condition -and (& $_.Condition))) })
     $reNames = @($re | ForEach-Object { $_.Tweak })
     $drift = @($inact | Where-Object { $reNames -notcontains $_ })
-    if (($auto.Count + $re.Count + $info.Count + $drift.Count) -eq 0) { return }
-    WpfLog "[Denetim] Güncelleme penceresi: onarım $($auto.Count), yeniden uygula $($re.Count), bilgi $($info.Count), etkin görünmeyen $($drift.Count)."
+    if (($auto.Count + $re.Count + $ret.Count + $info.Count + $drift.Count) -eq 0) { return }
+    WpfLog "[Denetim] Güncelleme penceresi: onarım $($auto.Count), yeniden uygula $($re.Count), kaldırılan $($ret.Count), bilgi $($info.Count), etkin görünmeyen $($drift.Count)."
     try {
         $xu = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -19210,6 +19217,11 @@ $($global:SubTheme)
                     <TextBlock Text="  Yeniden başlatma gerekirse sonunda bir kez sorulur." Foreground="#6B7280" FontSize="12.5" VerticalAlignment="Center"/>
                 </StackPanel>
             </StackPanel>
+            <StackPanel x:Name="uRetBox" Visibility="Collapsed">
+                <TextBlock Text="MRCLEAN'DEN KALDIRILAN AYARLAR" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
+                <TextBlock Foreground="#8A919C" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,8" Text="Bunları siz uygulamıştınız; artık MrClean listesinde yoklar. Ayar bilgisayarınızda duruyor; isterseniz buradan geri alın. Pencereyi kapatırsanız Araçlar &gt; Tanı Raporu'nda da gösterilir ve oradan geri alınabilir."/>
+                <StackPanel x:Name="uRet"/>
+            </StackPanel>
             <StackPanel x:Name="uInfoBox" Visibility="Collapsed">
                 <TextBlock Text="BİLGİ — YAPMANIZ GEREKEN BİR ŞEY YOK" FontSize="12" FontWeight="SemiBold" Foreground="#6B7280" Margin="0,18,0,8"/>
                 <StackPanel x:Name="uInfo"/>
@@ -19235,13 +19247,13 @@ $($global:SubTheme)
 "@
         $uw = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader ([xml]$xu)))
         Initialize-SubWindow $uw
-        $u = @{}; foreach ($n in 'uTitle', 'uSub', 'uAutoBox', 'uAuto', 'uReBox', 'uRe', 'uReAll', 'uInfoBox', 'uInfo', 'uDriftBox', 'uDrift', 'uMark', 'uDrop', 'uDriftNote', 'uNotes', 'uClose') { $u[$n] = $uw.FindName($n) }
+        $u = @{}; foreach ($n in 'uTitle', 'uSub', 'uAutoBox', 'uAuto', 'uReBox', 'uRe', 'uReAll', 'uRetBox', 'uRet', 'uInfoBox', 'uInfo', 'uDriftBox', 'uDrift', 'uMark', 'uDrop', 'uDriftNote', 'uNotes', 'uClose') { $u[$n] = $uw.FindName($n) }
         $script:UpdCtl = $u; $script:UpdDrift = $drift; $script:UpdWin = $uw
         $u.uTitle.Text = "MrClean v$($global:AppVersion) sürümüne güncellendi"
         $u.uSub.Text = $(if ($fromTxt) { "$fromTxt sürümünden geliyorsunuz. " } else { "" }) + "Aşağıda yalnız sizin uyguladığınız ayarlarla ilgili değişiklikler var; uygulamadığınız ayarlar listelenmez."
         $bc = New-Object Windows.Media.BrushConverter
         $addRow = {
-            param($panel, [string]$level, [string]$title, [string]$detail, [string]$tweak)
+            param($panel, [string]$level, [string]$title, [string]$detail, [string]$tweak, [string]$retBtn = '')
             $col = switch ($level) { 'ok' { '#7BD88F' } 'warn' { '#F2C46D' } default { '#8CB4FF' } }
             $sym = switch ($level) { 'ok' { [string][char]0x2713 } 'warn' { [string][char]0x21BB } default { [string][char]0x2139 } }
             $bd = New-Object Windows.Controls.Border
@@ -19255,11 +19267,19 @@ $($global:SubTheme)
             if ($detail) { $t2 = New-Object Windows.Controls.TextBlock; $t2.Text = $detail; $t2.Foreground = $bc.ConvertFromString('#8A919C'); $t2.FontSize = 12.5; $t2.TextWrapping = 'Wrap'; $t2.Margin = '0,3,0,0'; [void]$sp.Children.Add($t2) }
             [void]$g.Children.Add($sp)
             if ($tweak) {
-                $b = New-Object Windows.Controls.Button; $b.Content = "Yeniden uygula"; $b.Tag = $tweak; $b.VerticalAlignment = 'Center'; $b.Margin = '12,0,0,0'
+                $b = New-Object Windows.Controls.Button; $b.Content = $(if ($retBtn) { $retBtn } else { "Yeniden uygula" }); $b.Tag = $(if ($retBtn) { "ret|$tweak" } else { $tweak }); $b.VerticalAlignment = 'Center'; $b.Margin = '12,0,0,0'
                 try { $b.Style = $script:UpdWin.FindResource("SwBtn") } catch {}
                 [Windows.Controls.Grid]::SetColumn($b, 2)
                 $b.Add_Click({
-                    $res = Invoke-MrCleanReapplyTweaks @("$($this.Tag)")
+                    $tg = "$($this.Tag)"
+                    if ($tg.StartsWith("ret|")) {
+                        # §184: MrClean'den kaldirilan ayari geri al (yeniden baslatma / Gezgin sorusu dahil)
+                        $rr = Undo-MrCleanRetiredTweak $tg.Substring(4) "Güncelleme"
+                        if ($rr.Ok) { $this.Content = "Geri alındı"; $this.IsEnabled = $false }
+                        else { Show-MrCleanMessage -Text "Geri alınamadı:`n$($rr.Reason)" -Title "MrClean" -Icon Warning | Out-Null }
+                        return
+                    }
+                    $res = Invoke-MrCleanReapplyTweaks @($tg)
                     if ($res.Ok.Count -gt 0) { $this.Content = "Uygulandı"; $this.IsEnabled = $false }
                     else { Show-MrCleanMessage -Text "Yeniden uygulanamadı:`n$($res.Fail -join "`n")" -Title "MrClean" -Icon Warning | Out-Null }
                 })
@@ -19267,8 +19287,13 @@ $($global:SubTheme)
             }
             $bd.Child = $g; [void]$panel.Children.Add($bd)
         }
-        foreach ($a in $auto) { & $addRow $u.uAuto 'ok' 'Onarıldı' "$a" '' }
+        foreach ($a in $auto) { if ($a.Title) { & $addRow $u.uAuto 'ok' "$($a.Title)" "$($a.Text)" '' } else { & $addRow $u.uAuto 'ok' 'Onarıldı' "$a" '' } }
         foreach ($e in $re) { & $addRow $u.uRe 'warn' $e.Tweak $e.Text $e.Tweak }
+        foreach ($o in $ret) {
+            $d = $o.Def; $bt = if ($d.Retired.Button) { "$($d.Retired.Button)" } else { "Geri al" }
+            & $addRow $u.uRet $(if ($o.Action -eq 'Keep') { 'info' } else { 'warn' }) "$($d.Name)" "$($d.Retired.Why)" "$($d.Name)" $bt
+        }
+        if ($ret.Count) { $u.uRetBox.Visibility = 'Visible' }
         foreach ($e in $info) { & $addRow $u.uInfo 'info' $(if ($e.Tweak) { $e.Tweak } else { $e.Title }) $e.Text '' }
         foreach ($d in $drift) { & $addRow $u.uDrift 'warn' $d '' '' }
         if ($auto.Count) { $u.uAutoBox.Visibility = 'Visible' }
@@ -19302,7 +19327,11 @@ $($global:SubTheme)
 }
 
 # §181: denetim bitince bildirim — program guncellemesinde yeni pencere, aksi halde eski onarim notu iletisi
-function Complete-MrCleanDriftNotify([string[]]$Inactive) { if ($script:DriftUpdateFrom) { Show-MrCleanUpdateChanges $Inactive } else { Show-MrCleanDriftFixNotes } }
+function Complete-MrCleanDriftNotify([string[]]$Inactive) {
+    # §184: emekli tweak sonucu varsa (guncellemeden sonraki ilk acilis) program guncellemesi algilanmasa da pencere
+    $retN = 0; foreach ($x in @($script:RetiredAutoNotes, $script:RetiredOffers)) { if ($null -ne $x) { $retN += $x.Count } }
+    if ($script:DriftUpdateFrom -or $retN -gt 0) { Show-MrCleanUpdateChanges $Inactive } else { Show-MrCleanDriftFixNotes }
+}
 
 function Start-MrCleanDriftCheck {
     try {
@@ -19341,6 +19370,8 @@ function Start-MrCleanDriftCheck {
                 } catch {}
             }
             & $saveFp
+            # §184: liste tutmayan eski surumden gelende emekli tweak sonucu varsa goster (denetim bu sefer yapilmaz)
+            Complete-MrCleanDriftNotify @()
             return
         }
         $changes = New-Object System.Collections.Generic.List[string]
@@ -19736,8 +19767,89 @@ function Get-RetiredTweakDefs {
                     @{ Key="HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"; ValueName="Scheduling Category"; Type="String"; Data="High"; Undo="Medium" },
                     @{ Key="HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"; ValueName="SFIO Priority"; Type="String"; Data="High"; Undo="Normal" }
                 )
+            },
+        # §184: v1.3.0'da menuden kalkan ama o zaman hicbir sey yapilmayan iki tweak. Ayarlari eski surumde uygulayanlarda
+        # duruyordu; artik guncelleme penceresinde "MrClean'den kaldirilan ayarlar" altinda geri alma dugmesiyle gosterilir.
+        @{
+                Name="Timer Resolution 0.5ms (Espor)";
+                Risk="Low"; RestartExplorer=$false; RequiresReboot=$true;
+                Retired=@{ Version="2.0.9"; Action="Moved"; Button="Kaldır";
+                           Why="Tweaks listesinden Araçlar > Timer Testi'ne taşındı. Yardımcı süreç ve açılış görevi bilgisayarınızda hâlâ kurulu. Kaldır: hepsi silinir, Windows varsayılanına döner (yeniden başlatma sonrası tam etkili)." };
+                DetectScript='return [bool](Get-ScheduledTask -TaskName "MrClean-TimerRes" -ErrorAction SilentlyContinue)';
+                UndoCommand='Disable-MrCleanTimerResolution'
+            },
+        @{
+                Name="[PROFİL] Düşük Gecikme + Tam Hız (Üniversal)";
+                Risk="Medium"; RestartExplorer=$false; RequiresReboot=$true;   # SystemResponsiveness (MMCSS) yeniden baslatmada
+                # MinRto=300 bu profilin izi (eski tespit de buna bakiyordu)
+                # Otomatik geri alinir ama [SIFIRLA] ile DEGIL (o, bugun uygulanmis Ag ve Ping tweak lerini de sifirlar): yalniz profilin
+                # yazdiklari varsayilana doner; ortak ayarlar ancak ilgili guncel tweak uygulanmamissa (kullanici kendisi secmediyse) doner.
+                Retired=@{ Version="2.0.9"; Action="Undo";
+                           Why="Yazdığı ayarların çoğu (MinRto, MaxUserPort, TcpTimedWaitDelay) güncel Windows'ta oyun gecikmesine etki etmiyor; port ayarı WSL / Docker / Hyper-V'de sorun çıkarabilir. Yalnız bu profilin yazdığı ayarlar geri alınır; sonradan uyguladığınız ağ tweak'lerine (Network Throttling, RSC, MMCSS arka plan payı) dokunulmaz." };
+                DetectScript='$p = Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -ErrorAction SilentlyContinue; return ("$($p.MinRto)" -eq "300")';
+                UndoCommand='
+                    # Her ayar yalniz HALA profilin yazdigi degerdeyse geri alinir (sonradan kullanici / baska arac degistirdiyse dokunulmaz)
+                    $ap = @((Get-ItemProperty -Path "HKCU:\Software\MrClean" -Name "AppliedTweaks" -ErrorAction SilentlyContinue).AppliedTweaks)
+                    $done = New-Object System.Collections.Generic.List[string]
+                    # 1) Yalniz bu profilin yazdiklari (bugun hicbir tweak dokunmuyor)
+                    $ts = $null; try { $ts = Get-NetTCPSetting -SettingName Internet -ErrorAction Stop } catch {}
+                    if ($ts -and "$($ts.CongestionProvider)" -eq "CTCP") { netsh int tcp set global congestionprovider=default | Out-Null; $done.Add("tıkanıklık denetimi CTCP -> varsayılan") }
+                    if ($ts -and "$($ts.EcnCapability)" -eq "Enabled") { netsh int tcp set global ecncapability=default | Out-Null; $done.Add("ECN -> varsayılan") }
+                    $pathTCP = "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters"
+                    $pt = Get-ItemProperty -Path $pathTCP -ErrorAction SilentlyContinue
+                    foreach ($pair in @(@("MinRto", "300"), @("MaxUserPort", "65534"), @("TcpTimedWaitDelay", "30"), @("DefaultTTL", "64"))) {
+                        if ("$($pt.($pair[0]))" -eq $pair[1]) { Remove-ItemProperty -Path $pathTCP -Name $pair[0] -ErrorAction SilentlyContinue; $done.Add("$($pair[0]) silindi") }
+                    }
+                    # 2) Guncel bir tweak ile ortak ayarlar: o tweak uygulanmissa kullanicinin secimi, dokunulmaz
+                    $pathMM = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile"
+                    $mm = Get-ItemProperty -Path $pathMM -ErrorAction SilentlyContinue
+                    if ($ap -contains "Network Throttling Kapat (Ağ Kısıtlamasını Kaldır)") { Write-Host "[Eski ağ profili] Ağ kısıtlaması: Network Throttling Kapat uygulanmış, dokunulmadı." }
+                    elseif ("$($mm.NetworkThrottlingIndex)" -eq "4294967295" -or "$($mm.NetworkThrottlingIndex)" -eq "-1") { Set-ItemProperty -Path $pathMM -Name "NetworkThrottlingIndex" -Value 10 -Type DWord -Force; $done.Add("ağ kısıtlaması -> 10") }
+                    if ($ap -contains "MMCSS Arka Plan Payını En Aza İndir (SystemResponsiveness 10)") { Write-Host "[Eski ağ profili] SystemResponsiveness: MMCSS tweak i uygulanmış, dokunulmadı." }
+                    elseif ("$($mm.SystemResponsiveness)" -eq "10") { Set-ItemProperty -Path $pathMM -Name "SystemResponsiveness" -Value 20 -Type DWord -Force; $done.Add("SystemResponsiveness -> 20") }
+                    if ($ap -contains "RSC (Receive Segment Coalescing) Kapat") { Write-Host "[Eski ağ profili] RSC: RSC Kapat uygulanmış, dokunulmadı." }
+                    else {
+                        $rsc = $null; try { $rsc = "$((Get-NetOffloadGlobalSetting -ErrorAction Stop).ReceiveSegmentCoalescing)" } catch {}
+                        if ($rsc -eq "Disabled") {
+                            netsh int tcp set global rsc=enabled | Out-Null
+                            Get-MrCleanPhysicalAdapters | ForEach-Object { Enable-NetAdapterRsc -Name $_.Name -IPv4 -IPv6 -NoRestart -ErrorAction SilentlyContinue }
+                            $done.Add("RSC yeniden açıldı")
+                        }
+                    }
+                    if ($done.Count -gt 0) { Write-Host ("[Eski ağ profili] Geri alındı: " + ($done -join ", ") + ".") } else { Write-Host "[Eski ağ profili] Profilin yazdığı değerlerden kalan yok; bir şey değişmedi." }
+                '
             }
     )
+}
+
+# §184: emekli tanim (ada gore; onbellekli). Aktivite gecmisi, Tani Raporu ve guncelleme penceresi geri almak icin kullanir.
+function Find-MrCleanRetiredTweak([string]$Name) {
+    if (-not $Name) { return $null }
+    if ($null -eq $script:RetiredDefsCache) { $script:RetiredDefsCache = @{}; foreach ($t in @(Get-RetiredTweakDefs)) { $script:RetiredDefsCache["$($t.Name)"] = $t } }
+    if ($script:RetiredDefsCache.ContainsKey($Name)) { return $script:RetiredDefsCache[$Name] }
+    return $null
+}
+
+# §184: emekli tweak'i geri alir. UndoVia varsa o (guncel) tweak uygulanir (or. [SIFIRLA]); yoksa tanimin kendi geri almasi.
+# -NoComplete: yeniden baslatma / Gezgin sorusunu cagiran yapar (Tani Raporu). Emekli tweak yeniden UYGULANAMAZ.
+function Undo-MrCleanRetiredTweak([string]$Name, [string]$Source = "Kaldırılan ayar", [switch]$NoComplete) {
+    $rt = Find-MrCleanRetiredTweak $Name
+    if (-not $rt) { return @{ Ok = $false; Reason = "Tanım bulunamadı: $Name" } }
+    $via = "$($rt.Retired.UndoVia)"
+    if ($via) {
+        $res = Invoke-MrCleanReapplyTweaks @($via) $Source   # aktivite kaydi + uygulanan liste + yeniden baslatma sorusu orada
+        $r = @{ Ok = ($res.Ok.Count -gt 0); Reason = (@($res.Fail) -join "; "); Tweak = $null; Reboot = $false }
+    } else {
+        $r = Invoke-SingleActivityReverse -Entry ([pscustomobject]@{ TweakName = $Name; Action = 'Apply' })
+        $r.Tweak = $rt; $r.Reboot = [bool](Test-TweakNeedsReboot $rt)
+    }
+    if ($r.Ok) {
+        Write-TweakAuditLog -Operation "RetiredUndo" -Undone @($rt)
+        Update-MrCleanAppliedList -Enabled @() -Disabled @($rt)
+        WpfLog "[$Source] MrClean'den kaldırılan ayar geri alındı: $Name"
+        if (-not $via -and -not $NoComplete) { Complete-MrCleanSingleReverse @($rt) $Source }
+    } else { WpfLog "[$Source] Geri alınamadı: $Name ($($r.Reason))" }
+    return $r
 }
 
 # §166: NVIDIA deneme satirlarinin kalintilari (uygulanan listesindeki adlar + NvTest isaretleri). Surucu profiline dokunmaz:
@@ -19758,68 +19870,90 @@ function Clear-MrCleanNvTestLeftovers {
     if ($n -gt 0) { try { WpfLog "[Emekli] NVIDIA deneme satirlarinin kalintilari temizlendi ($n kayit); surucu profiline dokunulmadi." } catch {} }
 }
 
+# §184: emekli tweak'lerin islenmesi (guncellemeden sonraki acilista). Her emekli tanim bir kez islenir (HKCU\...\RetiredDone).
+# Retired.Action: Undo (varsayilan; otomatik geri al, "Kendiliginden duzeltildi"), Offer / Moved (geri al dugmesiyle
+# "MrClean'den kaldirilan ayarlar"), Keep (bilgi + geri al dugmesi). Kosul: uygulanan listesi olan kullanicida tweak listede
+# olmali (MrClean uyguladi); listesi olmayan eski surumlerden gelende (EnvWin yok) eski surumun durum onbellegi "etkin" demeli.
+# Ikisinde de ayar su an etkin degilse bir sey yapilmaz. Yeni kurulumda (liste ve onbellek yok) hicbir seye dokunulmaz.
+# r12b (v1.3.0) temizligini calistirmis kullanicida Retired alani olmayan eski 12 tanim yeniden islenmez.
+# Sonuclar $script:RetiredAutoNotes / $script:RetiredOffers'a yazilir; Show-MrCleanUpdateChanges gosterir (eski ileti kutusu yok).
+function Get-MrCleanRetiredAction($t) { if ($t.Retired -and $t.Retired.Action) { return "$($t.Retired.Action)" }; return "Undo" }
+
 function Invoke-RetiredTweakCleanup {
     try { Clear-MrCleanNvTestLeftovers } catch {}
-    $root = "HKCU:\Software\MrClean"; $ver = "r12b"
-    try { if ("$((Get-ItemProperty -Path $root -Name "RetiredCleanup" -ErrorAction SilentlyContinue).RetiredCleanup)" -eq $ver) { return } } catch {}
-    try { Refresh-BcdEdit-Cache } catch {}
-    $defs = @(Get-RetiredTweakDefs)
-    $done = New-Object System.Collections.Generic.List[string]
-    # SysMain: eski "SSD Optimize (... + SysMain Disable)" kapatmissa (uygulanan listesinde) Windows varsayilanina (Otomatik) doner.
-    # Kaynaklar: 16 GB+ RAM + NVMe de kapatmanin olculebilir oyun faydasi yok; bellek sikistirma da SysMain e bagli.
-    # "Microsoft kapatmayi oneriyor" iddiasinin kaynagi ozel amacli IoT gercek zamanli cihaz belgesi (Windows Ses ve Update i de kapattiriyor).
-    try {
-        $oldSsd = "SSD Optimize (8.3 Filename + Last Access + SysMain Disable)"
-        $appliedNow = @((Get-ItemProperty -Path $root -Name "AppliedTweaks" -ErrorAction SilentlyContinue).AppliedTweaks)
-        $sm = Get-Service -Name SysMain -ErrorAction SilentlyContinue
-        if ($sm -and "$($sm.StartType)" -eq "Disabled" -and $appliedNow -contains $oldSsd) {
-            WpfLog "[Emekli] SysMain eski SSD tweaki tarafindan kapatilmis — Windows varsayilanina (Otomatik) donduruluyor."
-            Set-Service -Name SysMain -StartupType Automatic -ErrorAction Stop
-            Start-Service -Name SysMain -ErrorAction SilentlyContinue
-            $done.Add("SysMain (Superfetch) yeniden açıldı — eski 'SSD Optimize' kapatmıştı")
-        }
-        if ($appliedNow -contains $oldSsd) { Update-MrCleanAppliedList -Enabled @() -Disabled @(@{ Name = $oldSsd }) }
-    } catch { WpfLog "[Emekli] SysMain acilamadi: $($_.Exception.Message)" }
-    # Eski (v1.2.x) TCP NoDelay arayuz bazli kayit degerleri: v1.3.0 tespiti sablona baktigi icin bunlari gormuyordu.
-    # Sadece MrClean in uygulama listesinde bu tweak varsa (baska arac / kullanici kendisi yazdiysa dokunulmaz) TUM arayuzlerden silinir.
-    try {
-        if ($appliedNow -contains "TCP NoDelay ve AckFrequency (Nagle Algoritmasını Kapat)") {
-            $cnt = 0
-            Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue | ForEach-Object {
-                $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue
-                if ($null -ne $p.TCPNoDelay -or $null -ne $p.TcpAckFrequency -or $null -ne $p.TcpDelAckTicks) {
-                    foreach ($vn in @("TcpAckFrequency","TCPNoDelay","TcpDelAckTicks")) { Remove-ItemProperty -Path $_.PSPath -Name $vn -ErrorAction SilentlyContinue }
-                    $cnt++
-                }
+    $script:RetiredAutoNotes = New-Object System.Collections.Generic.List[object]
+    $script:RetiredOffers = New-Object System.Collections.Generic.List[object]
+    $root = "HKCU:\Software\MrClean"; $doneKey = "$root\RetiredDone"
+    $old = Get-ItemProperty -Path $root -ErrorAction SilentlyContinue
+    $legacy = ("$($old.RetiredCleanup)" -eq "r12b")
+    $useList = [bool]$old.EnvWin
+    $appliedNow = @(@($old.AppliedTweaks) | Where-Object { $_ })
+    $cacheOn = @{}
+    if (-not $useList) {
+        try { $cp = Get-TweakStatusCachePath; if ($cp -and (Test-Path $cp)) { $raw = Get-Content $cp -Raw | ConvertFrom-Json; foreach ($pp in $raw.results.PSObject.Properties) { if ($pp.Value -eq $true) { $cacheOn[$pp.Name] = $true } } } } catch {}
+    }
+    $doneNames = @{}
+    try { $dp = Get-ItemProperty -Path $doneKey -ErrorAction Stop; foreach ($p in $dp.PSObject.Properties) { if ($p.Name -notlike 'PS*') { $doneNames[$p.Name] = $true } } } catch {}
+    $markDone = { param($n) try { if (-not (Test-Path $doneKey)) { New-Item -Path $doneKey -Force | Out-Null }; New-ItemProperty -Path $doneKey -Name $n -Value "$($global:AppVersion)" -PropertyType String -Force | Out-Null } catch {} }
+    $defs = @(Get-RetiredTweakDefs | Where-Object { -not $doneNames.ContainsKey("$($_.Name)") -and -not ($legacy -and -not $_.Retired) })
+    if (-not $legacy) {
+        # v1.3.0 (r12b) ozel adimlari — yalniz r12b'yi hic calistirmamis (v1.2.x'ten gelen) kullanicida
+        # SysMain: eski "SSD Optimize (... + SysMain Disable)" kapatmissa (uygulanan listesinde) Windows varsayilanina (Otomatik) doner.
+        # Kaynaklar: 16 GB+ RAM + NVMe de kapatmanin olculebilir oyun faydasi yok; bellek sikistirma da SysMain e bagli.
+        # Eski ad artik yeni SSD tweak'inin Aliases'inda: listede kalir, Ayar Denetimi yeni ada cevirir (8.3 + son erisim izlenmeye devam eder).
+        try {
+            $oldSsd = "SSD Optimize (8.3 Filename + Last Access + SysMain Disable)"
+            $sm = Get-Service -Name SysMain -ErrorAction SilentlyContinue
+            if ($sm -and "$($sm.StartType)" -eq "Disabled" -and $appliedNow -contains $oldSsd) {
+                WpfLog "[Emekli] SysMain eski SSD tweaki tarafindan kapatilmis — Windows varsayilanina (Otomatik) donduruluyor."
+                Set-Service -Name SysMain -StartupType Automatic -ErrorAction Stop
+                Start-Service -Name SysMain -ErrorAction SilentlyContinue
+                $script:RetiredAutoNotes.Add([pscustomobject]@{ Title = $oldSsd; Text = "Eski tweak SysMain'i de kapatıyordu; SysMain Windows varsayılanına (Otomatik) döndürüldü. Diğer iki ayar yeni adıyla izleniyor: 'SSD Optimize (8.3 Filename + Last Access)'." })
             }
-            if ($cnt -gt 0) { WpfLog "[Emekli] Eski TCP NoDelay / AckFrequency degerleri $cnt arayuzden silindi."; $done.Add("TCP NoDelay / AckFrequency (eski arayüz değerleri, $cnt arayüz)") }
-        }
-    } catch {}
-    foreach ($t in $defs) {
-        $on = $false; try { $on = Test-TweakApplied $t } catch {}
-        if (-not $on) { continue }
-        WpfLog "[Emekli] Varsayilana donduruluyor: $($t.Name)"
-        $batchList = if ($t.Batch) { $t.Batch } else { @($t) }
-        foreach ($sub in $batchList) {
-            try {
-                if ($sub.UndoCommand) { Invoke-TweakCommand $sub.UndoCommand }
-                elseif ($sub.Key -and $null -ne $sub.Undo) {
-                    if ("$($sub.Undo)" -eq "DELETE_VALUE") { Remove-ItemProperty -Path $sub.Key -Name $sub.ValueName -ErrorAction SilentlyContinue }
-                    else {
-                        if (-not (Test-Path $sub.Key)) { New-Item -Path $sub.Key -Force | Out-Null }
-                        Set-ItemProperty -Path $sub.Key -Name $sub.ValueName -Value $sub.Undo -Type $sub.Type -Force -ErrorAction Stop
+        } catch { WpfLog "[Emekli] SysMain acilamadi: $($_.Exception.Message)" }
+        # Eski (v1.2.x) TCP NoDelay arayuz bazli kayit degerleri: v1.3.0 tespiti sablona baktigi icin bunlari gormuyordu.
+        # Sadece MrClean in uygulama listesinde bu tweak varsa (baska arac / kullanici kendisi yazdiysa dokunulmaz) TUM arayuzlerden silinir.
+        try {
+            if ($appliedNow -contains "TCP NoDelay ve AckFrequency (Nagle Algoritmasını Kapat)") {
+                $cnt = 0
+                Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue | ForEach-Object {
+                    $p = Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue
+                    if ($null -ne $p.TCPNoDelay -or $null -ne $p.TcpAckFrequency -or $null -ne $p.TcpDelAckTicks) {
+                        foreach ($vn in @("TcpAckFrequency","TCPNoDelay","TcpDelAckTicks")) { Remove-ItemProperty -Path $_.PSPath -Name $vn -ErrorAction SilentlyContinue }
+                        $cnt++
                     }
                 }
-            } catch { WpfLog "[Emekli] Hata ($($t.Name)): $($_.Exception.Message)" }
-        }
-        $done.Add("$($t.Name)")
+                if ($cnt -gt 0) { WpfLog "[Emekli] Eski TCP NoDelay / AckFrequency degerleri $cnt arayuzden silindi."; $script:RetiredAutoNotes.Add([pscustomobject]@{ Title = "TCP NoDelay ve AckFrequency (Nagle Algoritmasını Kapat)"; Text = "Eski sürümün ağ kartı başına yazdığı değerler (modern Windows'ta okunmuyordu) $cnt bağlantıdan silindi." }) }
+            }
+        } catch {}
     }
-    try { Update-MrCleanAppliedList -Enabled @() -Disabled $defs } catch {}
-    try { if (-not (Test-Path $root)) { New-Item -Path $root -Force | Out-Null }; Set-ItemProperty -Path $root -Name "RetiredCleanup" -Value $ver -Type String -Force } catch {}
-    if ($done.Count -eq 0) { return }
-    WpfLog "[Emekli] $($done.Count) etkisiz ayar Windows varsayilanina dondu (bir kismi yeniden baslatma sonrasi tam etkili olur)."
-    $list = ($done | ForEach-Object { "  • $_" }) -join "`n"
-    try { [void](Show-MrCleanMessage -Text "Bu sürümde ölçüm ve araştırma sonucunda etkisiz (ya da zararlı) bulunan $($done.Count) ayar menüden kaldırıldı ve bu bilgisayarda Windows varsayılanına döndürüldü:`n`n$list`n`nBir kısmı yeniden başlatma sonrası tam etkili olur." -Title "MrClean — Kaldırılan Ayarlar" -Icon Info) } catch {}
+    if ($defs.Count -gt 0) { try { Refresh-BcdEdit-Cache } catch {} }
+    $drop = New-Object System.Collections.Generic.List[object]
+    foreach ($t in $defs) {
+        $n = "$($t.Name)"; $act = Get-MrCleanRetiredAction $t
+        $inList = ($appliedNow -contains $n)
+        $was = if ($useList) { $inList } else { $cacheOn.ContainsKey($n) }
+        if (-not $was) { & $markDone $n; continue }
+        $on = $false; try { $on = Test-TweakApplied $t } catch {}
+        if (-not $on) { if ($inList) { $drop.Add($t) }; & $markDone $n; continue }
+        if ($act -eq "Undo") {
+            WpfLog "[Emekli] Varsayilana donduruluyor: $n"
+            $r = Invoke-SingleActivityReverse -Entry ([pscustomobject]@{ TweakName = $n; Action = 'Apply' })
+            if ($r.Ok) {
+                $why = if ($t.Retired -and $t.Retired.Why) { "$($t.Retired.Why) " } else { "Ölçüm ve araştırma sonucunda etkisiz (ya da zararlı) bulunduğu için MrClean'den kaldırıldı. " }
+                $script:RetiredAutoNotes.Add([pscustomobject]@{ Title = $n; Text = $why + "Bu bilgisayarda Windows varsayılanına döndürüldü$(if (Test-TweakNeedsReboot $t) { ' (yeniden başlatma sonrası tam etkili)' })." })
+                $drop.Add($t)
+            } else { WpfLog "[Emekli] Hata ($n): $($r.Reason)" }
+        } else {
+            $script:RetiredOffers.Add([pscustomobject]@{ Def = $t; Action = $act })
+            WpfLog "[Emekli] Kaldırılan ayar hâlâ uygulanmış ($act): $n"
+        }
+        & $markDone $n
+    }
+    # Not: PS 5.1'de @(List[object]) "Bagimsiz degisken turleri eslesmiyor" hatasi verir -> ToArray()
+    if ($drop.Count -gt 0) { try { Update-MrCleanAppliedList -Enabled @() -Disabled $drop.ToArray() } catch { WpfLog "[Emekli] Uygulanan liste guncellenemedi: $($_.Exception.Message)" } }
+    try { if (-not (Test-Path $root)) { New-Item -Path $root -Force | Out-Null }; Set-ItemProperty -Path $root -Name "RetiredCleanup" -Value "r12b" -Type String -Force } catch {}
+    if ($script:RetiredAutoNotes.Count -gt 0) { WpfLog "[Emekli] $($script:RetiredAutoNotes.Count) eski ayar Windows varsayilanina dondu." }
 }
 
 function Test-TweakApplied($tweak) {
@@ -23053,6 +23187,7 @@ function Invoke-MrCleanDiagScan([string]$Type, $Since, [scriptblock]$Progress) {
     $dates = Get-MrCleanTweakApplyDates
     $L.Add("Sürüm: $($global:AppVersion)   Uygulanan ayar: $($applied.Count)")
     $inactive = New-Object System.Collections.Generic.List[string]
+    $retiredOn = New-Object System.Collections.Generic.List[object]
     $appliedRows = New-Object System.Collections.Generic.List[object]
     foreach ($n in $applied) {
         $tw = Find-TweakByName $n
@@ -23061,6 +23196,10 @@ function Invoke-MrCleanDiagScan([string]$Type, $Since, [scriptblock]$Progress) {
             if ($global:TweakStatusCache -and $global:TweakStatusCache.ContainsKey($n)) { $on = [bool]$global:TweakStatusCache[$n] }
             else { try { $on = [bool](Test-TweakApplied $tw) } catch {} }
             if ($on -eq $false) { $inactive.Add($n) }
+        } else {
+            # §184: MrClean'den kaldirilmis ama uygulanmis ve hala etkin ayar
+            $rt = Find-MrCleanRetiredTweak $n
+            if ($rt) { try { $on = [bool](Test-TweakApplied $rt) } catch {}; if ($on) { $retiredOn.Add($rt) } }
         }
         $dt = if ($dates.ContainsKey($n)) { $dates[$n].ToString("yyyy-MM-dd") } else { "?" }
         $appliedRows.Add([pscustomobject]@{ Name = $n; Date = $dt; Active = $on })
@@ -23071,6 +23210,9 @@ function Invoke-MrCleanDiagScan([string]$Type, $Since, [scriptblock]$Progress) {
     $Mach["Applied"] = @($appliedRows | ForEach-Object { [ordered]@{ Name = $_.Name; Date = $_.Date; Active = $_.Active } })
     if ($inactive.Count -gt 0) {
         $F.Add((New-MrCleanDiagFinding "info" "$($inactive.Count) uygulanan ayar etkin görünmüyor" ("Windows ya da başka bir program değiştirmiş olabilir: " + (($inactive | Select-Object -First 5) -join "; ") + $(if ($inactive.Count -gt 5) { " ..." } else { "" }))))
+    }
+    foreach ($rt in $retiredOn) {
+        $F.Add((New-MrCleanDiagFinding "warn" "MrClean'den kaldırılmış bir ayar hâlâ uygulanmış: $($rt.Name)" "$($rt.Retired.Why)" "$($rt.Name)"))
     }
 
     # Belirtiyle ilgili uygulanmis tweak'ler
@@ -23242,6 +23384,7 @@ function Complete-MrCleanSingleReverse($Tweaks, [string]$Source = "") {
 # Rapordaki "geri al" dugmesi: tek tweak'i normal Geri Al yoluyla geri alir (aktivite gecmisi ve uygulanan liste guncellenir)
 function Undo-MrCleanDiagTweak([string]$Name) {
     $tw = Find-TweakByName $Name
+    if (-not $tw -and (Find-MrCleanRetiredTweak $Name)) { return (Undo-MrCleanRetiredTweak $Name "Tanı Raporu" -NoComplete) }   # §184
     if (-not $tw) { return @{ Ok = $false; Reason = "Tweak tanımı bulunamadı: $Name" } }
     $r = Invoke-SingleActivityReverse -Entry ([pscustomobject]@{ TweakName = $Name; Action = 'Apply' })
     if ($r.Ok) {
@@ -26037,6 +26180,11 @@ function Get-ActivityLogEntries {
             $risk     = '?'
             $hasFix   = $false
             $tw       = Find-TweakByName $tweakName
+            if (-not $tw) {
+                # §184: MrClean'den kaldirilan tweak — uygulama kaydi geri alinabilir, geri alma kaydi yeniden uygulanamaz
+                $rt = Find-MrCleanRetiredTweak $tweakName
+                if ($rt) { if ($rt.Risk) { $risk = [string]$rt.Risk }; $hasFix = ($curBucket -eq 'Apply') }
+            }
             if ($tw) {
                 if ($tw.Risk) { $risk = [string]$tw.Risk }
                 # Geri alabilir mi: Apply ise UndoCommand/Undo, Undo ise Command/Data var mi
@@ -26079,6 +26227,14 @@ function Invoke-SingleActivityReverse {
     param([Parameter(Mandatory=$true)]$Entry)
 
     $tw = Find-TweakByName $Entry.TweakName
+    if (-not $tw) {
+        # §184: MrClean'den kaldirilan (emekli) tweak: yalniz geri alinabilir; UndoVia varsa o guncel tweak uygulanir
+        $tw = Find-MrCleanRetiredTweak $Entry.TweakName
+        if ($tw) {
+            if ($Entry.Action -ne 'Apply') { return @{ Ok = $false; Reason = "Bu ayar MrClean'den kaldırıldı; yeniden uygulanamaz, yalnız geri alınabilir: $($Entry.TweakName)" } }
+            if ($tw.Retired.UndoVia) { return (Invoke-SingleActivityReverse -Entry ([pscustomobject]@{ TweakName = "$($tw.Retired.UndoVia)"; Action = 'Undo' })) }
+        }
+    }
     if (-not $tw) {
         return @{ Ok = $false; Reason = "Tweak tanimi bulunamadi (silinmis veya yeniden adlandirilmis): $($Entry.TweakName)" }
     }
@@ -29616,6 +29772,7 @@ $($global:SubTheme)
                     $okCount++
                     # Audit log icin: Apply -> Undo bucket, Undo -> Applied bucket
                     $twForLog = Find-TweakByName $entry.TweakName
+                    if (-not $twForLog) { $twForLog = Find-MrCleanRetiredTweak $entry.TweakName }   # §184
                     if ($twForLog) {
                         if ($entry.Action -eq 'Apply') { $newUndone.Add($twForLog)  | Out-Null }
                         else                            { $newApplied.Add($twForLog) | Out-Null }
