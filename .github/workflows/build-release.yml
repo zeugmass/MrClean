@@ -137,11 +137,29 @@ jobs:
           Write-Host "[OK] SHA256SUMS.txt written"
           Get-Content "SHA256SUMS.txt"
 
+      # Surum notu: depoda SURUM_NOTU_<tag>.md varsa release aciklamasinin basina konur,
+      # GitHub'in otomatik "Full Changelog" satiri altina eklenir. Dosya yoksa aciklama
+      # yalniz otomatik notlardan olusur (onceki davranis). Programin guncelleme penceresi
+      # bu aciklamayi gosterir.
+      - name: Prepare release notes
+        shell: pwsh
+        run: |
+          $notu = "SURUM_NOTU_${env:GITHUB_REF_NAME}.md"
+          if (Test-Path $notu) {
+            $t = Get-Content $notu -Raw -Encoding UTF8
+            Write-Host "[OK] Surum notu: $notu ($($t.Length) karakter)"
+          } else {
+            $t = ""
+            Write-Host "::warning::$notu bulunamadi; release aciklamasi yalniz otomatik notlar olacak"
+          }
+          [IO.File]::WriteAllText("$env:GITHUB_WORKSPACE\RELEASE_BODY.md", $t, (New-Object Text.UTF8Encoding($false)))
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
+          body_path: RELEASE_BODY.md
           generate_release_notes: true
           draft: false
           prerelease: false
