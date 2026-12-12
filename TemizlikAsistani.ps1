@@ -404,6 +404,55 @@ public class CpuStress {
     public static void Start() { ShouldStop = false; }
     public static void Stop()  { ShouldStop = true; }
 }
+
+// §186: Donanim ayari denetimi icin ekran listesi (salt okur). Masaustune bagli her ekran icin:
+// "aygit|ekran karti|monitor kimligi|genislik|yukseklik|Hz|bu cozunurlukte en yuksek Hz" (taramali modlar sayilmaz).
+public class MrCleanDisplay {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct DISPLAY_DEVICE {
+        public int cb;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+        public int StateFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct DEVMODE {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+        public short dmSpecVersion; public short dmDriverVersion; public short dmSize; public short dmDriverExtra; public int dmFields;
+        public int dmPositionX; public int dmPositionY; public int dmDisplayOrientation; public int dmDisplayFixedOutput;
+        public short dmColor; public short dmDuplex; public short dmYResolution; public short dmTTOption; public short dmCollate;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+        public short dmLogPixels; public int dmBitsPerPel; public int dmPelsWidth; public int dmPelsHeight;
+        public int dmDisplayFlags; public int dmDisplayFrequency;
+        public int dmICMMethod; public int dmICMIntent; public int dmMediaType; public int dmDitherType;
+        public int dmReserved1; public int dmReserved2; public int dmPanningWidth; public int dmPanningHeight;
+    }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplayDevices(string dev, uint i, ref DISPLAY_DEVICE dd, uint flags);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettings(string dev, int mode, ref DEVMODE dm);
+
+    public static string[] List() {
+        var res = new System.Collections.Generic.List<string>();
+        for (uint i = 0; i < 32; i++) {
+            var ad = new DISPLAY_DEVICE(); ad.cb = Marshal.SizeOf(typeof(DISPLAY_DEVICE));
+            if (!EnumDisplayDevices(null, i, ref ad, 0)) break;
+            if ((ad.StateFlags & 1) == 0) continue;
+            var mon = new DISPLAY_DEVICE(); mon.cb = Marshal.SizeOf(typeof(DISPLAY_DEVICE));
+            string monId = "";
+            if (EnumDisplayDevices(ad.DeviceName, 0, ref mon, 0)) monId = mon.DeviceID;
+            var cur = new DEVMODE(); cur.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));
+            if (!EnumDisplaySettings(ad.DeviceName, -1, ref cur)) continue;
+            int max = cur.dmDisplayFrequency;
+            var m = new DEVMODE(); m.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));
+            for (int k = 0; k < 20000 && EnumDisplaySettings(ad.DeviceName, k, ref m); k++) {
+                if (m.dmPelsWidth == cur.dmPelsWidth && m.dmPelsHeight == cur.dmPelsHeight && (m.dmDisplayFlags & 2) == 0 && m.dmDisplayFrequency > max) max = m.dmDisplayFrequency;
+            }
+            res.Add(ad.DeviceName + "|" + ad.DeviceString + "|" + monId + "|" + cur.dmPelsWidth + "|" + cur.dmPelsHeight + "|" + cur.dmDisplayFrequency + "|" + max);
+        }
+        return res.ToArray();
+    }
+}
 "@
 # Derleyici sadece 1 kez çalışır
 $global:BootAddTypeT0 = [DateTime]::Now   # §182: soguk acilista C# derlemesinin (csc.exe) suresi
@@ -639,7 +688,7 @@ $global:DetectedGpuVendors = $null
 # AppVersion: Mevcut programin SemVer numarasi. Her release'de elle artirilir + GitHub'a tag olarak push edilir.
 # GitHub Actions tag'i alir, PS2EXE ile EXE compile eder, Release olusturur, SHA256SUMS yazar.
 # Program acilis kontrolu bu sayiyi GitHub'taki en son release tag'i ile karsilastirir.
-$global:AppVersion = "2.0.9"
+$global:AppVersion = "2.0.10"
 
 # v1.3.0: Windows surum bilgisi — Tweaks sekmesi uyumluluk filtresi (tweak.MinBuild / tweak.MaxBuild) ve
 # ust bilgi bandi icin. 24H2=26100, 25H2=26200, 26H2=26300 (ortak servis dali, eKB ile surum degisir).
@@ -959,6 +1008,7 @@ $global:Strings = @{
         au_title='Program Guncellemesi'; au_available='🚀 Yeni Surum Mevcut'; au_current='Mevcut Surum'; au_new='Yeni Surum'; au_update='📦  Güncelle'; au_later='💤  Daha sonra'; au_skip='🔇  Bu sürümü atla'; au_releasetip='Release sayfasını tarayıcıda aç'
         uw_title='Veritabanı Güncelleme'; uw_header='Winapp2.ini Veritabanı ve Liste'; uw_server='Sunucu Sürümü'; uw_checking='Kontrol Ediliyor...'; uw_wait='Lütfen bekleyin...'; uw_openfolder='📂 Klasörü Aç'; uw_rescan='♻ Listeyi Yenile'; uw_do='GÜNCELLE'; uw_foldertip='Dosya konumunu açar.'; uw_rescantip='Önbelleği siler ve yüklü uygulamaları tekrar tarar.'; uw_dotip='İnternetten yeni sürümü indirir.'
         hw_title='Detayli Donanim Bilgisi'; hw_brandmodel='Marka / Model'; hw_model='Model'; hw_gpu='Grafik Karti (GPU)'; hw_vram='VRAM'; hw_rammodules='RAM Modulleri'; hw_capacity='Kapasite'; hw_speed='Hiz'; hw_slot='Slot'; hw_aib='Uretici (AIB)'; hw_disks='Fiziksel Diskler'; hw_serial='Seri No'; hw_driver='Surucu'; hw_mobo='Anakart'; hw_moboBios='Anakart ve BIOS'; hw_biosver='BIOS Surumu'; hw_copyhint='Tum degerler secilip kopyalanabilir (Ctrl+C)'; copy_all='📋 Tümünü Kopyala'; hw_collecting='Veriler toplanıyor, lütfen bekleyin...'
+        ha_title='Ayar denetimi'; ha_hint='Yalnız okur, hiçbir ayarı değiştirmez. BIOS ayarları için yol gösterir; değişikliği siz yaparsınız.'; ha_sum_ok='{0} denetim · sorun yok'; ha_sum_warn='{0} denetim · {1} uyarı'; ha_src='Kaynak: {0}'; ha_src_part=' + parça kodu'; ha_src_dev='Aygıt özelliği'; ha_rec_src='Donanım denetimi · {0}'; ha_btn_display='Ekran ayarlarını aç'; ha_age_new='bu ay'; ha_age_m='{0} ay önce'; ha_age_y='{0} yıl önce'; ha_ram_ok_t='Bellek kitin hızında çalışıyor: {0} MT/s'; ha_ram_ok_d='Çalışan hız {0} MT/s, kit hızı {1} MT/s ({2}).'; ha_ram_unk_t='Bellek {0} MT/s hızında çalışıyor'; ha_ram_unk_d='Kit hızı parça kodundan okunamadı ({0}); Windows''un bildirdiği en yüksek hız {1} MT/s.'; ha_ram_low_t='Bellek kitin hızının altında çalışıyor: {0} / {1} MT/s'; ha_ram_low_d='Kit {0} MT/s ({1}), çalışan hız {2} MT/s. BIOS''ta XMP / EXPO profili kapalı görünüyor. BIOS > bellek ayarları (Memory / Ai Tweaker / OC) > XMP veya EXPO: Profil 1.'; ha_ram_low_s='BIOS''ta XMP / EXPO kapalı görünüyor'; ha_ram_low_lap='Kit {0} MT/s ({1}), çalışan hız {2} MT/s. Dizüstü bilgisayarlarda BIOS çoğunlukla bellek profili seçtirmez.'; ha_ram_low_lock='Bu yonga setinde ({0}) bellek hızı işlemcinin resmi sınırında kalır; XMP ile daha yükseğe çıkılamaz.'; ha_ch_one_t='Tek modül: {0}'; ha_ch_one_d='Bellek tek kanal çalışır. Aynı modülden ikincisi eklenirse çift kanal olur.'; ha_ch_single_t='Tek kanal: {0} modülün hepsi Kanal {1} üzerinde ({2})'; ha_ch_single_d='Modüller aynı kanalda olduğu için bellek tek kanal çalışıyor. Modülleri anakart kılavuzundaki önerilen yuvalara takın (çoğu kartta A2 + B2).'; ha_ch_single_s='bellek tek kanal çalışıyor'; ha_ch_dual='Çift kanal'; ha_ch_multi='{0} kanal'; ha_ch_ok_t='{0}: {1} modül, {2}'; ha_ch_ok_d='Modüller {0} ayrı kanalda.'; ha_ch_slot='4 yuvalı kartlarda 2 modül için önerilen yuvalar genelde A2 + B2''dir (anakart kılavuzuna bakın).'; ha_ch_mixed='Farklı kitler takılı: {0}.'; ha_pcie_ok_t='Ekran kartı yolu: PCIe {0}x{1}'; ha_pcie_ok_d='{0}: desteklenen en yüksek {1}x{2}. Hat sayısı denetlenir; boştayken hızın (nesil) düşmesi normaldir.'; ha_pcie_low_t='Ekran kartı x{0} hatla çalışıyor (kart x{1} destekliyor)'; ha_pcie_low_d='{0}: kart ikinci uzun yuvada olabilir ya da yuva bir M.2 diskle paylaşılıyor olabilir. Kartı işlemciye en yakın uzun yuvaya takın; anakart kılavuzunda yuva paylaşımına bakın.'; ha_pcie_low_s='ekran kartı tam hat sayısıyla çalışmıyor'; ha_rebar_ok_t='Resizable BAR: açık'; ha_rebar_off_t='Resizable BAR kapalı'; ha_rebar_d='BAR1 {0}, ekran belleği {1}.'; ha_rebar_off_d='BIOS''ta "Above 4G Decoding" ve "Re-Size BAR Support" açılır; bunun için CSM kapalı (UEFI) olmalı.'; ha_rebar_off_s='BIOS''ta Resizable BAR kapalı'; ha_ig_t='Monitör anakarttaki çıkışa takılı'; ha_ig_d='{0} kablosu işlemcinin dahili grafiğine ({1}) bağlı; görüntü {2} çıkışından değil, dahili grafik üzerinden geçiyor. Kabloyu ekran kartının çıkışına takın.'; ha_ig_s='görüntü dahili grafikten geçiyor'; ha_hz_ok_t='Ekran: {0} — {1}, {2} Hz'; ha_hz_ok_d='Bu çözünürlükte desteklenen en yüksek {0} Hz.'; ha_hz_conn='{0} ile {1} kartına bağlı.'; ha_hz_conn2='{0} kartına bağlı.'; ha_hz_low_t='{0}: {1} Hz''de çalışıyor (desteklenen en yüksek {2} Hz)'; ha_hz_low_d='Ayarlar > Sistem > Ekran > Gelişmiş ekran > Yenileme hızı listesinden {0} Hz seçilebilir.'; ha_hz_low_s='ekran en yüksek yenileme hızında değil'; ha_mc_t='{0}: BIOS mikro kodu {1}'; ha_mc_d='Intel 13. / 14. nesil masaüstü işlemciler için kararsızlık (Vmin Shift) düzeltmesi 0x12B ve sonrasındadır. Anakart üreticisinin sitesinden BIOS güncelleyin.'; ha_mc_s='BIOS mikro kodu eski'; ha_mc_ok_t='Intel mikro kodu {0}'; ha_mc_ok_d='13. / 14. nesil kararsızlık düzeltmesi (0x12B ve sonrası) yüklü.'; ha_bios_t='BIOS {0} — {1} ({2})'; ha_bios_old='2 yıldan eski. Anakart üreticisinin sitesinden yeni sürüm olup olmadığına bakabilirsiniz.'; ha_drv_t='Ekran kartı sürücüsü {0} — {1} ({2})'; diag_hw_ok='Donanım ayarları: {0} denetim, sorun yok'; diag_hw_ok_d='Ayrıntılar rapor dosyasında (Donanım ayarları bölümü) ve Donanım Detayı penceresinde.'; diag_ev_none='Son 14 günde beklenmeyen kapanma, mavi ekran, ekran kartı sürücüsü çökmesi, donanım (WHEA), disk ya da NTFS hatası kaydı yok'
         ss_title='🛡️ Sistem ve Güvenlik Detayı'; desc_title='Açıklama Düzenle'; desc_deltip='Açıklamayı tamamen kaldırır.'; gen_lowlatency='🎮 Oyun / Düşük Gecikme'; gen_lowlatency_desc='Input lag azaltma, CPU/ağ optimizasyonu'
         mb_info='Bilgi'; mb_warn='Uyarı'; mb_confirm='Onay'; mb_success='Başarılı'
         mbx_clean_browsers='Açık tarayıcılar var. Temizlik için kapatılsın mı?'; mbx_clean_critical='DİKKAT! Şifreler veya Yer İmleri gibi kritik veriler seçildi. Devam edilsin mi?'; mbx_nochange='Herhangi bir değişiklik yapılmadı. Sistem zaten seçimlerinizle aynı durumda.'
@@ -1087,6 +1137,7 @@ $global:Strings = @{
         au_title='Program Update'; au_available='🚀 New Version Available'; au_current='Current Version'; au_new='New Version'; au_update='📦  Update'; au_later='💤  Later'; au_skip='🔇  Skip this version'; au_releasetip='Open the releases page in browser'
         uw_title='Database Update'; uw_header='Winapp2.ini Database and List'; uw_server='Server Version'; uw_checking='Checking...'; uw_wait='Please wait...'; uw_openfolder='📂 Open Folder'; uw_rescan='♻ Refresh List'; uw_do='UPDATE'; uw_foldertip='Opens the file location.'; uw_rescantip='Clears the cache and rescans installed apps.'; uw_dotip='Downloads the new version from the internet.'
         hw_title='Detailed Hardware Info'; hw_brandmodel='Brand / Model'; hw_model='Model'; hw_gpu='Graphics Card (GPU)'; hw_vram='VRAM'; hw_rammodules='RAM Modules'; hw_capacity='Capacity'; hw_speed='Speed'; hw_slot='Slot'; hw_aib='Manufacturer (AIB)'; hw_disks='Physical Disks'; hw_serial='Serial No'; hw_driver='Driver'; hw_mobo='Motherboard'; hw_moboBios='Motherboard and BIOS'; hw_biosver='BIOS Version'; hw_copyhint='All values can be selected and copied (Ctrl+C)'; copy_all='📋 Copy All'; hw_collecting='Collecting data, please wait...'
+        ha_title='Settings check'; ha_hint='Read-only, changes nothing. Points to the BIOS setting; you make the change.'; ha_sum_ok='{0} checks · no issues'; ha_sum_warn='{0} checks · {1} warnings'; ha_src='Source: {0}'; ha_src_part=' + part number'; ha_src_dev='Device property'; ha_rec_src='Hardware check · {0}'; ha_btn_display='Open display settings'; ha_age_new='this month'; ha_age_m='{0} months ago'; ha_age_1m='1 month ago'; ha_age_y='{0} years ago'; ha_ram_ok_t='Memory runs at the kit speed: {0} MT/s'; ha_ram_ok_d='Running at {0} MT/s, kit speed {1} MT/s ({2}).'; ha_ram_unk_t='Memory runs at {0} MT/s'; ha_ram_unk_d='Kit speed could not be read from the part number ({0}); highest speed reported by Windows: {1} MT/s.'; ha_ram_low_t='Memory runs below the kit speed: {0} / {1} MT/s'; ha_ram_low_d='Kit {0} MT/s ({1}), running at {2} MT/s. The XMP / EXPO profile looks disabled in the BIOS. BIOS > memory settings (Memory / Ai Tweaker / OC) > XMP or EXPO: Profile 1.'; ha_ram_low_s='XMP / EXPO looks off in the BIOS'; ha_ram_low_lap='Kit {0} MT/s ({1}), running at {2} MT/s. Laptop BIOSes usually do not offer a memory profile.'; ha_ram_low_lock='On this chipset ({0}) memory speed stays at the CPU''s official limit; XMP cannot raise it.'; ha_ch_one_t='Single module: {0}'; ha_ch_one_d='Memory runs in single channel. Adding a second identical module enables dual channel.'; ha_ch_single_t='Single channel: all {0} modules on Channel {1} ({2})'; ha_ch_single_d='The modules share one channel, so memory runs in single channel. Move them to the slots recommended in the motherboard manual (A2 + B2 on most boards).'; ha_ch_single_s='memory runs in single channel'; ha_ch_dual='Dual channel'; ha_ch_multi='{0} channels'; ha_ch_ok_t='{0}: {1} modules, {2}'; ha_ch_ok_d='Modules are on {0} separate channels.'; ha_ch_slot='On 4-slot boards the recommended slots for 2 modules are usually A2 + B2 (see the motherboard manual).'; ha_ch_mixed='Different kits installed: {0}.'; ha_pcie_ok_t='Graphics card link: PCIe {0}x{1}'; ha_pcie_ok_d='{0}: highest supported {1}x{2}. The lane count is checked; the link speed (generation) dropping at idle is normal.'; ha_pcie_low_t='Graphics card runs at x{0} lanes (card supports x{1})'; ha_pcie_low_d='{0}: the card may be in the second long slot, or the slot may be shared with an M.2 drive. Use the long slot closest to the CPU; check slot sharing in the motherboard manual.'; ha_pcie_low_s='graphics card is not using all its lanes'; ha_rebar_ok_t='Resizable BAR: on'; ha_rebar_off_t='Resizable BAR is off'; ha_rebar_d='BAR1 {0}, video memory {1}.'; ha_rebar_off_d='Enable "Above 4G Decoding" and "Re-Size BAR Support" in the BIOS; CSM must be off (UEFI).'; ha_rebar_off_s='Resizable BAR is off in the BIOS'; ha_ig_t='Monitor is plugged into the motherboard output'; ha_ig_d='{0} is connected to the CPU''s integrated graphics ({1}); the picture goes through the integrated graphics, not the {2} output. Plug the cable into the graphics card.'; ha_ig_s='picture goes through integrated graphics'; ha_hz_ok_t='Display: {0} — {1}, {2} Hz'; ha_hz_ok_d='Highest supported at this resolution: {0} Hz.'; ha_hz_conn='Connected to {1} via {0}.'; ha_hz_conn2='Connected to {0}.'; ha_hz_low_t='{0}: running at {1} Hz (highest supported {2} Hz)'; ha_hz_low_d='{0} Hz can be selected in Settings > System > Display > Advanced display > Refresh rate.'; ha_hz_low_s='display is not at its highest refresh rate'; ha_mc_t='{0}: BIOS microcode {1}'; ha_mc_d='The instability (Vmin Shift) fix for Intel 13th / 14th gen desktop CPUs is in microcode 0x12B and later. Update the BIOS from the motherboard maker''s site.'; ha_mc_s='BIOS microcode is outdated'; ha_mc_ok_t='Intel microcode {0}'; ha_mc_ok_d='The 13th / 14th gen instability fix (0x12B or later) is installed.'; ha_bios_t='BIOS {0} — {1} ({2})'; ha_bios_old='Older than 2 years. You can check the motherboard maker''s site for a newer version.'; ha_drv_t='Graphics driver {0} — {1} ({2})'; diag_hw_ok='Hardware settings: {0} checks, no issues'; diag_hw_ok_d='Details are in the report file (Hardware settings section) and in the Hardware Details window.'; diag_ev_none='No unexpected shutdown, blue screen, graphics driver crash, hardware (WHEA), disk or NTFS error logged in the last 14 days'
         ss_title='🛡️ System and Security Details'; desc_title='Edit Description'; desc_deltip='Removes the description completely.'; gen_lowlatency='🎮 Gaming / Low Latency'; gen_lowlatency_desc='Reduce input lag, CPU/network optimization'
         mb_info='Information'; mb_warn='Warning'; mb_confirm='Confirm'; mb_success='Success'
         mbx_clean_browsers='Open browsers detected. Close them for cleaning?'; mbx_clean_critical='WARNING! Critical data such as passwords or bookmarks is selected. Continue?'; mbx_nochange='No changes were made. The system already matches your selection.'
@@ -1215,6 +1266,7 @@ $global:Strings = @{
         au_title='Mise à jour du programme'; au_available='🚀 Nouvelle version disponible'; au_current='Version actuelle'; au_new='Nouvelle version'; au_update='📦  Mettre à jour'; au_later='💤  Plus tard'; au_skip='🔇  Ignorer cette version'; au_releasetip='Ouvrir la page des versions dans le navigateur'
         uw_title='Mise à jour de la base'; uw_header='Base et liste Winapp2.ini'; uw_server='Version serveur'; uw_checking='Vérification...'; uw_wait='Veuillez patienter...'; uw_openfolder='📂 Ouvrir le dossier'; uw_rescan='♻ Actualiser la liste'; uw_do='METTRE À JOUR'; uw_foldertip='Ouvre l''emplacement du fichier.'; uw_rescantip='Vide le cache et réanalyse les applications installées.'; uw_dotip='Télécharge la nouvelle version depuis internet.'
         hw_title='Infos matériel détaillées'; hw_brandmodel='Marque / Modèle'; hw_model='Modèle'; hw_gpu='Carte graphique (GPU)'; hw_vram='VRAM'; hw_rammodules='Modules RAM'; hw_capacity='Capacité'; hw_speed='Vitesse'; hw_slot='Slot'; hw_aib='Fabricant (AIB)'; hw_disks='Disques physiques'; hw_serial='N° de série'; hw_driver='Pilote'; hw_mobo='Carte mère'; hw_moboBios='Carte mère et BIOS'; hw_biosver='Version du BIOS'; hw_copyhint='Toutes les valeurs peuvent être copiées (Ctrl+C)'; copy_all='📋 Tout copier'; hw_collecting='Collecte des données, veuillez patienter...'
+        ha_title='Vérification des réglages'; ha_hint='Lecture seule, ne modifie rien. Indique le réglage du BIOS ; c''est vous qui faites le changement.'; ha_sum_ok='{0} contrôles · aucun problème'; ha_sum_warn='{0} contrôles · {1} avertissements'; ha_src='Source : {0}'; ha_src_part=' + référence'; ha_src_dev='Propriété du périphérique'; ha_rec_src='Contrôle matériel · {0}'; ha_btn_display='Ouvrir les paramètres d''affichage'; ha_age_new='ce mois-ci'; ha_age_m='il y a {0} mois'; ha_age_y='il y a {0} ans'; ha_ram_ok_t='La mémoire tourne à la vitesse du kit : {0} MT/s'; ha_ram_ok_d='Vitesse actuelle {0} MT/s, vitesse du kit {1} MT/s ({2}).'; ha_ram_unk_t='La mémoire tourne à {0} MT/s'; ha_ram_unk_d='Vitesse du kit illisible depuis la référence ({0}) ; vitesse maximale indiquée par Windows : {1} MT/s.'; ha_ram_low_t='La mémoire tourne sous la vitesse du kit : {0} / {1} MT/s'; ha_ram_low_d='Kit {0} MT/s ({1}), vitesse actuelle {2} MT/s. Le profil XMP / EXPO semble désactivé dans le BIOS. BIOS > réglages mémoire (Memory / Ai Tweaker / OC) > XMP ou EXPO : Profil 1.'; ha_ram_low_s='XMP / EXPO semble désactivé dans le BIOS'; ha_ram_low_lap='Kit {0} MT/s ({1}), vitesse actuelle {2} MT/s. Le BIOS des portables propose rarement un profil mémoire.'; ha_ram_low_lock='Sur ce chipset ({0}), la vitesse mémoire reste à la limite officielle du processeur ; XMP ne peut pas l''augmenter.'; ha_ch_one_t='Module unique : {0}'; ha_ch_one_d='La mémoire tourne en simple canal. Un second module identique active le double canal.'; ha_ch_single_t='Simple canal : les {0} modules sont sur le canal {1} ({2})'; ha_ch_single_d='Les modules partagent un canal, la mémoire tourne donc en simple canal. Placez-les dans les emplacements recommandés par le manuel de la carte mère (A2 + B2 sur la plupart des cartes).'; ha_ch_single_s='la mémoire tourne en simple canal'; ha_ch_dual='Double canal'; ha_ch_multi='{0} canaux'; ha_ch_ok_t='{0} : {1} modules, {2}'; ha_ch_ok_d='Les modules sont sur {0} canaux distincts.'; ha_ch_slot='Sur les cartes à 4 emplacements, les emplacements recommandés pour 2 modules sont en général A2 + B2 (voir le manuel).'; ha_ch_mixed='Kits différents installés : {0}.'; ha_pcie_ok_t='Liaison de la carte graphique : PCIe {0}x{1}'; ha_pcie_ok_d='{0} : maximum pris en charge {1}x{2}. Le nombre de lignes est contrôlé ; la baisse de la génération au repos est normale.'; ha_pcie_low_t='La carte graphique tourne en x{0} (la carte gère x{1})'; ha_pcie_low_d='{0} : la carte est peut-être dans le second emplacement long, ou l''emplacement est partagé avec un SSD M.2. Utilisez l''emplacement long le plus proche du processeur ; voir le partage des emplacements dans le manuel.'; ha_pcie_low_s='la carte graphique n''utilise pas toutes ses lignes'; ha_rebar_ok_t='Resizable BAR : activé'; ha_rebar_off_t='Resizable BAR désactivé'; ha_rebar_d='BAR1 {0}, mémoire vidéo {1}.'; ha_rebar_off_d='Activez « Above 4G Decoding » et « Re-Size BAR Support » dans le BIOS ; le CSM doit être désactivé (UEFI).'; ha_rebar_off_s='Resizable BAR désactivé dans le BIOS'; ha_ig_t='L''écran est branché sur la sortie de la carte mère'; ha_ig_d='{0} est relié à la partie graphique du processeur ({1}) ; l''image passe par elle et non par la sortie de la {2}. Branchez le câble sur la carte graphique.'; ha_ig_s='l''image passe par la partie graphique intégrée'; ha_hz_ok_t='Écran : {0} — {1}, {2} Hz'; ha_hz_ok_d='Maximum pris en charge à cette résolution : {0} Hz.'; ha_hz_conn='Relié à {1} en {0}.'; ha_hz_conn2='Relié à {0}.'; ha_hz_low_t='{0} : tourne à {1} Hz (maximum pris en charge {2} Hz)'; ha_hz_low_d='{0} Hz peut être choisi dans Paramètres > Système > Écran > Affichage avancé > Taux de rafraîchissement.'; ha_hz_low_s='l''écran n''est pas à sa fréquence maximale'; ha_mc_t='{0} : microcode du BIOS {1}'; ha_mc_d='Le correctif d''instabilité (Vmin Shift) des processeurs Intel de bureau 13e / 14e génération est dans le microcode 0x12B et suivants. Mettez à jour le BIOS depuis le site du fabricant de la carte mère.'; ha_mc_s='microcode du BIOS ancien'; ha_mc_ok_t='Microcode Intel {0}'; ha_mc_ok_d='Le correctif d''instabilité 13e / 14e génération (0x12B ou plus) est installé.'; ha_bios_t='BIOS {0} — {1} ({2})'; ha_bios_old='Plus de 2 ans. Vous pouvez vérifier sur le site du fabricant de la carte mère s''il existe une version plus récente.'; ha_drv_t='Pilote graphique {0} — {1} ({2})'; diag_hw_ok='Réglages matériels : {0} contrôles, aucun problème'; diag_hw_ok_d='Détails dans le fichier de rapport (section Réglages matériels) et dans la fenêtre Infos matériel détaillées.'; diag_ev_none='Aucun arrêt inattendu, écran bleu, plantage du pilote graphique, erreur matérielle (WHEA), disque ou NTFS enregistré ces 14 derniers jours'
         ss_title='🛡️ Détails système et sécurité'; desc_title='Modifier la description'; desc_deltip='Supprime complètement la description.'; gen_lowlatency='🎮 Jeu / Faible latence'; gen_lowlatency_desc='Réduction du lag, optimisation CPU/réseau'
         mb_info='Information'; mb_warn='Avertissement'; mb_confirm='Confirmation'; mb_success='Succès'
         mbx_clean_browsers='Des navigateurs sont ouverts. Les fermer pour le nettoyage ?'; mbx_clean_critical='ATTENTION ! Des données critiques (mots de passe ou favoris) sont sélectionnées. Continuer ?'; mbx_nochange='Aucune modification effectuée. Le système correspond déjà à votre sélection.'
@@ -12402,6 +12454,308 @@ function Get-TweakHwWarning($tweak) {
     return ""
 }
 
+# §186: Donanim ayari denetimi (ZETX plani 1. asama) — HAM VERI, salt okur, yonetici gerekmez.
+# Kendi basina calisir: Genel Bakis arka plan runspace'inde govdesi [scriptblock]::Create ile calistirilir (ana betigin
+# fonksiyonlarini goremez; [MrCleanDisplay] ayni AppDomain'de oldugu icin gorunur). Kurallar ve metinler Get-MrCleanHwAudit'te.
+# Monitor kimligi / baglanti turu sorgulari (WmiMonitorID, WmiMonitorConnectionParams) systeminformation kutuphanesinin
+# lib/graphics.js yaklasimindan uyarlandi — MIT lisansi, Copyright (c) 2014-2026 Sebastian Hildebrandt.
+function Get-MrCleanHwAuditRaw {
+    $r = @{ Ram = @(); Slots = 0; Board = ""; Cpu = ""; CpuMfr = ""; Microcode = 0; BiosVer = ""; BiosDate = $null
+            Gpus = @(); Displays = @(); Monitors = @{}; Laptop = $false; Bar1MiB = 0; FbMiB = 0; Err = @() }
+    try {
+        foreach ($m in @(Get-CimInstance Win32_PhysicalMemory -ErrorAction Stop)) {
+            $r.Ram += [pscustomobject]@{ Slot = "$($m.DeviceLocator)".Trim(); Bank = "$($m.BankLabel)".Trim(); Part = "$($m.PartNumber)".Trim()
+                Speed = [int]$m.Speed; Cfg = [int]$m.ConfiguredClockSpeed; Form = [int]$m.FormFactor }
+        }
+    } catch { $r.Err += "ram: $($_.Exception.Message)" }
+    try { $r.Slots = [int]((@(Get-CimInstance Win32_PhysicalMemoryArray -ErrorAction Stop | Where-Object { $_.Use -eq 3 }) | Measure-Object -Property MemoryDevices -Sum).Sum) } catch {}
+    try { $r.Board = "$((Get-CimInstance Win32_BaseBoard -ErrorAction Stop | Select-Object -First 1).Product)".Trim() } catch {}
+    try { $c = Get-CimInstance Win32_Processor -ErrorAction Stop | Select-Object -First 1; $r.Cpu = "$($c.Name)".Trim(); $r.CpuMfr = "$($c.Manufacturer)" } catch {}
+    try {
+        $ur = (Get-ItemProperty -LiteralPath 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -Name 'Update Revision' -ErrorAction Stop).'Update Revision'
+        if ($ur -is [byte[]] -and $ur.Length -ge 8) { $r.Microcode = [BitConverter]::ToUInt32($ur, 4) }
+    } catch {}
+    try { $b = Get-CimInstance Win32_BIOS -ErrorAction Stop | Select-Object -First 1; $r.BiosVer = "$($b.SMBIOSBIOSVersion)".Trim(); if ($b.ReleaseDate) { $r.BiosDate = [datetime]$b.ReleaseDate } } catch {}
+    try {
+        if (Get-CimInstance Win32_Battery -ErrorAction Stop) { $r.Laptop = $true }
+        if (@((Get-CimInstance Win32_SystemEnclosure -ErrorAction Stop).ChassisTypes) | Where-Object { $_ -in @(8, 9, 10, 11, 12, 14, 18, 21, 30, 31, 32) }) { $r.Laptop = $true }
+    } catch {}
+    # Dahili / harici ekran karti ayrimi Show-HardwareDetail ile ayni ad kaliplariyla (+ Intel Arc B/A serisi harici, "Intel(R) Graphics" dahili)
+    $igRx = 'Radeon\(TM\) Graphics|Radeon Graphics$|UHD Graphics|^Intel.*HD Graphics|Iris(\s|$)|Intel\(R\) Graphics|Arc\(TM\) Graphics$'
+    $dgRx = 'GeForce|RTX|GTX|Quadro|Radeon RX|Radeon Pro|Arc\s|Arc\(TM\)\s*[AB]\d'
+    try {
+        foreach ($g in @(Get-CimInstance Win32_VideoController -ErrorAction Stop)) {
+            $n = "$($g.Name)".Trim(); $id = "$($g.PNPDeviceID)"
+            $o = [pscustomobject]@{ Name = $n; Integrated = (($n -match $igRx) -and -not ($n -match $dgRx)); Discrete = ($n -match $dgRx)
+                Driver = "$($g.DriverVersion)"; DriverDate = $null; CurW = 0; MaxW = 0; CurGen = 0; MaxGen = 0 }
+            if ($g.DriverDate) { try { $o.DriverDate = [datetime]$g.DriverDate } catch {} }
+            # PCIe hatti: aygit ozelligi (yonetici gerekmez, AMD / Intel kartta da calisir). LinkSpeed 1..5 = PCIe 1.0..5.0
+            if ($id -like 'PCI\*') {
+                try {
+                    foreach ($pp in @(Get-PnpDeviceProperty -InstanceId $id -KeyName 'DEVPKEY_PciDevice_CurrentLinkWidth', 'DEVPKEY_PciDevice_MaxLinkWidth', 'DEVPKEY_PciDevice_CurrentLinkSpeed', 'DEVPKEY_PciDevice_MaxLinkSpeed' -ErrorAction Stop)) {
+                        switch ("$($pp.KeyName)") {
+                            'DEVPKEY_PciDevice_CurrentLinkWidth' { $o.CurW = [int]$pp.Data }
+                            'DEVPKEY_PciDevice_MaxLinkWidth'     { $o.MaxW = [int]$pp.Data }
+                            'DEVPKEY_PciDevice_CurrentLinkSpeed' { $o.CurGen = [int]$pp.Data }
+                            'DEVPKEY_PciDevice_MaxLinkSpeed'     { $o.MaxGen = [int]$pp.Data }
+                        }
+                    }
+                } catch { $r.Err += "pcie: $($_.Exception.Message)" }
+            }
+            $r.Gpus += $o
+        }
+    } catch { $r.Err += "gpu: $($_.Exception.Message)" }
+    # Resizable BAR (yalniz NVIDIA): BAR1 boyutu ekran bellegine yakinsa acik, 256 MB ise kapali. nvidia-smi surucuyle gelir; 5 sn sinir
+    if (@($r.Gpus | Where-Object { $_.Discrete -and $_.Name -match 'NVIDIA|GeForce|Quadro' }).Count) {
+        $smi = @("$env:SystemRoot\System32\nvidia-smi.exe", "$env:ProgramFiles\NVIDIA Corporation\NVSMI\nvidia-smi.exe") | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+        if ($smi) {
+            try {
+                $psi = New-Object System.Diagnostics.ProcessStartInfo($smi, '-q -d MEMORY')
+                $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.CreateNoWindow = $true
+                $pr = [System.Diagnostics.Process]::Start($psi); $task = $pr.StandardOutput.ReadToEndAsync()
+                if ($pr.WaitForExit(5000)) {
+                    $sec = ''
+                    foreach ($ln in ("$($task.Result)" -split "`r?`n")) {
+                        if ($ln -match '^\s*(FB|BAR1) Memory Usage') { $sec = $Matches[1] }
+                        elseif ($sec -and $ln -match '^\s*Total\s*:\s*(\d+)\s*MiB') {
+                            if ($sec -eq 'FB' -and -not $r.FbMiB) { $r.FbMiB = [int]$Matches[1] } elseif ($sec -eq 'BAR1' -and -not $r.Bar1MiB) { $r.Bar1MiB = [int]$Matches[1] }
+                            $sec = ''
+                        }
+                    }
+                } else { try { $pr.Kill() } catch {}; $r.Err += "nvidia-smi: 5 sn icinde yanit yok" }
+            } catch { $r.Err += "nvidia-smi: $($_.Exception.Message)" }
+        }
+    }
+    # Ekranlar: etkin mod + bu cozunurlukteki en yuksek Hz + suren ekran karti ([MrCleanDisplay], Region 1)
+    try {
+        if ('MrCleanDisplay' -as [type]) {
+            foreach ($s in [MrCleanDisplay]::List()) {
+                $pa = "$s" -split '\|'
+                if ($pa.Count -ge 7) {
+                    $code = if ($pa[2] -match '^MONITOR\\([^\\]+)\\') { $Matches[1] } else { '' }
+                    $r.Displays += [pscustomobject]@{ Dev = $pa[0]; Adapter = "$($pa[1])".Trim(); Code = $code; W = [int]$pa[3]; H = [int]$pa[4]; Hz = [int]$pa[5]; MaxHz = [int]$pa[6] }
+                }
+            }
+        }
+    } catch { $r.Err += "display: $($_.Exception.Message)" }
+    try {
+        foreach ($m in @(Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorID -ErrorAction Stop)) {
+            if ("$($m.InstanceName)" -match '^DISPLAY\\([^\\]+)\\') {
+                $code = $Matches[1]
+                $nm = -join @($m.UserFriendlyName | Where-Object { $_ } | ForEach-Object { [char]$_ })
+                $mf = -join @($m.ManufacturerName | Where-Object { $_ } | ForEach-Object { [char]$_ })
+                if (-not $r.Monitors.ContainsKey($code)) { $r.Monitors[$code] = @{ Name = $nm.Trim(); Mfr = $mf.Trim(); Tech = $null } }
+            }
+        }
+    } catch {}
+    try {
+        foreach ($m in @(Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorConnectionParams -ErrorAction Stop)) {
+            if ("$($m.InstanceName)" -match '^DISPLAY\\([^\\]+)\\') {
+                $code = $Matches[1]
+                if (-not $r.Monitors.ContainsKey($code)) { $r.Monitors[$code] = @{ Name = ''; Mfr = ''; Tech = $null } }
+                $r.Monitors[$code].Tech = [long]$m.VideoOutputTechnology
+            }
+        }
+    } catch {}
+    return $r
+}
+
+# §186: parca kodundan kit hizi (MT/s); bilinmeyen kodda 0. Ureticilerin parca kodu semalari:
+# G.Skill F5-6000J3038F16G, Corsair CMK32GX5M2B6000C36, Kingston Fury KF560C36BBE (60 -> 6000), Crucial BL2K16G36C16U4B / CP2K16G60C36U5B, ADATA AX5U6000C3016G
+function Get-MrCleanRamRatedSpeed([string]$Part) {
+    $p = "$Part".Trim().ToUpperInvariant()
+    if ($p -match '^F[345]-(\d{4})') { return [int]$Matches[1] }
+    if ($p -match '^CM[A-Z0-9]+?X[45]M\d[A-Z](\d{4})') { return [int]$Matches[1] }
+    if ($p -match '^KF[45](\d{2})C') { return [int]$Matches[1] * 100 }
+    if ($p -match '^(BL|CP)\d*K?\d+G(\d{2})C\d') { return [int]$Matches[2] * 100 }
+    if ($p -match '^AX[45]U(\d{4})') { return [int]$Matches[1] }
+    return 0
+}
+
+# §186: ham veriden denetim satirlari (Level ok / warn / info, Title, Detail, Src, Short = Genel Bakis alt satiri, Action).
+# Yalniz olculen degeri ve ne yapilacagini soyler; fayda / FPS iddiasi yazilmaz. Satir sirasi: bellek, kanal, PCIe, ReBAR, ekran, mikro kod, BIOS, surucu.
+function Get-MrCleanHwAudit($Raw) {
+    $rows = New-Object System.Collections.Generic.List[object]
+    if (-not $Raw) { return }
+    $add = { param($Level, $Title, $Detail, $Src, $Short = '', $Action = '') $rows.Add([pscustomobject]@{ Level = $Level; Title = $Title; Detail = $Detail; Src = $Src; Short = $Short; Action = $Action }) }
+    $ci = [Globalization.CultureInfo]::InvariantCulture
+    try { $ci = [Globalization.CultureInfo]::GetCultureInfo($(switch ("$global:CurrentLang") { 'tr' { 'tr-TR' } 'fr' { 'fr-FR' } default { 'en-US' } })) } catch {}
+    $fd = { param([datetime]$d) $d.ToString('d MMMM yyyy', $ci) }
+    $age = { param([datetime]$d)
+        $mo = [int][math]::Floor(((Get-Date) - $d).TotalDays / 30.44)
+        if ($mo -lt 1) { T 'ha_age_new' } elseif ($mo -eq 1 -and "$global:CurrentLang" -eq 'en') { T 'ha_age_1m' } elseif ($mo -lt 24) { (T 'ha_age_m') -f $mo } else { (T 'ha_age_y') -f [int][math]::Floor($mo / 12) } }
+
+    # Bellek hizi: calisan hiz (ConfiguredClockSpeed) / kit hizi (parca kodu ya da Speed; hangisi yuksekse)
+    $mods = @($Raw.Ram)
+    $ram = @($mods | Where-Object { $_.Cfg -gt 0 -or $_.Speed -gt 0 })
+    if ($ram.Count) {
+        $cfg = [int](($ram | Where-Object { $_.Cfg -gt 0 } | Measure-Object -Property Cfg -Minimum).Minimum)
+        if (-not $cfg) { $cfg = [int](($ram | Measure-Object -Property Speed -Minimum).Minimum) }
+        $parts = @($ram | ForEach-Object { $_.Part } | Where-Object { $_ } | Select-Object -Unique)
+        $partRated = 0; foreach ($pp in $parts) { $partRated = [math]::Max($partRated, (Get-MrCleanRamRatedSpeed $pp)) }
+        $spd = [int](($ram | Measure-Object -Property Speed -Maximum).Maximum)
+        $rated = [math]::Max($partRated, $spd)
+        $pn = "$($parts | Select-Object -First 1)"
+        $src = 'Win32_PhysicalMemory (ConfiguredClockSpeed, Speed)' + $(if ($partRated) { T 'ha_src_part' } else { '' })
+        $sodimm = @($ram | Where-Object { $_.Form -eq 12 }).Count -gt 0
+        # Intel 300 / 400 serisi B / H ve H510: bellek hizi islemcinin resmi sinirinda kilitli
+        $locked = ("$($Raw.CpuMfr)" -match 'Intel') -and ("$($Raw.Board)" -match '(^|[^A-Z0-9])[BH](3[1-7]0|365|4[1-7]0|510)([^0-9]|$)')
+        # Bazi eski BIOS'lar hizi yari degerle (MHz) bildirir: 1600 / 3200 -> eksik sayilmaz
+        $halfUnit = $rated -gt 0 -and [math]::Abs($cfg * 2 - $rated) -le ($rated * 0.05)
+        if ($rated -gt 0 -and ($rated - $cfg) -ge 200 -and -not $halfUnit) {
+            $t = (T 'ha_ram_low_t') -f $cfg, $rated
+            if ($Raw.Laptop -or $sodimm) { & $add 'info' $t ((T 'ha_ram_low_lap') -f $rated, $pn, $cfg) $src }
+            elseif ($locked) { & $add 'info' $t ((T 'ha_ram_low_lock') -f $Raw.Board) $src }
+            else { & $add 'warn' $t ((T 'ha_ram_low_d') -f $rated, $pn, $cfg) $src ((T 'ha_ram_low_s') -f $cfg, $rated) }
+        } elseif ($partRated -gt 0) {
+            & $add 'ok' ((T 'ha_ram_ok_t') -f $cfg) ((T 'ha_ram_ok_d') -f $cfg, $rated, $pn) $src
+        } else {
+            & $add 'info' ((T 'ha_ram_unk_t') -f $cfg) ((T 'ha_ram_unk_d') -f $pn, $spd) $src
+        }
+    }
+
+    # Bellek kanali: BankLabel / DeviceLocator'dan kanal harfi (Intel DDR5'te denetleyici + kanal)
+    if ($mods.Count) {
+        $chOf = { param($m)
+            $s = "$($m.Bank) $($m.Slot)"
+            $ctl = if ($s -match '(?i)Controller\s*(\d)') { $Matches[1] } else { '' }
+            if ($s -match '(?i)CHANNEL\s*([A-H])\b') { return "$ctl" + $Matches[1].ToUpperInvariant() }
+            if ("$($m.Slot)" -match '(?i)DIMM[_\s-]?([A-H])\d') { return "$ctl" + $Matches[1].ToUpperInvariant() }
+            return '' }
+        $keys = @($mods | ForEach-Object { & $chOf $_ })
+        $slots = (@($mods | ForEach-Object { $_.Slot }) -join ' + ')
+        $mixed = @($mods | ForEach-Object { $_.Part } | Where-Object { $_ } | Select-Object -Unique)
+        $mixTxt = if ($mixed.Count -gt 1) { ' ' + ((T 'ha_ch_mixed') -f ($mixed -join ', ')) } else { '' }
+        $chSrc = 'Win32_PhysicalMemory (BankLabel, DeviceLocator)'
+        if ($mods.Count -eq 1) { & $add 'info' ((T 'ha_ch_one_t') -f $slots) ((T 'ha_ch_one_d') + $mixTxt) $chSrc }
+        elseif (-not @($keys | Where-Object { -not $_ }).Count) {
+            $nch = @($keys | Select-Object -Unique).Count
+            if ($nch -eq 1) {
+                & $add 'warn' ((T 'ha_ch_single_t') -f $mods.Count, $keys[0].Substring($keys[0].Length - 1), $slots) ((T 'ha_ch_single_d') + $mixTxt) $chSrc (T 'ha_ch_single_s')
+            } else {
+                $lvl = 'ok'; $det = (T 'ha_ch_ok_d') -f $nch
+                if ($mods.Count -eq 2 -and $Raw.Slots -eq 4 -and @($mods | Where-Object { $_.Slot -match '(?i)^DIMM[_\s-]?[AB]1$' }).Count -eq 2) { $lvl = 'info'; $det += ' ' + (T 'ha_ch_slot') }
+                if ($mixed.Count -gt 1) { $lvl = 'info' }
+                $lbl = if ($nch -eq 2) { T 'ha_ch_dual' } else { (T 'ha_ch_multi') -f $nch }
+                & $add $lvl ((T 'ha_ch_ok_t') -f $lbl, $mods.Count, $slots) ($det + $mixTxt) ($chSrc + ', Win32_PhysicalMemoryArray')
+            }
+        }
+    }
+
+    # PCIe hat sayisi (harici ekran karti). Bosta nesil (hiz) duser; yalniz hat sayisi denetlenir
+    foreach ($g in @($Raw.Gpus | Where-Object { -not $_.Integrated -and $_.MaxW -gt 0 -and $_.CurW -gt 0 })) {
+        $src = (T 'ha_src_dev') + ' DEVPKEY_PciDevice_CurrentLinkWidth / MaxLinkWidth'
+        if ($g.CurW -lt $g.MaxW) {
+            $lvl = if ($g.CurW -le 4 -and -not $Raw.Laptop) { 'warn' } else { 'info' }
+            & $add $lvl ((T 'ha_pcie_low_t') -f $g.CurW, $g.MaxW) ((T 'ha_pcie_low_d') -f $g.Name) $src $(if ($lvl -eq 'warn') { T 'ha_pcie_low_s' } else { '' })
+        } else {
+            $cg = if ($g.CurGen -gt 0) { "$($g.CurGen).0 " } else { '' }
+            $mg = if ($g.MaxGen -gt 0) { "$($g.MaxGen).0 " } else { '' }
+            & $add 'ok' ((T 'ha_pcie_ok_t') -f $cg, $g.CurW) ((T 'ha_pcie_ok_d') -f $g.Name, $mg, $g.MaxW) $src
+        }
+    }
+
+    # Resizable BAR: yalniz destekleyen NVIDIA kartlarda (GeForce RTX 30 serisi ve sonrasi)
+    $nv = @($Raw.Gpus | Where-Object { $_.Discrete -and $_.Name -match 'RTX\s*(\d{4})' -and [int]$Matches[1] -ge 3000 })
+    if ($nv.Count -and $Raw.Bar1MiB -gt 0) {
+        $fmt = { param($mib) if ($mib -ge 1024) { '{0:0.#} GB' -f ($mib / 1024) } else { "$mib MB" } }
+        $det = (T 'ha_rebar_d') -f (& $fmt $Raw.Bar1MiB), (& $fmt $Raw.FbMiB)
+        if ($Raw.Bar1MiB -gt 256) { & $add 'ok' (T 'ha_rebar_ok_t') $det 'nvidia-smi -q -d MEMORY' }
+        else { & $add 'warn' (T 'ha_rebar_off_t') ($det + ' ' + (T 'ha_rebar_off_d')) 'nvidia-smi -q -d MEMORY' (T 'ha_rebar_off_s') }
+    }
+
+    # Ekranlar: Hz + baglanti + monitor dahili grafige mi takili
+    $dg = @($Raw.Gpus | Where-Object { $_.Discrete })
+    $mfrMap = @{ AUS = 'ASUS'; SAM = 'Samsung'; GSM = 'LG'; DEL = 'Dell'; ACR = 'Acer'; AOC = 'AOC'; BNQ = 'BenQ'; MSI = 'MSI'; GBT = 'Gigabyte'; HWP = 'HP'; HPN = 'HP'; LEN = 'Lenovo'; PHL = 'Philips'; VSC = 'ViewSonic'; XMI = 'Xiaomi'; IVM = 'iiyama'; EIZ = 'EIZO'; NEC = 'NEC'; HKC = 'HKC' }
+    $times = [string][char]0xD7
+    foreach ($ds in @($Raw.Displays)) {
+        $mi = if ($ds.Code -and $Raw.Monitors.ContainsKey($ds.Code)) { $Raw.Monitors[$ds.Code] } else { $null }
+        $mon = if ($mi -and $mi.Name) { $(if ($mfrMap.ContainsKey("$($mi.Mfr)")) { $mfrMap["$($mi.Mfr)"] + ' ' } else { '' }) + $mi.Name } elseif ($ds.Code) { $ds.Code } else { $ds.Dev }
+        $tech = if ($mi) { $mi.Tech } else { $null }
+        $internal = ($null -ne $tech) -and ($tech -in @(6, 11, 13, 2147483648, -2147483648))
+        $techName = switch ($tech) { 0 { 'VGA' } 4 { 'DVI' } 5 { 'HDMI' } 10 { 'DisplayPort' } 15 { 'Miracast' } default { '' } }
+        $adIsIg = @($Raw.Gpus | Where-Object { $_.Integrated -and $_.Name -eq $ds.Adapter }).Count -gt 0
+        $dsrc = 'EnumDisplaySettings, WmiMonitorID, WmiMonitorConnectionParams'
+        if ($adIsIg -and $dg.Count -and -not $Raw.Laptop -and -not $internal) {
+            & $add 'warn' (T 'ha_ig_t') ((T 'ha_ig_d') -f $mon, $ds.Adapter, $dg[0].Name) $dsrc (T 'ha_ig_s')
+        }
+        if ($ds.MaxHz -gt 0 -and ($ds.MaxHz - $ds.Hz) -ge 10) {
+            $lvl = if ($Raw.Laptop -and $internal) { 'info' } else { 'warn' }
+            & $add $lvl ((T 'ha_hz_low_t') -f $mon, $ds.Hz, $ds.MaxHz) ((T 'ha_hz_low_d') -f $ds.MaxHz) $dsrc (T 'ha_hz_low_s') 'display'
+        } else {
+            $conn = if ($techName) { (T 'ha_hz_conn') -f $techName, $ds.Adapter } else { (T 'ha_hz_conn2') -f $ds.Adapter }
+            & $add 'ok' ((T 'ha_hz_ok_t') -f $mon, "$($ds.W)$times$($ds.H)", $ds.Hz) (((T 'ha_hz_ok_d') -f $ds.MaxHz) + ' ' + $conn) $dsrc
+        }
+    }
+
+    # Intel 13. / 14. nesil masaustu: Vmin Shift kararsizligi duzeltmesi mikro kod 0x12B ve sonrasi (Intel duyurusu, Eylul 2024)
+    if ("$($Raw.CpuMfr)" -match 'Intel' -and "$($Raw.Cpu)" -match '(?i)i[579]-1[34]\d{3}(K|KF|KS|F)?(\s|$)' -and $Raw.Microcode -gt 0) {
+        $mc = '0x{0:X}' -f [uint32]$Raw.Microcode
+        $msrc = 'HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0 (Update Revision)'
+        if ($Raw.Microcode -lt 0x12B) { & $add 'warn' ((T 'ha_mc_t') -f $Raw.Cpu, $mc) (T 'ha_mc_d') $msrc (T 'ha_mc_s') }
+        else { & $add 'ok' ((T 'ha_mc_ok_t') -f $mc) (T 'ha_mc_ok_d') $msrc }
+    }
+
+    # BIOS ve harici ekran karti surucusu: yalniz yas (en son surum listesi tutulmaz)
+    if ($Raw.BiosDate) {
+        $old = ((Get-Date) - $Raw.BiosDate).TotalDays -gt 730
+        & $add 'info' ((T 'ha_bios_t') -f $Raw.BiosVer, (& $fd $Raw.BiosDate), (& $age $Raw.BiosDate)) $(if ($old) { T 'ha_bios_old' } else { '' }) 'Win32_BIOS'
+    }
+    foreach ($g in @($Raw.Gpus | Where-Object { $_.Discrete -and $_.DriverDate })) {
+        $v = $g.Driver
+        if ($g.Name -match 'NVIDIA|GeForce|Quadro') { $dd = $v -replace '\D', ''; if ($dd.Length -ge 5) { $v = $dd.Substring($dd.Length - 5).Insert(3, '.') } }
+        & $add 'info' ((T 'ha_drv_t') -f $v, (& $fd $g.DriverDate), (& $age $g.DriverDate)) '' 'Win32_VideoController (DriverDate)'
+    }
+    return $rows
+}
+
+# §186: Donanim Detayi penceresindeki denetim satiri (Onizleme25 gorunumu)
+function Add-HwAuditRow($Panel, $Row) {
+    $bc = New-Object System.Windows.Media.BrushConverter
+    $col = switch ($Row.Level) { 'ok' { '#7BD88F' } 'warn' { '#F2C46D' } default { '#8CB4FF' } }
+    $bgc = switch ($Row.Level) { 'ok' { '#1B2E22' } 'warn' { '#33291A' } default { '#1C2433' } }
+    $sym = switch ($Row.Level) { 'ok' { [string][char]0x2713 } 'warn' { '!' } default { 'i' } }
+    $bd = New-Object System.Windows.Controls.Border
+    $bd.Background = $bc.ConvertFromString('#13161B'); $bd.BorderThickness = 1
+    $bd.BorderBrush = $bc.ConvertFromString($(if ($Row.Level -eq 'warn') { '#3A3222' } else { '#1F232B' }))
+    $bd.CornerRadius = 8; $bd.Padding = '12,9'; $bd.Margin = '0,0,0,6'
+    $g = New-Object System.Windows.Controls.Grid
+    foreach ($gl in @((New-Object System.Windows.GridLength(30)), (New-Object System.Windows.GridLength(1, [System.Windows.GridUnitType]::Star)), [System.Windows.GridLength]::Auto)) {
+        $cd = New-Object System.Windows.Controls.ColumnDefinition; $cd.Width = $gl; [void]$g.ColumnDefinitions.Add($cd)
+    }
+    $ib = New-Object System.Windows.Controls.Border
+    $ib.Width = 20; $ib.Height = 20; $ib.CornerRadius = 10; $ib.VerticalAlignment = 'Top'; $ib.Margin = '0,1,0,0'; $ib.Background = $bc.ConvertFromString($bgc)
+    $ic = New-Object System.Windows.Controls.TextBlock
+    $ic.Text = $sym; $ic.FontSize = 12; $ic.FontWeight = 'Bold'; $ic.Foreground = $bc.ConvertFromString($col); $ic.HorizontalAlignment = 'Center'; $ic.VerticalAlignment = 'Center'
+    $ib.Child = $ic; [void]$g.Children.Add($ib)
+    $sp = New-Object System.Windows.Controls.StackPanel; [System.Windows.Controls.Grid]::SetColumn($sp, 1)
+    $t1 = New-Object System.Windows.Controls.TextBox
+    $t1.Text = "$($Row.Title)"; $t1.FontWeight = 'SemiBold'; $t1.FontSize = 13.5; $t1.TextWrapping = 'Wrap'
+    $t1.IsReadOnly = $true; $t1.BorderThickness = 0; $t1.Background = [System.Windows.Media.Brushes]::Transparent; $t1.Foreground = $bc.ConvertFromString('#E6E8EB'); $t1.Padding = '0'
+    [void]$sp.Children.Add($t1)
+    if ($Row.Detail) {
+        $t2 = New-Object System.Windows.Controls.TextBox
+        $t2.Text = "$($Row.Detail)"; $t2.FontSize = 12.5; $t2.TextWrapping = 'Wrap'; $t2.Margin = '0,3,0,0'
+        $t2.IsReadOnly = $true; $t2.BorderThickness = 0; $t2.Background = [System.Windows.Media.Brushes]::Transparent; $t2.Foreground = $bc.ConvertFromString('#A9AFB8'); $t2.Padding = '0'
+        [void]$sp.Children.Add($t2)
+    }
+    if ($Row.Src) {
+        $t3 = New-Object System.Windows.Controls.TextBlock
+        $t3.Text = (T 'ha_src') -f $Row.Src; $t3.FontSize = 11.5; $t3.TextWrapping = 'Wrap'; $t3.Margin = '0,3,0,0'; $t3.Foreground = $bc.ConvertFromString('#5D6470')
+        [void]$sp.Children.Add($t3)
+    }
+    [void]$g.Children.Add($sp)
+    if ($Row.Action -eq 'display') {
+        $b = New-Object System.Windows.Controls.Button
+        $b.Content = T 'ha_btn_display'; $b.Padding = '12,5'; $b.Margin = '12,0,0,0'; $b.VerticalAlignment = 'Center'; $b.FontSize = 12.5
+        [System.Windows.Controls.Grid]::SetColumn($b, 2)
+        $b.Add_Click({ try { Start-Process 'ms-settings:display-advanced' } catch {} })
+        [void]$g.Children.Add($b)
+    }
+    $bd.Child = $g
+    [void]$Panel.Children.Add($bd)
+}
+
 # Etkin guc planindaki bir ayarin AC/DC dizinini okur (dil bagimsiz: son iki "0x..." satiri). Yoksa $null.
 function Get-PowerSettingIndex([string]$Sub, [string]$Setting) {
     # 15. tur: /qh gizli ayarlari da dondurur (IDLEDISABLE gibi); /query gizli ayarda bos doner -> tespit/yedek bozuluyordu
@@ -23262,12 +23616,48 @@ function Invoke-MrCleanDiagScan([string]$Type, $Since, [scriptblock]$Progress) {
         $top = @($crash | ForEach-Object { try { "$($_.Properties[0].Value)" } catch { "?" } } | Group-Object | Sort-Object Count -Descending | Select-Object -First 4 | ForEach-Object { "$($_.Name) ($($_.Count))" })
         $F.Add((New-MrCleanDiagFinding "info" "$($crash.Count) program çökmesi" ("En çok: " + ($top -join ", ") + ".")))
     }
-    if (-not ($unexp.Count + $bug.Count + $tdr.Count + $whea.Count)) { $F.Add((New-MrCleanDiagFinding "ok" "Son 14 günde kapanma, mavi ekran, sürücü çökmesi ya da donanım hatası yok" "")) }
+    # §186 eki: "sorun yok" satiri disk / NTFS olaylarindan sonra (asagida) eklenir; kapsami onlari da sayar
     foreach ($e in (@($evs) + @($whea) | Sort-Object TimeCreated)) {
         $m = ("$($e.Message)" -replace "\s+", " "); if ($m.Length -gt 220) { $m = $m.Substring(0, 220) }
         $L.Add(("{0:yyyy-MM-dd HH:mm:ss}  {1,-5} {2}: {3}" -f $e.TimeCreated, $e.Id, $e.ProviderName, $m))
     }
     $Mach["Events"] = [ordered]@{ Unexpected = $unexp.Count; BugCheck = $bug.Count; GpuReset = $tdr.Count; Whea = $whea.Count; WuFail = $wuf.Count; AppCrash = $crash.Count }
+
+    # §186: disk (7 bozuk blok, 51 sayfalama G/C hatasi, 153 yeniden denenen G/C) ve NTFS (55 bozulma, 98 onarim gerekli) — yalniz uyari / hata duzeyi.
+    # Saglayicilar ayri sorgulanir: kayitli olmayan bir saglayici tum sorguyu hataya dusurur.
+    $dskEv = @(); try { $dskEv = @(Get-WinEvent -FilterHashtable @{ LogName = "System"; StartTime = $from; ProviderName = "disk"; Id = 7, 51, 153 } -ErrorAction Stop | Where-Object { $_.Level -in 1, 2, 3 }) } catch {}
+    $ntfsEv = @()
+    foreach ($pv in @("Ntfs", "Microsoft-Windows-Ntfs")) { try { $ntfsEv += @(Get-WinEvent -FilterHashtable @{ LogName = "System"; StartTime = $from; ProviderName = $pv; Id = 55, 98 } -ErrorAction Stop | Where-Object { $_.Level -in 1, 2, 3 }) } catch {} }
+    if ($dskEv.Count)  { $F.Add((New-MrCleanDiagFinding "warn" "$($dskEv.Count) disk hatası kaydı (disk 7 / 51 / 153)" ("Son: " + (& $fmtD $dskEv) + ". Disk bozuk blok (7), sayfalama sırasında G/Ç hatası (51) ya da yeniden denenen G/Ç (153) bildirdi. Kablo / bağlantı ve disk sağlığı denetlenmeli; yedeğinizi güncel tutun."))) }
+    if ($ntfsEv.Count) { $F.Add((New-MrCleanDiagFinding "warn" "$($ntfsEv.Count) dosya sistemi (NTFS) hatası" ("Son: " + (& $fmtD $ntfsEv) + ". Bir birimde bozulma bildirildi; chkdsk ile denetlenebilir."))) }
+    if (-not ($unexp.Count + $bug.Count + $tdr.Count + $whea.Count + $dskEv.Count + $ntfsEv.Count)) { $F.Add((New-MrCleanDiagFinding "ok" (T 'diag_ev_none') "")) }
+    foreach ($e in (@($dskEv) + @($ntfsEv) | Sort-Object TimeCreated)) {
+        $m = ("$($e.Message)" -replace "\s+", " "); if ($m.Length -gt 220) { $m = $m.Substring(0, 220) }
+        $L.Add(("{0:yyyy-MM-dd HH:mm:ss}  {1,-5} {2}: {3}" -f $e.TimeCreated, $e.Id, $e.ProviderName, $m))
+    }
+    # Windows Bellek Tanilama'nin son sonucu (son 180 gun): hata duzeyi = bellek hatasi bulundu
+    $memEv = $null; try { $memEv = Get-WinEvent -FilterHashtable @{ LogName = "System"; StartTime = (Get-Date).AddDays(-180); ProviderName = "Microsoft-Windows-MemoryDiagnostics-Results" } -MaxEvents 1 -ErrorAction Stop } catch {}
+    if ($memEv) {
+        $L.Add(("Bellek Tanılama: {0:yyyy-MM-dd HH:mm}  Id {1}  düzey {2}" -f $memEv.TimeCreated, $memEv.Id, $memEv.Level))
+        if ($memEv.Level -in 1, 2) { $F.Add((New-MrCleanDiagFinding "warn" "Windows Bellek Tanılama hata buldu ($($memEv.TimeCreated.ToString('dd.MM.yyyy')))" "Bellek modüllerinden biri ya da bellek ayarı hatalı olabilir. XMP / EXPO açıksa kapatıp testi yineleyin; hata sürerse modülleri tek tek deneyin.")) }
+        else { $F.Add((New-MrCleanDiagFinding "ok" "Windows Bellek Tanılama hata bulmadı ($($memEv.TimeCreated.ToString('dd.MM.yyyy')))" "")) }
+    } else { $L.Add("Bellek Tanılama: son 180 günde sonuç yok") }
+    $Mach["Events"]["Disk"] = $dskEv.Count; $Mach["Events"]["Ntfs"] = $ntfsEv.Count
+
+    # §186: donanim ayari denetimi (Genel Bakis taramasindaki ham veri; yoksa simdi okunur). Uyarilar bulgu, hepsi raporda.
+    & $step "Donanım ayarları denetleniyor..."
+    & $sec "Donanım ayarları"
+    $hwRaw = $null
+    if ($global:DashResult -and $global:DashResult.HwAudit) { $hwRaw = $global:DashResult.HwAudit } else { try { $hwRaw = Get-MrCleanHwAuditRaw } catch {} }
+    $hwRows = @(Get-MrCleanHwAudit $hwRaw)
+    foreach ($row in $hwRows) {
+        $L.Add(("{0,-4} {1} | {2} | {3}" -f $row.Level, $row.Title, $row.Detail, $row.Src))
+        if ($row.Level -eq 'warn') { $F.Add((New-MrCleanDiagFinding "warn" $row.Title $row.Detail)) }
+    }
+    # §186 eki: uyari yoksa sonuc ekraninda tek yesil satir (denetimin calistigi gorunsun); sayi gercek satir sayisi
+    if ($hwRows.Count -and -not @($hwRows | Where-Object { $_.Level -eq 'warn' }).Count) { $F.Add((New-MrCleanDiagFinding "ok" ((T 'diag_hw_ok') -f $hwRows.Count) (T 'diag_hw_ok_d'))) }
+    if ($hwRaw -and @($hwRaw.Err).Count) { foreach ($er in $hwRaw.Err) { $L.Add("okunamadı: $er") } }
+    Do-Events
 
     # 4) Soruna ozel denetimler
     if ($Type -eq "clip") {
@@ -24023,7 +24413,7 @@ function Show-HardwareDetail {
     $xamlHW = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="@@hw_title@@" Height="640" Width="700"
+        Title="@@hw_title@@" Height="780" Width="740"
         Background="#0F1115" Foreground="#E6E8EB" FontFamily="{DynamicResource UiFont}" FontSize="14" WindowStartupLocation="CenterOwner"
         WindowStyle="ToolWindow" ResizeMode="CanResize">
     <Window.Resources>
@@ -24081,6 +24471,17 @@ $($global:SubTheme)
         </StackPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
+                <!-- §186: AYAR DENETIMI (salt okur; veri Genel Bakis taramasindan, Get-MrCleanHwAudit) -->
+                <Border Style="{StaticResource Card}" x:Name="bdHwAudit" Visibility="Collapsed">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Style="{StaticResource SectionTitle}" Text="@@ha_title@@" Margin="0"/>
+                            <TextBlock x:Name="txtHwaSum" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12.5"/>
+                        </Grid>
+                        <TextBlock Text="@@ha_hint@@" Foreground="#6B7280" FontSize="12" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <StackPanel x:Name="pnlHwAudit"/>
+                    </StackPanel>
+                </Border>
                 <!-- ANAKART ve BIOS -->
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
@@ -24205,6 +24606,20 @@ $($global:SubTheme)
         $icGPU   = $winHW.FindName('icGPU')
         $icDisk  = $winHW.FindName('icDisk')
         $btnCl   = $winHW.FindName('btnCloseHW')
+
+        # §186: Ayar denetimi karti (veri yoksa gizli kalir)
+        try {
+            $hwa = @(Get-MrCleanHwAudit $d.HwAudit)
+            if ($hwa.Count) {
+                $pnlA = $winHW.FindName('pnlHwAudit')
+                foreach ($row in $hwa) { Add-HwAuditRow $pnlA $row }
+                $nw = @($hwa | Where-Object { $_.Level -eq 'warn' }).Count
+                $sumT = $winHW.FindName('txtHwaSum')
+                $sumT.Text = if ($nw) { (T 'ha_sum_warn') -f $hwa.Count, $nw } else { (T 'ha_sum_ok') -f $hwa.Count }
+                $sumT.Foreground = (New-Object System.Windows.Media.BrushConverter).ConvertFromString($(if ($nw) { '#F2C46D' } else { '#7BD88F' }))
+                $winHW.FindName('bdHwAudit').Visibility = 'Visible'
+            }
+        } catch { WpfLog "[Donanım denetimi] Kart çizilemedi: $($_.Exception.Message)" }
 
         # ── ANAKART & BIOS ─────────────────────────────────────
         $txtMB.Text   = if ($d.MbInfo)   { $d.MbInfo }   else { "Alinamadi" }
@@ -24503,6 +24918,7 @@ function Load-DashboardData {
     $script:DashRunspace = [powershell]::Create()
     
     $script:DashRunspace.AddScript({
+        param($HwAuditSrc)   # §186: Get-MrCleanHwAuditRaw govdesi (bu runspace ana betigin fonksiyonlarini gormez)
         $ErrorActionPreference = "SilentlyContinue"
         
         # --- CimSession: Tek bağlantıyla tüm WMI sorguları (her Get-CimInstance ayrı bağlantı açar) ---
@@ -24744,6 +25160,10 @@ function Load-DashboardData {
         # CimSession'ı kapat
         if ($cim) { Remove-CimSession $cim -ErrorAction SilentlyContinue }
 
+        # §186: donanim ayari denetimi ham verisi (salt okur; kurallar UI tarafinda Get-MrCleanHwAudit)
+        $hwAudit = $null
+        try { if ($HwAuditSrc) { $hwAudit = & ([scriptblock]::Create($HwAuditSrc)) } } catch {}
+
         # Sonuç Paketi
         return @{
             OS = $osName
@@ -24770,8 +25190,10 @@ function Load-DashboardData {
             Uptime     = $uptimeStr
             Security   = $secStr
             LastUpdate = $lastUpdStr
+            HwAudit    = $hwAudit
         }
     })
+    [void]$script:DashRunspace.AddArgument([string]${function:Get-MrCleanHwAuditRaw})
 
     $script:DashAsync = $script:DashRunspace.BeginInvoke()
     
@@ -24976,6 +25398,7 @@ function Start-WingetUpdateCheck {
 function Open-DashTarget([string]$tabName) {
     # v1.3.0 (§98): Winget önerisinden gelince "Kurulu" süzgeci açık gelir (sekme seçilince kurulu durumu da taranır)
     if ($tabName -eq 'tabWinget' -and $chipWgInstalled) { try { $chipWgInstalled.IsChecked = $true } catch {} }
+    if ($tabName -eq 'hwDetail') { Show-HardwareDetail; return }   # §186: donanim denetimi satiri
     $tab = $Win.FindName($tabName)
     if ($tab) { $tab.IsSelected = $true }
 }
@@ -24988,6 +25411,7 @@ function Add-DashRecRow($title, $src, $tab) {
         'tabStartup'    { [char]0xE7E8 }
         'tabWinget'     { [char]0xE7B8 }
         'tabLargeFiles' { [char]0xEDA2 }
+        'hwDetail'      { [char]0xE950 }
         default         { [char]0xE946 }
     }
     $bc = New-Object System.Windows.Media.BrushConverter
@@ -25127,6 +25551,16 @@ function Update-DashRecommendations {
     } else {
         Add-DashRecRow (T 'dash_wg_ok0') ((T 'dash_src_wg') -f (Get-DashAgeText $wg.Time)) 'tabWinget'
     }
+
+    # §186: donanim ayari denetimi — yalniz uyari varsa, en cok 2 satir; tiklayinca Donanim Detayi acilir
+    try {
+        if ($global:DashCache -and $global:DashCache.HwAudit) {
+            foreach ($row in @(@(Get-MrCleanHwAudit $global:DashCache.HwAudit) | Where-Object { $_.Level -eq 'warn' } | Select-Object -First 2)) {
+                $pending++
+                Add-DashRecRow $row.Title ((T 'ha_rec_src') -f $row.Short) 'hwDetail'
+            }
+        }
+    } catch {}
 
     $diskVal = $null
     if ($global:DashCache) { try { $diskVal = [double]$global:DashCache.Disk_Val } catch {} }
