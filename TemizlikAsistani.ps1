@@ -1053,7 +1053,7 @@ $global:Strings = @{
         uw_title='Veritabanı Güncelleme'; uw_header='Winapp2.ini Veritabanı ve Liste'; uw_server='Sunucu Sürümü'; uw_checking='Kontrol Ediliyor...'; uw_wait='Lütfen bekleyin...'; uw_openfolder='📂 Klasörü Aç'; uw_rescan='♻ Listeyi Yenile'; uw_do='GÜNCELLE'; uw_foldertip='Dosya konumunu açar.'; uw_rescantip='Önbelleği siler ve yüklü uygulamaları tekrar tarar.'; uw_dotip='İnternetten yeni sürümü indirir.'
         hw_title='Detaylı Donanım Bilgisi'; hw_brandmodel='Marka / Model'; hw_model='Model'; hw_gpu='Grafik Karti (GPU)'; hw_vram='VRAM'; hw_rammodules='RAM Modulleri'; hw_capacity='Kapasite'; hw_speed='Hiz'; hw_slot='Slot'; hw_aib='Uretici (AIB)'; hw_disks='Fiziksel Diskler'; hw_serial='Seri No'; hw_driver='Surucu'; hw_mobo='Anakart'; hw_moboBios='Anakart ve BIOS'; hw_biosver='BIOS Surumu'; hw_copyhint='Tum degerler secilip kopyalanabilir (Ctrl+C)'; copy_all='📋 Tümünü Kopyala'; hw_collecting='Veriler toplanıyor, lütfen bekleyin...'
         ha_title='Ayar denetimi'; ha_hint='Yalnız okur, hiçbir ayarı değiştirmez. BIOS ayarları için yol gösterir; değişikliği siz yaparsınız.'; ha_sum_ok='{0} denetim · sorun yok'; ha_sum_warn='{0} denetim · {1} uyarı'; ha_src='Kaynak: {0}'; ha_src_part=' + parça kodu'; ha_src_dev='Aygıt özelliği'; ha_rec_src='Donanım denetimi · {0}'; ha_card_title='Donanım ayarları'; ha_card_hint='yalnız okur · ayar değiştirmez'; ha_card_more='Ayrıntılar'; ha_card_wait='Denetleniyor…'; ha_card_fail='Denetlenemedi'; ha_t_na='Bu sistemde denetlenmez'; ha_t_mc='Mikro kod {0}'; ha_t_mc_old='Eski: BIOS güncelleyin (Intel 13. / 14. nesil düzeltmesi)'; ha_hero_hw='Donanım ayarı: {0} uyarı'; ha_k_ram='BELLEK HIZI'; ha_k_ch='BELLEK KANALI'; ha_k_pcie='EKRAN KARTI YOLU'; ha_k_rebar='RESIZABLE BAR'; ha_k_display='EKRAN'; ha_k_disk='DİSKLER'; ha_k_mc='MİKRO KOD'; ha_k_bios='BIOS'; ha_k_drv='SÜRÜCÜ'; ha_t_ram_ok='Kit hızında · {0}'; ha_t_ram_unk='Kit hızı okunamadı'; ha_t_ram_lap='Dizüstü: BIOS profil seçtirmez'; ha_t_ram_lock='Yonga seti sınırı ({0})'; ha_t_ch_one='Tek modül'; ha_t_ch_single='Tek kanal'; ha_t_pcie_ok='Tam hat · {0}'; ha_t_on='Açık'; ha_t_off='Kapalı'; ha_t_ig='Dahili grafikte'; ha_t_mc_ok='Düzeltme yüklü'; ha_t_btn_display='Ekran ayarları'; ha_t_disk_n='{0} disk'; ha_disk_h_ok='Sağlıklı'; ha_disk_h_warn='Uyarı'; ha_disk_h_bad='Sağlıksız'; ha_disk_h_unk='Bilinmiyor'; ha_disk_ok_t='Diskler: {0} disk, Windows durumu Sağlıklı'; ha_disk_unk_t='Diskler: Windows sağlık durumu bildirmiyor'; ha_disk_list='{0}. Aşınma, sıcaklık ve hata sayaçları Detaylı Donanım Bilgisi penceresinde.'; ha_disk_bad_t='{0}: Windows disk durumu {1}'; ha_disk_bad_d='Disk bir sorun bildiriyor. Önemli dosyaların yedeğini alın; ayrıntı: Ayarlar > Sistem > Depolama > Gelişmiş depolama ayarları > Diskler ve birimler.'; ha_disk_bad_s='disk sorun bildiriyor, yedek alın'; ha_btn_display='Ekran ayarlarını aç'; ha_age_new='bu ay'; ha_age_m='{0} ay önce'; ha_age_y='{0} yıl önce'; ha_ram_ok_t='Bellek kitin hızında çalışıyor: {0} MT/s'; ha_ram_ok_d='Çalışan hız {0} MT/s, kit hızı {1} MT/s ({2}).'; ha_ram_unk_t='Bellek {0} MT/s hızında çalışıyor'; ha_ram_unk_d='Kit hızı parça kodundan okunamadı ({0}); Windows''un bildirdiği en yüksek hız {1} MT/s.'; ha_ram_low_t='Bellek kitin hızının altında çalışıyor: {0} / {1} MT/s'; ha_ram_low_d='Kit {0} MT/s ({1}), çalışan hız {2} MT/s. BIOS''ta XMP / EXPO profili kapalı görünüyor. BIOS > bellek ayarları (Memory / Ai Tweaker / OC) > XMP veya EXPO: Profil 1.'; ha_ram_low_s='BIOS''ta XMP / EXPO kapalı görünüyor'; ha_ram_low_lap='Kit {0} MT/s ({1}), çalışan hız {2} MT/s. Dizüstü bilgisayarlarda BIOS çoğunlukla bellek profili seçtirmez.'; ha_ram_low_lock='Bu yonga setinde ({0}) bellek hızı işlemcinin resmi sınırında kalır; XMP ile daha yükseğe çıkılamaz.'; ha_ch_one_t='Tek modül: {0}'; ha_ch_one_d='Bellek tek kanal çalışır. Aynı modülden ikincisi eklenirse çift kanal olur.'; ha_ch_single_t='Tek kanal: {0} modülün hepsi Kanal {1} üzerinde ({2})'; ha_ch_single_d='Modüller aynı kanalda olduğu için bellek tek kanal çalışıyor. Modülleri anakart kılavuzundaki önerilen yuvalara takın (çoğu kartta A2 + B2).'; ha_ch_single_s='bellek tek kanal çalışıyor'; ha_ch_dual='Çift kanal'; ha_ch_multi='{0} kanal'; ha_ch_ok_t='{0}: {1} modül, {2}'; ha_ch_ok_d='Modüller {0} ayrı kanalda.'; ha_ch_slot='4 yuvalı kartlarda 2 modül için önerilen yuvalar genelde A2 + B2''dir (anakart kılavuzuna bakın).'; ha_ch_mixed='Farklı kitler takılı: {0}.'; ha_pcie_ok_t='Ekran kartı yolu: PCIe {0}x{1}'; ha_pcie_ok_d='{0}: desteklenen en yüksek {1}x{2}. Hat sayısı denetlenir; boştayken hızın (nesil) düşmesi normaldir.'; ha_pcie_low_t='Ekran kartı x{0} hatla çalışıyor (kart x{1} destekliyor)'; ha_pcie_low_d='{0}: kart ikinci uzun yuvada olabilir ya da yuva bir M.2 diskle paylaşılıyor olabilir. Kartı işlemciye en yakın uzun yuvaya takın; anakart kılavuzunda yuva paylaşımına bakın.'; ha_pcie_low_s='ekran kartı tam hat sayısıyla çalışmıyor'; ha_rebar_ok_t='Resizable BAR: açık'; ha_rebar_off_t='Resizable BAR kapalı'; ha_rebar_d='BAR1 {0}, ekran belleği {1}.'; ha_rebar_off_d='BIOS''ta "Above 4G Decoding" ve "Re-Size BAR Support" açılır; bunun için CSM kapalı (UEFI) olmalı.'; ha_rebar_off_s='BIOS''ta Resizable BAR kapalı'; ha_ig_t='Monitör anakarttaki çıkışa takılı'; ha_ig_d='{0} kablosu işlemcinin dahili grafiğine ({1}) bağlı; görüntü {2} çıkışından değil, dahili grafik üzerinden geçiyor. Kabloyu ekran kartının çıkışına takın.'; ha_ig_s='görüntü dahili grafikten geçiyor'; ha_hz_ok_t='Ekran: {0} — {1}, {2} Hz'; ha_hz_ok_d='Bu çözünürlükte desteklenen en yüksek {0} Hz.'; ha_hz_conn='{0} ile {1} kartına bağlı.'; ha_hz_conn2='{0} kartına bağlı.'; ha_hz_low_t='{0}: {1} Hz''de çalışıyor (desteklenen en yüksek {2} Hz)'; ha_hz_low_d='Ayarlar > Sistem > Ekran > Gelişmiş ekran > Yenileme hızı listesinden {0} Hz seçilebilir.'; ha_hz_low_s='ekran en yüksek yenileme hızında değil'; ha_mc_t='{0}: BIOS mikro kodu {1}'; ha_mc_d='Intel 13. / 14. nesil masaüstü işlemciler için kararsızlık (Vmin Shift) düzeltmesi 0x12B ve sonrasındadır. Anakart üreticisinin sitesinden BIOS güncelleyin.'; ha_mc_s='BIOS mikro kodu eski'; ha_mc_ok_t='Intel mikro kodu {0}'; ha_mc_ok_d='13. / 14. nesil kararsızlık düzeltmesi (0x12B ve sonrası) yüklü.'; ha_bios_t='BIOS {0} — {1} ({2})'; ha_bios_old='2 yıldan eski. Anakart üreticisinin sitesinden yeni sürüm olup olmadığına bakabilirsiniz.'; ha_drv_t='Ekran kartı sürücüsü {0} — {1} ({2})'; diag_hw_ok='Donanım ayarları: {0} denetim, sorun yok'; diag_hw_ok_d='Ayrıntılar rapor dosyasında (Donanım ayarları bölümü) ve Donanım Detayı penceresinde.'; diag_ev_none='Son 14 günde beklenmeyen kapanma, mavi ekran, ekran kartı sürücüsü çökmesi, donanım (WHEA), disk ya da NTFS hatası kaydı yok'
-        ha_disk_unc_t='{0}: {1} düzeltilemeyen okuma / yazma hatası'; ha_disk_wear_t='{0}: aşınma %{1}'; ha_disk_wear_d='Disk, üreticinin bildirdiği ömrünün sonuna yaklaşıyor. Önemli dosyaların yedeğini alın, değiştirmeyi planlayın.'; ha_disk_wear_s='disk ömrünün sonuna yakın'; ha_t_disk_err='Hata var'; ha_t_disk_w='Aşınma %{0}'; ha_t_disk_wt='Aşınma %{0} · {1} °C'; ha_t_trim_off='TRIM kapalı'; ha_trim_t='SSD için TRIM kapalı'; ha_trim_d='Windows silinen blokları SSD''ye bildirmiyor (NTFS DisableDeleteNotify = 1); yazma hızı zamanla düşebilir. Windows''un varsayılanı açıktır.'; ha_trim_s='SSD için TRIM kapalı'; hw_btn_hz='{0} Hz''e geç'; hw_btn_trim='TRIM''i aç'; hw_copied='Kopyalandı'; hw_copy_report='Raporu kopyala'; hw_rescan='Yeniden tara'; hw_disk_err='Hata'; hw_disk_err_v='{0} ({1} düzeltilemeyen)'; hw_disk_hours='Çalışma'; hw_disk_hours_v='{0} sa'; hw_disk_n='{0} fiziksel disk'; hw_disk_nocnt='Disk sağlık sayaçlarını bildirmiyor'; hw_disk_serial='Seri no {0}'; hw_disk_temp='Sıcaklık'; hw_disk_trim='TRIM'; hw_disk_wear='Aşınma'; hw_hz_title='Ekran {0} Hz''de düzgün görünüyor mu?'; hw_hz_text='Görüntü düzgünse Koru''ya basın. {0} saniye içinde seçim yapılmazsa {1} Hz''e dönülür.'; hw_hz_back='Geri al'; hw_hz_keep='Koru'; hw_hz_fail='Windows {0} Hz''i kabul etmedi (kod {1}). Ayar değiştirilmedi.'; hw_kv_aib='Kart üreticisi'; hw_kv_bios='BIOS'; hw_kv_cfg='Çalışan hız'; hw_kv_ch='Kanal'; hw_kv_conn='Bağlantı'; hw_kv_drv='Sürücü'; hw_kv_frompart='parça kodundan'; hw_kv_hz='Yenileme hızı'; hw_kv_igpu='Dahili grafik'; hw_kv_max='en yüksek {0}'; hw_kv_mc='Mikro kod'; hw_kv_pcie='PCIe hattı'; hw_kv_rated='Kit hızı'; hw_kv_rebar='Resizable BAR'; hw_kv_res='Çözünürlük'; hw_kv_slots='Bellek yuvası'; hw_kv_slots_n='{0} modül takılı'; hw_kv_via='{0} üzerinden'; hw_kv_vram='VRAM'; hw_link_board='{0} destek sayfası (BIOS, sürücü)'; hw_link_drv='{0} sürücü sayfası'; hw_pill_info='Bilgi'; hw_pill_ok='Doğru'; hw_pill_warn='{0} uyarı'; hw_sec_board='Anakart ve BIOS'; hw_sec_disk='Diskler'; hw_sec_disp='Ekran'; hw_sec_gpu='Ekran kartı'; hw_sec_mem='Bellek'; hw_sub_scan='tarama {0}'; hw_sum_none_t='Denetim verisi yok'; hw_sum_none='Yeniden tara ile denetimi başlatın.'; hw_sum_ok_t='Ayarlar doğru görünüyor'; hw_sum_ok_d='{0} denetim, uyarı yok'; hw_sum_warn_t='{0} ayar dikkat istiyor'; hw_sum_warn_d='Buradan düzeltilebilen: {0} · BIOS ya da donanımda yapılacak: {1}'; hw_tag_bios='BIOS ayarı'; hw_tag_hw='Donanım'; hw_tag_biosupd='BIOS güncellemesi'; hw_tag_cable='Kablo'; hw_trim_ok='TRIM açıldı. Geri almak için: Aktivite.'; hw_trim_fail='TRIM açılamadı: {0}'; dr_hist_n='{0}. taramadır sürüyor · ilk {1}'; dr_hist_new='Yeni'; dr_hist_fixed='Giderildi: {0}'; dr_hist_fixed_d='Önceki taramada vardı, bu taramada görülmedi.'; ha_disk_crit_t='{0}: disk kritik uyarı bildiriyor ({1})'; ha_disk_crit_n='Kritik uyarı: {0}'; ha_t_disk_crit='Kritik uyarı'; ha_cw_1='yedek alan eşiğin altında'; ha_cw_2='sıcaklık eşik dışında'; ha_cw_4='güvenilirlik düştü'; ha_cw_8='salt okunur kipe geçti'; ha_cw_16='kalıcı bellek yedeği bozuk'; hw_disk_written='{0} TB yazıldı'; hw_disk_unsafe='Güvensiz kapanma {0}'; hw_disk_spare='Yedek alan %{0}'; to_dpc='DPC / ISR Gecikmesi'; to_dpc_d='Takılma ve ses kesilmesine yol açan sürücüyü adıyla bul; ayar değiştirmez'; dpc_title='DPC / ISR Gecikmesi'; dpc_sub='Sürücülerin kesme (ISR) ve ertelenmiş iş (DPC) sürelerini ölçer; uzun süren sürücü takılma ve ses kesilmesine yol açabilir. Hiçbir ayarı değiştirmez.'; dpc_dur='Ölçüm süresi'; dpc_sec='{0} sn'; dpc_tip='Ölçüm sırasında bilgisayarı her zamanki gibi kullanın. Takılma bir oyunda oluyorsa önce oyunu açın, sonra burada Ölçümü başlat''a basın ve oyuna dönün; sonuç süre bitince burada olur.'; dpc_start='Ölçümü başlat'; dpc_conflict='LatencyMon, Process Monitor ya da Windows Performance Recorder açıksa ölçüm başlamaz (aynı Windows izleme oturumunu kullanırlar).'; dpc_err_t='Ölçüm başlamadı'; dpc_err_busy='Windows çekirdek izleme oturumu başka bir araçta açık (LatencyMon, Process Monitor, WPR vb.). O aracı kapatıp yeniden deneyin. Açık araç yoksa yönetici komut isteminde: logman stop "NT Kernel Logger" -ets'; dpc_err_admin='Erişim reddedildi; ölçüm yönetici yetkisi ister.'; dpc_err_code='Windows hata kodu: {0}'; dpc_err_compile='Ölçüm bileşeni hazırlanamadı (ayrıntı oturum günlüğünde).'; dpc_run='Ölçülüyor… {0} sn kaldı'; dpc_run_live='{0} olay · şimdiye kadar en uzun {1} µs ({2})'; dpc_run_wait='Olaylar bekleniyor…'; dpc_run_keep='Bilgisayarı normal kullanmaya devam edin.'; dpc_stop='Durdur'; dpc_again='Yeniden ölç'; dpc_res_ok='Gecikme temiz · en uzun {0} µs ({1})'; dpc_res_mid='{0} olay 500 µs''yi aştı · en uzun {1} µs ({2})'; dpc_res_bad='{0} olay 1 ms''yi aştı · en uzun {1} µs ({2})'; dpc_res_none='Olay yakalanmadı'; dpc_res_sub='{0} sn · {1} olay'; dpc_res_none500='500 µs''yi aşan olay yok.'; dpc_res_feel='bu uzunlukta gecikme oyunda anlık takılma, seste çıtırtı olarak hissedilebilir.'; dpc_res_lost='{0} olay kaydedilemedi'; dpc_link_t='{0} ile ilgili, MrClean''in uyguladığı bir ayar var'; dpc_link_d='"{0}" {1} tarihinde uygulandı. Geri alıp aynı süreyle yeniden ölçün; fark yoksa ayarı Tweaks''ten yeniden uygulayabilirsiniz.'; dpc_link_btn='Geri al ve yeniden ölç'; dpc_undo_fail='"{0}" geri alınamadı: {1}'; dpc_undo_reboot='"{0}" geri alındı. Etkisi yeniden başlatmadan sonra görülür; bilgisayarı yeniden başlatıp ölçümü tekrarlayın.'; dpc_addr_t='Sürücü adresleri okunamadı; sürücü adları "?" görünebilir.'; dpc_tbl='Sürücüler'; dpc_tbl_sub='En uzun süreye göre · ilk {0} / {1}'; dpc_c_drv='Sürücü'; dpc_c_max='En uzun'; dpc_c_total='Toplam'; dpc_c_n='Olay'; dpc_c_1ms='> 1 ms'; dpc_umb='çatı'; dpc_umb_tip='Asıl aygıt sürücüsü bunun arkasında çalışıyor olabilir'; dpc_foot='Ölçüt: Microsoft sürücü kılavuzu tek bir DPC''nin 100 µs''yi geçmemesini önerir; takılma ve ses kesilmesi genelde milisaniye düzeyinde başlar. "çatı" etiketli sürücüde asıl aygıt sürücüsü arkada çalışıyor olabilir.'; diag_dpc_bad='DPC / ISR: {0} olay 1 ms''yi aştı, en uzun {1} µs ({2})'; diag_dpc_mid='DPC / ISR: {0} olay 500 µs''yi aştı, en uzun {1} µs ({2})'; diag_dpc_ok='DPC / ISR gecikmesi temiz (en uzun {0} µs, {1})'; diag_dpc_d='Araçlar > DPC / ISR Gecikmesi ölçümü, {0}. Takılma ya da ses kesilmesi varsa bu sürücüyü güncelleyin; ilgili bir MrClean ayarı uygulanmışsa geri alıp yeniden ölçün.'
+        ha_disk_unc_t='{0}: {1} düzeltilemeyen okuma / yazma hatası'; ha_disk_wear_t='{0}: aşınma %{1}'; ha_disk_wear_d='Disk, üreticinin bildirdiği ömrünün sonuna yaklaşıyor. Önemli dosyaların yedeğini alın, değiştirmeyi planlayın.'; ha_disk_wear_s='disk ömrünün sonuna yakın'; ha_t_disk_err='Hata var'; ha_t_disk_w='Aşınma %{0}'; ha_t_disk_wt='Aşınma %{0} · {1} °C'; ha_t_trim_off='TRIM kapalı'; ha_trim_t='SSD için TRIM kapalı'; ha_trim_d='Windows silinen blokları SSD''ye bildirmiyor (NTFS DisableDeleteNotify = 1); yazma hızı zamanla düşebilir. Windows''un varsayılanı açıktır.'; ha_trim_s='SSD için TRIM kapalı'; hw_btn_hz='{0} Hz''e geç'; hw_btn_trim='TRIM''i aç'; hw_copied='Kopyalandı'; hw_copy_report='Raporu kopyala'; hw_rescan='Yeniden tara'; hw_disk_err='Hata'; hw_disk_err_v='{0} ({1} düzeltilemeyen)'; hw_disk_hours='Çalışma'; hw_disk_hours_v='{0} sa'; hw_disk_n='{0} fiziksel disk'; hw_disk_nocnt='Disk sağlık sayaçlarını bildirmiyor'; hw_disk_serial='Seri no {0}'; hw_disk_temp='Sıcaklık'; hw_disk_trim='TRIM'; hw_disk_wear='Aşınma'; hw_hz_title='Ekran {0} Hz''de düzgün görünüyor mu?'; hw_hz_text='Görüntü düzgünse Koru''ya basın. {0} saniye içinde seçim yapılmazsa {1} Hz''e dönülür.'; hw_hz_back='Geri al'; hw_hz_keep='Koru'; hw_hz_fail='Windows {0} Hz''i kabul etmedi (kod {1}). Ayar değiştirilmedi.'; hw_kv_aib='Kart üreticisi'; hw_kv_bios='BIOS'; hw_kv_cfg='Çalışan hız'; hw_kv_ch='Kanal'; hw_kv_conn='Bağlantı'; hw_kv_drv='Sürücü'; hw_kv_frompart='parça kodundan'; hw_kv_hz='Yenileme hızı'; hw_kv_igpu='Dahili grafik'; hw_kv_max='en yüksek {0}'; hw_kv_mc='Mikro kod'; hw_kv_pcie='PCIe hattı'; hw_kv_rated='Kit hızı'; hw_kv_rebar='Resizable BAR'; hw_kv_res='Çözünürlük'; hw_kv_slots='Bellek yuvası'; hw_kv_slots_n='{0} modül takılı'; hw_kv_via='{0} üzerinden'; hw_kv_vram='VRAM'; hw_link_board='{0} destek sayfası (BIOS, sürücü)'; hw_link_drv='{0} sürücü sayfası'; hw_pill_info='Bilgi'; hw_pill_ok='Doğru'; hw_pill_warn='{0} uyarı'; hw_sec_board='Anakart ve BIOS'; hw_sec_disk='Diskler'; hw_sec_disp='Ekran'; hw_sec_gpu='Ekran kartı'; hw_sec_mem='Bellek'; hw_sub_scan='tarama {0}'; hw_sum_none_t='Denetim verisi yok'; hw_sum_none='Yeniden tara ile denetimi başlatın.'; hw_sum_ok_t='Ayarlar doğru görünüyor'; hw_sum_ok_d='{0} denetim, uyarı yok'; hw_sum_warn_t='{0} ayar dikkat istiyor'; hw_sum_warn_d='Buradan düzeltilebilen: {0} · BIOS ya da donanımda yapılacak: {1}'; hw_tag_bios='BIOS ayarı'; hw_tag_hw='Donanım'; hw_tag_biosupd='BIOS güncellemesi'; hw_tag_cable='Kablo'; hw_trim_ok='TRIM açıldı. Geri almak için: Aktivite.'; hw_trim_fail='TRIM açılamadı: {0}'; dr_hist_n='{0}. taramadır sürüyor · ilk {1}'; dr_hist_new='Yeni'; dr_hist_fixed='Giderildi: {0}'; dr_hist_fixed_d='Önceki taramada vardı, bu taramada görülmedi.'; ha_disk_crit_t='{0}: disk kritik uyarı bildiriyor ({1})'; ha_disk_crit_n='Kritik uyarı: {0}'; ha_t_disk_crit='Kritik uyarı'; ha_cw_1='yedek alan eşiğin altında'; ha_cw_2='sıcaklık eşik dışında'; ha_cw_4='güvenilirlik düştü'; ha_cw_8='salt okunur kipe geçti'; ha_cw_16='kalıcı bellek yedeği bozuk'; hw_disk_written='{0} TB yazıldı'; hw_disk_unsafe='Güvensiz kapanma {0}'; hw_disk_spare='Yedek alan %{0}'; to_dpc='DPC / ISR Gecikmesi'; to_dpc_d='Takılma ve ses kesilmesine yol açan sürücüyü adıyla bul; ayar değiştirmez'; dpc_title='DPC / ISR Gecikmesi'; dpc_sub='Sürücülerin kesme (ISR) ve ertelenmiş iş (DPC) sürelerini ölçer; uzun süren sürücü takılma ve ses kesilmesine yol açabilir. Hiçbir ayarı değiştirmez.'; dpc_dur='Ölçüm süresi'; dpc_sec='{0} sn'; dpc_tip='Ölçüm sırasında bilgisayarı her zamanki gibi kullanın. Takılma bir oyunda oluyorsa önce oyunu açın, sonra burada Ölçümü başlat''a basın ve oyuna dönün; sonuç süre bitince burada olur.'; dpc_start='Ölçümü başlat'; dpc_conflict='LatencyMon, Process Monitor ya da Windows Performance Recorder açıksa ölçüm başlamaz (aynı Windows izleme oturumunu kullanırlar).'; dpc_err_t='Ölçüm başlamadı'; dpc_err_busy='Windows çekirdek izleme oturumu başka bir araçta açık (LatencyMon, Process Monitor, WPR vb.). O aracı kapatıp yeniden deneyin. Açık araç yoksa yönetici komut isteminde: logman stop "NT Kernel Logger" -ets'; dpc_err_admin='Erişim reddedildi; ölçüm yönetici yetkisi ister.'; dpc_err_code='Windows hata kodu: {0}'; dpc_err_compile='Ölçüm bileşeni hazırlanamadı (ayrıntı oturum günlüğünde).'; dpc_run='Ölçülüyor… {0} sn kaldı'; dpc_run_live='{0} olay · şimdiye kadar en uzun {1} µs ({2})'; dpc_run_wait='Olaylar bekleniyor…'; dpc_run_keep='Bilgisayarı normal kullanmaya devam edin.'; dpc_stop='Durdur'; dpc_again='Yeniden ölç'; dpc_res_ok='Gecikme temiz · en uzun {0} µs ({1})'; dpc_res_mid='{0} olay 500 µs''yi aştı · en uzun {1} µs ({2})'; dpc_res_bad='{0} olay 1 ms''yi aştı · en uzun {1} µs ({2})'; dpc_res_none='Olay yakalanmadı'; dpc_res_sub='{0} sn · {1} olay'; dpc_res_none500='500 µs''yi aşan olay yok.'; dpc_res_feel='bu uzunlukta gecikme oyunda anlık takılma, seste çıtırtı olarak hissedilebilir.'; dpc_res_lost='{0} olay kaydedilemedi'; dpc_link_t='{0} ile ilgili, MrClean''in uyguladığı bir ayar var'; dpc_link_d='"{0}" {1} tarihinde uygulandı. Geri alıp aynı süreyle yeniden ölçün; fark yoksa ayarı Tweaks''ten yeniden uygulayabilirsiniz.'; dpc_link_btn='Geri al ve yeniden ölç'; dpc_undo_fail='"{0}" geri alınamadı: {1}'; dpc_undo_reboot='"{0}" geri alındı. Etkisi yeniden başlatmadan sonra görülür; bilgisayarı yeniden başlatıp ölçümü tekrarlayın.'; dpc_addr_t='Sürücü adresleri okunamadı; sürücü adları "?" görünebilir.'; dpc_tbl='Sürücüler'; dpc_tbl_sub='En uzun süreye göre · ilk {0} / {1}'; dpc_c_drv='Sürücü'; dpc_c_max='En uzun'; dpc_c_total='Toplam'; dpc_c_n='Olay'; dpc_c_1ms='> 1 ms'; dpc_umb='çatı'; dpc_umb_tip='Asıl aygıt sürücüsü bunun arkasında çalışıyor olabilir'; dpc_foot='Ölçüt: Microsoft sürücü kılavuzu tek bir DPC''nin 100 µs''yi geçmemesini önerir; takılma ve ses kesilmesi genelde milisaniye düzeyinde başlar. "çatı" etiketli sürücüde asıl aygıt sürücüsü arkada çalışıyor olabilir.'; diag_dpc_bad='DPC / ISR: {0} olay 1 ms''yi aştı, en uzun {1} µs ({2})'; diag_dpc_mid='DPC / ISR: {0} olay 500 µs''yi aştı, en uzun {1} µs ({2})'; diag_dpc_ok='DPC / ISR gecikmesi temiz (en uzun {0} µs, {1})'; diag_dpc_d='Araçlar > DPC / ISR Gecikmesi ölçümü, {0}. Takılma ya da ses kesilmesi varsa bu sürücüyü güncelleyin; ilgili bir MrClean ayarı uygulanmışsa geri alıp yeniden ölçün.'; to_gs='Oyun Oturumları'; to_gs_d='Kaydedilen oyunlarda FPS, %1 low ve takılmalar; PresentMon / CapFrameX CSV içe aktarma'; gs_title='Oyun Oturumları'; gs_sub='Oyun kaydedicisinin kayıtları ve içe aktarılan PresentMon / CapFrameX / FrameView dosyaları. Yalnız okur; ayar değiştirmez.'; gs_import='CSV içe aktar'; gs_folder='Klasörü aç'; gs_empty_t='Henüz oyun oturumu yok'; gs_empty_d='Oyun kaydedicisi bu bilgisayarda kayıt bırakmamış. Başka bir araçla aldığınız kare süresi kaydını (PresentMon, CapFrameX, FrameView CSV) içe aktarabilirsiniz; ortalama FPS, %1 / %0,1 low ve takılmalar aynı yöntemle hesaplanır.'; gs_all='Tümü'; gs_li_low='%1 low {0}'; gs_li_sens='yalnız sensör'; gs_dur_h='{0} sa {1} dk'; gs_dur_m='{0:N1} dk'; gs_dur_m0='{0:N0} dk'; gs_src='kare kaynağı {0}'; gs_src_imp='içe aktarıldı: {0}'; gs_src_none='kare verisi yok'; gs_t_avg='Ortalama FPS'; gs_t_med='ortanca kare {0:N2} ms'; gs_t_low1='%1 low'; gs_t_low01='%0,1 low'; gs_t_ofavg='ortalamaya oran %{0}'; gs_t_stut='Takılma'; gs_t_stut_d='dakikada (kare > {0} ms)'; gs_chart='Kare hızı'; gs_lg_avg='ortalama'; gs_lg_min='en düşük'; gs_lg_stut='takılma'; gs_nf_t='Bu oturumda kare verisi yok; yalnız sensörler kaydedildi'; gs_nf_rtss='RTSS (MSI Afterburner ile gelir) açık değildi ve bu oyunun hile önleyicisi PresentMon''u engelliyor. Kare ölçümü için oyundan önce Afterburner''ı açın.'; gs_nf_ac='Bu oyunun hile önleyicisi PresentMon''un kare kaydını engelliyor. Kare ölçümü için oyundan önce Afterburner / RTSS''i açın.'; gs_nf_pm='PresentMon kare verisi yazmadı (ayrıntı kaydedici günlüğünde).'; gs_hw='Donanım bu oturumda'; gs_k_bn='Darboğaz'; gs_k_bn_v='ekran kartı %{0} · işlemci %{1} (kare başına)'; gs_k_cpu='İşlemci'; gs_k_cpu_v='{0} MHz ort · kullanım %{1}'; gs_k_cpu_t='{0} °C ort, en yüksek {1} °C'; gs_k_gpu='Ekran kartı'; gs_k_gpu_v='{0} MHz ort · kullanım %{1} · en yüksek {2} °C · {3} W ort'; gs_ch_t='Önceki oturumdan bu yana MrClean''de değişen ayarlar'; gs_ch_prev='önceki {0} oturumu: {1}'; gs_ch_noprev='Bu oyunun önceki oturumu yok.'; gs_ch_none='Değişiklik yok: iki oturum arasında MrClean ayar uygulamadı ya da geri almadı.'; gs_ch_both='{0} (uygulandı ve geri alındı)'; gs_ch_diff='Önceki oturuma göre: ortalama FPS {0} · %1 low {1}. Tek oturum karşılaştırması gürültülüdür (harita, sunucu, sahne farkı); fark ayardan kaynaklanmayabilir.'; gs_sp_t='En uzun takılmalar'; gs_sp_sub='ilk {0} / {1}'; gs_sp_at='Saat'; gs_sp_ms='Kare'; gs_imp_filter='Kare süresi kaydı'; gs_imp_busy='Okunuyor… %{0}'; gs_imp_fail='{0} içe aktarılamadı: {1}'; gs_imp_nocol='dosyada kare süresi sütunu yok (FrameTime ya da MsBetweenPresents)'; gs_imp_few='200''den az kare var'; gs_imp_fail_compile='Okuma bileşeni hazırlanamadı (ayrıntı oturum günlüğünde).'; gs_sp_v='%{0} · {1} MHz · {2} °C · {3}'; gs_rm='Kaldır'; gs_rm_tip='İçe aktarılan oturumu listeden kaldırır; asıl CSV dosyasına dokunmaz'; gs_rm_q='İçe aktarılan oturum listeden kaldırılsın mı?'; gs_rm_note='Yalnız MrClean''in özeti silinir; asıl dosya ({0}) olduğu yerde kalır.'; gs_rm_fail='Kaldırılamadı: {0}'; gs_imp_dup='{0} içe aktarılmadı: bu oturum zaten listede.'; gs_dup_rec='oyun kaydedicisi'
         ss_title='🛡️ Sistem ve Güvenlik Detayı'; desc_title='Açıklama Düzenle'; desc_deltip='Açıklamayı tamamen kaldırır.'; gen_lowlatency='🎮 Oyun / Düşük Gecikme'; gen_lowlatency_desc='Input lag azaltma, CPU/ağ optimizasyonu'
         mb_info='Bilgi'; mb_warn='Uyarı'; mb_confirm='Onay'; mb_success='Başarılı'
         mbx_clean_browsers='Açık tarayıcılar var. Temizlik için kapatılsın mı?'; mbx_clean_critical='DİKKAT! Şifreler veya Yer İmleri gibi kritik veriler seçildi. Devam edilsin mi?'; mbx_nochange='Herhangi bir değişiklik yapılmadı. Sistem zaten seçimlerinizle aynı durumda.'
@@ -1183,7 +1183,7 @@ $global:Strings = @{
         uw_title='Database Update'; uw_header='Winapp2.ini Database and List'; uw_server='Server Version'; uw_checking='Checking...'; uw_wait='Please wait...'; uw_openfolder='📂 Open Folder'; uw_rescan='♻ Refresh List'; uw_do='UPDATE'; uw_foldertip='Opens the file location.'; uw_rescantip='Clears the cache and rescans installed apps.'; uw_dotip='Downloads the new version from the internet.'
         hw_title='Detailed Hardware Info'; hw_brandmodel='Brand / Model'; hw_model='Model'; hw_gpu='Graphics Card (GPU)'; hw_vram='VRAM'; hw_rammodules='RAM Modules'; hw_capacity='Capacity'; hw_speed='Speed'; hw_slot='Slot'; hw_aib='Manufacturer (AIB)'; hw_disks='Physical Disks'; hw_serial='Serial No'; hw_driver='Driver'; hw_mobo='Motherboard'; hw_moboBios='Motherboard and BIOS'; hw_biosver='BIOS Version'; hw_copyhint='All values can be selected and copied (Ctrl+C)'; copy_all='📋 Copy All'; hw_collecting='Collecting data, please wait...'
         ha_title='Settings check'; ha_hint='Read-only, changes nothing. Points to the BIOS setting; you make the change.'; ha_sum_ok='{0} checks · no issues'; ha_sum_warn='{0} checks · {1} warnings'; ha_src='Source: {0}'; ha_src_part=' + part number'; ha_src_dev='Device property'; ha_rec_src='Hardware check · {0}'; ha_card_title='Hardware settings'; ha_card_hint='read-only · changes nothing'; ha_card_more='Details'; ha_card_wait='Checking…'; ha_card_fail='Could not check'; ha_t_na='Not checked on this system'; ha_t_mc='Microcode {0}'; ha_t_mc_old='Outdated: update the BIOS (Intel 13th / 14th gen fix)'; ha_hero_hw='Hardware settings: {0} warning(s)'; ha_k_ram='MEMORY SPEED'; ha_k_ch='MEMORY CHANNELS'; ha_k_pcie='GRAPHICS LINK'; ha_k_rebar='RESIZABLE BAR'; ha_k_display='DISPLAY'; ha_k_disk='DRIVES'; ha_k_mc='MICROCODE'; ha_k_bios='BIOS'; ha_k_drv='DRIVER'; ha_t_ram_ok='At kit speed · {0}'; ha_t_ram_unk='Kit speed unknown'; ha_t_ram_lap='Laptop: no memory profile in BIOS'; ha_t_ram_lock='Chipset limit ({0})'; ha_t_ch_one='Single module'; ha_t_ch_single='Single channel'; ha_t_pcie_ok='Full lanes · {0}'; ha_t_on='On'; ha_t_off='Off'; ha_t_ig='On integrated graphics'; ha_t_mc_ok='Fix installed'; ha_t_btn_display='Display settings'; ha_t_disk_n='{0} drives'; ha_disk_h_ok='Healthy'; ha_disk_h_warn='Warning'; ha_disk_h_bad='Unhealthy'; ha_disk_h_unk='Unknown'; ha_disk_ok_t='Drives: {0}, Windows status Healthy'; ha_disk_unk_t='Drives: Windows reports no health status'; ha_disk_list='{0}. Wear, temperature and error counters are in Detailed Hardware Info.'; ha_disk_bad_t='{0}: Windows drive status {1}'; ha_disk_bad_d='The drive reports a problem. Back up important files; details: Settings > System > Storage > Advanced storage settings > Disks & volumes.'; ha_disk_bad_s='drive reports a problem, back up'; ha_btn_display='Open display settings'; ha_age_new='this month'; ha_age_m='{0} months ago'; ha_age_1m='1 month ago'; ha_age_y='{0} years ago'; ha_ram_ok_t='Memory runs at the kit speed: {0} MT/s'; ha_ram_ok_d='Running at {0} MT/s, kit speed {1} MT/s ({2}).'; ha_ram_unk_t='Memory runs at {0} MT/s'; ha_ram_unk_d='Kit speed could not be read from the part number ({0}); highest speed reported by Windows: {1} MT/s.'; ha_ram_low_t='Memory runs below the kit speed: {0} / {1} MT/s'; ha_ram_low_d='Kit {0} MT/s ({1}), running at {2} MT/s. The XMP / EXPO profile looks disabled in the BIOS. BIOS > memory settings (Memory / Ai Tweaker / OC) > XMP or EXPO: Profile 1.'; ha_ram_low_s='XMP / EXPO looks off in the BIOS'; ha_ram_low_lap='Kit {0} MT/s ({1}), running at {2} MT/s. Laptop BIOSes usually do not offer a memory profile.'; ha_ram_low_lock='On this chipset ({0}) memory speed stays at the CPU''s official limit; XMP cannot raise it.'; ha_ch_one_t='Single module: {0}'; ha_ch_one_d='Memory runs in single channel. Adding a second identical module enables dual channel.'; ha_ch_single_t='Single channel: all {0} modules on Channel {1} ({2})'; ha_ch_single_d='The modules share one channel, so memory runs in single channel. Move them to the slots recommended in the motherboard manual (A2 + B2 on most boards).'; ha_ch_single_s='memory runs in single channel'; ha_ch_dual='Dual channel'; ha_ch_multi='{0} channels'; ha_ch_ok_t='{0}: {1} modules, {2}'; ha_ch_ok_d='Modules are on {0} separate channels.'; ha_ch_slot='On 4-slot boards the recommended slots for 2 modules are usually A2 + B2 (see the motherboard manual).'; ha_ch_mixed='Different kits installed: {0}.'; ha_pcie_ok_t='Graphics card link: PCIe {0}x{1}'; ha_pcie_ok_d='{0}: highest supported {1}x{2}. The lane count is checked; the link speed (generation) dropping at idle is normal.'; ha_pcie_low_t='Graphics card runs at x{0} lanes (card supports x{1})'; ha_pcie_low_d='{0}: the card may be in the second long slot, or the slot may be shared with an M.2 drive. Use the long slot closest to the CPU; check slot sharing in the motherboard manual.'; ha_pcie_low_s='graphics card is not using all its lanes'; ha_rebar_ok_t='Resizable BAR: on'; ha_rebar_off_t='Resizable BAR is off'; ha_rebar_d='BAR1 {0}, video memory {1}.'; ha_rebar_off_d='Enable "Above 4G Decoding" and "Re-Size BAR Support" in the BIOS; CSM must be off (UEFI).'; ha_rebar_off_s='Resizable BAR is off in the BIOS'; ha_ig_t='Monitor is plugged into the motherboard output'; ha_ig_d='{0} is connected to the CPU''s integrated graphics ({1}); the picture goes through the integrated graphics, not the {2} output. Plug the cable into the graphics card.'; ha_ig_s='picture goes through integrated graphics'; ha_hz_ok_t='Display: {0} — {1}, {2} Hz'; ha_hz_ok_d='Highest supported at this resolution: {0} Hz.'; ha_hz_conn='Connected to {1} via {0}.'; ha_hz_conn2='Connected to {0}.'; ha_hz_low_t='{0}: running at {1} Hz (highest supported {2} Hz)'; ha_hz_low_d='{0} Hz can be selected in Settings > System > Display > Advanced display > Refresh rate.'; ha_hz_low_s='display is not at its highest refresh rate'; ha_mc_t='{0}: BIOS microcode {1}'; ha_mc_d='The instability (Vmin Shift) fix for Intel 13th / 14th gen desktop CPUs is in microcode 0x12B and later. Update the BIOS from the motherboard maker''s site.'; ha_mc_s='BIOS microcode is outdated'; ha_mc_ok_t='Intel microcode {0}'; ha_mc_ok_d='The 13th / 14th gen instability fix (0x12B or later) is installed.'; ha_bios_t='BIOS {0} — {1} ({2})'; ha_bios_old='Older than 2 years. You can check the motherboard maker''s site for a newer version.'; ha_drv_t='Graphics driver {0} — {1} ({2})'; diag_hw_ok='Hardware settings: {0} checks, no issues'; diag_hw_ok_d='Details are in the report file (Hardware settings section) and in the Hardware Details window.'; diag_ev_none='No unexpected shutdown, blue screen, graphics driver crash, hardware (WHEA), disk or NTFS error logged in the last 14 days'
-        ha_disk_unc_t='{0}: {1} uncorrected read / write errors'; ha_disk_wear_t='{0}: {1}% worn'; ha_disk_wear_d='The drive is near the end of its rated life as reported by the manufacturer. Back up important files and plan a replacement.'; ha_disk_wear_s='drive near the end of its life'; ha_t_disk_err='Errors'; ha_t_disk_w='{0}% worn'; ha_t_disk_wt='{0}% worn · {1} °C'; ha_t_trim_off='TRIM off'; ha_trim_t='TRIM is off for SSDs'; ha_trim_d='Windows does not tell the SSD about deleted blocks (NTFS DisableDeleteNotify = 1); write speed can drop over time. On by default in Windows.'; ha_trim_s='TRIM is off for SSDs'; hw_btn_hz='Switch to {0} Hz'; hw_btn_trim='Turn on TRIM'; hw_copied='Copied'; hw_copy_report='Copy report'; hw_rescan='Scan again'; hw_disk_err='Errors'; hw_disk_err_v='{0} ({1} uncorrected)'; hw_disk_hours='Power-on'; hw_disk_hours_v='{0} h'; hw_disk_n='{0} physical drives'; hw_disk_nocnt='The drive does not report health counters'; hw_disk_serial='Serial {0}'; hw_disk_temp='Temperature'; hw_disk_trim='TRIM'; hw_disk_wear='Wear'; hw_hz_title='Does the display look right at {0} Hz?'; hw_hz_text='If the picture is fine, press Keep. Without a choice it returns to {1} Hz in {0} seconds.'; hw_hz_back='Revert'; hw_hz_keep='Keep'; hw_hz_fail='Windows did not accept {0} Hz (code {1}). Nothing was changed.'; hw_kv_aib='Board partner'; hw_kv_bios='BIOS'; hw_kv_cfg='Running speed'; hw_kv_ch='Channels'; hw_kv_conn='Connection'; hw_kv_drv='Driver'; hw_kv_frompart='from part number'; hw_kv_hz='Refresh rate'; hw_kv_igpu='Integrated graphics'; hw_kv_max='highest {0}'; hw_kv_mc='Microcode'; hw_kv_pcie='PCIe link'; hw_kv_rated='Kit speed'; hw_kv_rebar='Resizable BAR'; hw_kv_res='Resolution'; hw_kv_slots='Memory slots'; hw_kv_slots_n='{0} modules installed'; hw_kv_via='via {0}'; hw_kv_vram='VRAM'; hw_link_board='{0} support page (BIOS, drivers)'; hw_link_drv='{0} driver page'; hw_pill_info='Info'; hw_pill_ok='Correct'; hw_pill_warn='{0} warnings'; hw_sec_board='Motherboard and BIOS'; hw_sec_disk='Drives'; hw_sec_disp='Display'; hw_sec_gpu='Graphics card'; hw_sec_mem='Memory'; hw_sub_scan='scanned {0}'; hw_sum_none_t='No check data'; hw_sum_none='Start the check with Scan again.'; hw_sum_ok_t='Settings look correct'; hw_sum_ok_d='{0} checks, no warnings'; hw_sum_warn_t='{0} settings need attention'; hw_sum_warn_d='Fixable here: {0} · To do in the BIOS or hardware: {1}'; hw_tag_bios='BIOS setting'; hw_tag_hw='Hardware'; hw_tag_biosupd='BIOS update'; hw_tag_cable='Cable'; hw_trim_ok='TRIM turned on. To undo: Activity.'; hw_trim_fail='Could not turn on TRIM: {0}'; dr_hist_n='Seen in {0} scans in a row · first {1}'; dr_hist_new='New'; dr_hist_fixed='Resolved: {0}'; dr_hist_fixed_d='Found in the previous scan, not in this one.'; ha_disk_crit_t='{0}: drive reports a critical warning ({1})'; ha_disk_crit_n='Critical warning: {0}'; ha_t_disk_crit='Critical warning'; ha_cw_1='spare below threshold'; ha_cw_2='temperature out of range'; ha_cw_4='reliability degraded'; ha_cw_8='switched to read-only'; ha_cw_16='volatile memory backup failed'; hw_disk_written='{0} TB written'; hw_disk_unsafe='Unsafe shutdowns {0}'; hw_disk_spare='Spare {0}%'; to_dpc='DPC / ISR Latency'; to_dpc_d='Find the driver behind stutter and audio dropouts by name; changes nothing'; dpc_title='DPC / ISR Latency'; dpc_sub='Measures how long drivers spend in interrupts (ISR) and deferred calls (DPC); a slow driver can cause stutter and audio dropouts. Changes no settings.'; dpc_dur='Duration'; dpc_sec='{0} s'; dpc_tip='Use the PC as usual while it measures. If the stutter happens in a game, open the game first, press Start measuring here and go back to the game; the result appears here when time is up.'; dpc_start='Start measuring'; dpc_conflict='Measuring does not start while LatencyMon, Process Monitor or Windows Performance Recorder is open (they use the same Windows trace session).'; dpc_err_t='Measurement did not start'; dpc_err_busy='The Windows kernel trace session is in use by another tool (LatencyMon, Process Monitor, WPR...). Close it and try again. If no such tool is open, run in an admin command prompt: logman stop "NT Kernel Logger" -ets'; dpc_err_admin='Access denied; measuring needs administrator rights.'; dpc_err_code='Windows error code: {0}'; dpc_err_compile='The measuring component could not be prepared (details in the session log).'; dpc_run='Measuring… {0} s left'; dpc_run_live='{0} events · longest so far {1} µs ({2})'; dpc_run_wait='Waiting for events…'; dpc_run_keep='Keep using the PC as usual.'; dpc_stop='Stop'; dpc_again='Measure again'; dpc_res_ok='Latency is clean · longest {0} µs ({1})'; dpc_res_mid='{0} events over 500 µs · longest {1} µs ({2})'; dpc_res_bad='{0} events over 1 ms · longest {1} µs ({2})'; dpc_res_none='No events captured'; dpc_res_sub='{0} s · {1} events'; dpc_res_none500='No event over 500 µs.'; dpc_res_feel='delays this long can be felt as brief stutter in games and crackling in audio.'; dpc_res_lost='{0} events could not be recorded'; dpc_link_t='MrClean applied a setting related to {0}'; dpc_link_d='"{0}" was applied on {1}. Undo it and measure again for the same time; if nothing changes you can apply it again from Tweaks.'; dpc_link_btn='Undo and measure again'; dpc_undo_fail='Could not undo "{0}": {1}'; dpc_undo_reboot='"{0}" was undone. It takes effect after a restart; restart the PC and measure again.'; dpc_addr_t='Driver addresses could not be read; driver names may show as "?".'; dpc_tbl='Drivers'; dpc_tbl_sub='By longest time · top {0} of {1}'; dpc_c_drv='Driver'; dpc_c_max='Longest'; dpc_c_total='Total'; dpc_c_n='Events'; dpc_c_1ms='> 1 ms'; dpc_umb='framework'; dpc_umb_tip='The actual device driver may be running behind this one'; dpc_foot='Reference: Microsoft driver guidance recommends a single DPC take no longer than 100 µs; stutter and audio dropouts usually start in the millisecond range. For a "framework" driver, the actual device driver may be running behind it.'; diag_dpc_bad='DPC / ISR: {0} events over 1 ms, longest {1} µs ({2})'; diag_dpc_mid='DPC / ISR: {0} events over 500 µs, longest {1} µs ({2})'; diag_dpc_ok='DPC / ISR latency is clean (longest {0} µs, {1})'; diag_dpc_d='Tools > DPC / ISR Latency, measured {0}. If you have stutter or audio dropouts, update this driver; if a related MrClean setting is applied, undo it and measure again.'
+        ha_disk_unc_t='{0}: {1} uncorrected read / write errors'; ha_disk_wear_t='{0}: {1}% worn'; ha_disk_wear_d='The drive is near the end of its rated life as reported by the manufacturer. Back up important files and plan a replacement.'; ha_disk_wear_s='drive near the end of its life'; ha_t_disk_err='Errors'; ha_t_disk_w='{0}% worn'; ha_t_disk_wt='{0}% worn · {1} °C'; ha_t_trim_off='TRIM off'; ha_trim_t='TRIM is off for SSDs'; ha_trim_d='Windows does not tell the SSD about deleted blocks (NTFS DisableDeleteNotify = 1); write speed can drop over time. On by default in Windows.'; ha_trim_s='TRIM is off for SSDs'; hw_btn_hz='Switch to {0} Hz'; hw_btn_trim='Turn on TRIM'; hw_copied='Copied'; hw_copy_report='Copy report'; hw_rescan='Scan again'; hw_disk_err='Errors'; hw_disk_err_v='{0} ({1} uncorrected)'; hw_disk_hours='Power-on'; hw_disk_hours_v='{0} h'; hw_disk_n='{0} physical drives'; hw_disk_nocnt='The drive does not report health counters'; hw_disk_serial='Serial {0}'; hw_disk_temp='Temperature'; hw_disk_trim='TRIM'; hw_disk_wear='Wear'; hw_hz_title='Does the display look right at {0} Hz?'; hw_hz_text='If the picture is fine, press Keep. Without a choice it returns to {1} Hz in {0} seconds.'; hw_hz_back='Revert'; hw_hz_keep='Keep'; hw_hz_fail='Windows did not accept {0} Hz (code {1}). Nothing was changed.'; hw_kv_aib='Board partner'; hw_kv_bios='BIOS'; hw_kv_cfg='Running speed'; hw_kv_ch='Channels'; hw_kv_conn='Connection'; hw_kv_drv='Driver'; hw_kv_frompart='from part number'; hw_kv_hz='Refresh rate'; hw_kv_igpu='Integrated graphics'; hw_kv_max='highest {0}'; hw_kv_mc='Microcode'; hw_kv_pcie='PCIe link'; hw_kv_rated='Kit speed'; hw_kv_rebar='Resizable BAR'; hw_kv_res='Resolution'; hw_kv_slots='Memory slots'; hw_kv_slots_n='{0} modules installed'; hw_kv_via='via {0}'; hw_kv_vram='VRAM'; hw_link_board='{0} support page (BIOS, drivers)'; hw_link_drv='{0} driver page'; hw_pill_info='Info'; hw_pill_ok='Correct'; hw_pill_warn='{0} warnings'; hw_sec_board='Motherboard and BIOS'; hw_sec_disk='Drives'; hw_sec_disp='Display'; hw_sec_gpu='Graphics card'; hw_sec_mem='Memory'; hw_sub_scan='scanned {0}'; hw_sum_none_t='No check data'; hw_sum_none='Start the check with Scan again.'; hw_sum_ok_t='Settings look correct'; hw_sum_ok_d='{0} checks, no warnings'; hw_sum_warn_t='{0} settings need attention'; hw_sum_warn_d='Fixable here: {0} · To do in the BIOS or hardware: {1}'; hw_tag_bios='BIOS setting'; hw_tag_hw='Hardware'; hw_tag_biosupd='BIOS update'; hw_tag_cable='Cable'; hw_trim_ok='TRIM turned on. To undo: Activity.'; hw_trim_fail='Could not turn on TRIM: {0}'; dr_hist_n='Seen in {0} scans in a row · first {1}'; dr_hist_new='New'; dr_hist_fixed='Resolved: {0}'; dr_hist_fixed_d='Found in the previous scan, not in this one.'; ha_disk_crit_t='{0}: drive reports a critical warning ({1})'; ha_disk_crit_n='Critical warning: {0}'; ha_t_disk_crit='Critical warning'; ha_cw_1='spare below threshold'; ha_cw_2='temperature out of range'; ha_cw_4='reliability degraded'; ha_cw_8='switched to read-only'; ha_cw_16='volatile memory backup failed'; hw_disk_written='{0} TB written'; hw_disk_unsafe='Unsafe shutdowns {0}'; hw_disk_spare='Spare {0}%'; to_dpc='DPC / ISR Latency'; to_dpc_d='Find the driver behind stutter and audio dropouts by name; changes nothing'; dpc_title='DPC / ISR Latency'; dpc_sub='Measures how long drivers spend in interrupts (ISR) and deferred calls (DPC); a slow driver can cause stutter and audio dropouts. Changes no settings.'; dpc_dur='Duration'; dpc_sec='{0} s'; dpc_tip='Use the PC as usual while it measures. If the stutter happens in a game, open the game first, press Start measuring here and go back to the game; the result appears here when time is up.'; dpc_start='Start measuring'; dpc_conflict='Measuring does not start while LatencyMon, Process Monitor or Windows Performance Recorder is open (they use the same Windows trace session).'; dpc_err_t='Measurement did not start'; dpc_err_busy='The Windows kernel trace session is in use by another tool (LatencyMon, Process Monitor, WPR...). Close it and try again. If no such tool is open, run in an admin command prompt: logman stop "NT Kernel Logger" -ets'; dpc_err_admin='Access denied; measuring needs administrator rights.'; dpc_err_code='Windows error code: {0}'; dpc_err_compile='The measuring component could not be prepared (details in the session log).'; dpc_run='Measuring… {0} s left'; dpc_run_live='{0} events · longest so far {1} µs ({2})'; dpc_run_wait='Waiting for events…'; dpc_run_keep='Keep using the PC as usual.'; dpc_stop='Stop'; dpc_again='Measure again'; dpc_res_ok='Latency is clean · longest {0} µs ({1})'; dpc_res_mid='{0} events over 500 µs · longest {1} µs ({2})'; dpc_res_bad='{0} events over 1 ms · longest {1} µs ({2})'; dpc_res_none='No events captured'; dpc_res_sub='{0} s · {1} events'; dpc_res_none500='No event over 500 µs.'; dpc_res_feel='delays this long can be felt as brief stutter in games and crackling in audio.'; dpc_res_lost='{0} events could not be recorded'; dpc_link_t='MrClean applied a setting related to {0}'; dpc_link_d='"{0}" was applied on {1}. Undo it and measure again for the same time; if nothing changes you can apply it again from Tweaks.'; dpc_link_btn='Undo and measure again'; dpc_undo_fail='Could not undo "{0}": {1}'; dpc_undo_reboot='"{0}" was undone. It takes effect after a restart; restart the PC and measure again.'; dpc_addr_t='Driver addresses could not be read; driver names may show as "?".'; dpc_tbl='Drivers'; dpc_tbl_sub='By longest time · top {0} of {1}'; dpc_c_drv='Driver'; dpc_c_max='Longest'; dpc_c_total='Total'; dpc_c_n='Events'; dpc_c_1ms='> 1 ms'; dpc_umb='framework'; dpc_umb_tip='The actual device driver may be running behind this one'; dpc_foot='Reference: Microsoft driver guidance recommends a single DPC take no longer than 100 µs; stutter and audio dropouts usually start in the millisecond range. For a "framework" driver, the actual device driver may be running behind it.'; diag_dpc_bad='DPC / ISR: {0} events over 1 ms, longest {1} µs ({2})'; diag_dpc_mid='DPC / ISR: {0} events over 500 µs, longest {1} µs ({2})'; diag_dpc_ok='DPC / ISR latency is clean (longest {0} µs, {1})'; diag_dpc_d='Tools > DPC / ISR Latency, measured {0}. If you have stutter or audio dropouts, update this driver; if a related MrClean setting is applied, undo it and measure again.'; to_gs='Game Sessions'; to_gs_d='FPS, 1% low and stutter from recorded games; import PresentMon / CapFrameX CSV'; gs_title='Game Sessions'; gs_sub='Game recorder sessions and imported PresentMon / CapFrameX / FrameView files. Read-only; changes no settings.'; gs_import='Import CSV'; gs_folder='Open folder'; gs_empty_t='No game sessions yet'; gs_empty_d='The game recorder has not left any sessions on this PC. You can import a frame time log taken with another tool (PresentMon, CapFrameX, FrameView CSV); average FPS, 1% / 0.1% low and stutter are calculated the same way.'; gs_all='All'; gs_li_low='1% low {0}'; gs_li_sens='sensors only'; gs_dur_h='{0} h {1} min'; gs_dur_m='{0:N1} min'; gs_dur_m0='{0:N0} min'; gs_src='frame source {0}'; gs_src_imp='imported: {0}'; gs_src_none='no frame data'; gs_t_avg='Average FPS'; gs_t_med='median frame {0:N2} ms'; gs_t_low1='1% low'; gs_t_low01='0.1% low'; gs_t_ofavg='{0}% of average'; gs_t_stut='Stutter'; gs_t_stut_d='per minute (frame > {0} ms)'; gs_chart='Frame rate'; gs_lg_avg='average'; gs_lg_min='lowest'; gs_lg_stut='stutter'; gs_nf_t='No frame data in this session; only sensors were recorded'; gs_nf_rtss='RTSS (comes with MSI Afterburner) was not running and this game''s anti-cheat blocks PresentMon. To measure frames, open Afterburner before the game.'; gs_nf_ac='This game''s anti-cheat blocks PresentMon frame capture. To measure frames, open Afterburner / RTSS before the game.'; gs_nf_pm='PresentMon wrote no frame data (details in the recorder log).'; gs_hw='Hardware in this session'; gs_k_bn='Bottleneck'; gs_k_bn_v='graphics card {0}% · processor {1}% (per frame)'; gs_k_cpu='Processor'; gs_k_cpu_v='{0} MHz avg · usage {1}%'; gs_k_cpu_t='{0} °C avg, highest {1} °C'; gs_k_gpu='Graphics card'; gs_k_gpu_v='{0} MHz avg · usage {1}% · highest {2} °C · {3} W avg'; gs_ch_t='Settings changed in MrClean since the previous session'; gs_ch_prev='previous {0} session: {1}'; gs_ch_noprev='No previous session of this game.'; gs_ch_none='No changes: MrClean applied or undid no settings between the two sessions.'; gs_ch_both='{0} (applied and undone)'; gs_ch_diff='Compared with the previous session: average FPS {0} · 1% low {1}. A single-session comparison is noisy (map, server, scene); the difference may not come from a setting.'; gs_sp_t='Longest stutters'; gs_sp_sub='top {0} of {1}'; gs_sp_at='Time'; gs_sp_ms='Frame'; gs_imp_filter='Frame time log'; gs_imp_busy='Reading… {0}%'; gs_imp_fail='Could not import {0}: {1}'; gs_imp_nocol='the file has no frame time column (FrameTime or MsBetweenPresents)'; gs_imp_few='fewer than 200 frames'; gs_imp_fail_compile='The reading component could not be prepared (details in the session log).'; gs_sp_v='{0}% · {1} MHz · {2} °C · {3}'; gs_rm='Remove'; gs_rm_tip='Removes the imported session from the list; the original CSV file is not touched'; gs_rm_q='Remove the imported session from the list?'; gs_rm_note='Only the MrClean summary is deleted; the original file ({0}) stays where it is.'; gs_rm_fail='Could not remove: {0}'; gs_imp_dup='{0} was not imported: this session is already in the list.'; gs_dup_rec='game recorder'
         ss_title='🛡️ System and Security Details'; desc_title='Edit Description'; desc_deltip='Removes the description completely.'; gen_lowlatency='🎮 Gaming / Low Latency'; gen_lowlatency_desc='Reduce input lag, CPU/network optimization'
         mb_info='Information'; mb_warn='Warning'; mb_confirm='Confirm'; mb_success='Success'
         mbx_clean_browsers='Open browsers detected. Close them for cleaning?'; mbx_clean_critical='WARNING! Critical data such as passwords or bookmarks is selected. Continue?'; mbx_nochange='No changes were made. The system already matches your selection.'
@@ -1313,7 +1313,7 @@ $global:Strings = @{
         uw_title='Mise à jour de la base'; uw_header='Base et liste Winapp2.ini'; uw_server='Version serveur'; uw_checking='Vérification...'; uw_wait='Veuillez patienter...'; uw_openfolder='📂 Ouvrir le dossier'; uw_rescan='♻ Actualiser la liste'; uw_do='METTRE À JOUR'; uw_foldertip='Ouvre l''emplacement du fichier.'; uw_rescantip='Vide le cache et réanalyse les applications installées.'; uw_dotip='Télécharge la nouvelle version depuis internet.'
         hw_title='Infos matériel détaillées'; hw_brandmodel='Marque / Modèle'; hw_model='Modèle'; hw_gpu='Carte graphique (GPU)'; hw_vram='VRAM'; hw_rammodules='Modules RAM'; hw_capacity='Capacité'; hw_speed='Vitesse'; hw_slot='Slot'; hw_aib='Fabricant (AIB)'; hw_disks='Disques physiques'; hw_serial='N° de série'; hw_driver='Pilote'; hw_mobo='Carte mère'; hw_moboBios='Carte mère et BIOS'; hw_biosver='Version du BIOS'; hw_copyhint='Toutes les valeurs peuvent être copiées (Ctrl+C)'; copy_all='📋 Tout copier'; hw_collecting='Collecte des données, veuillez patienter...'
         ha_title='Vérification des réglages'; ha_hint='Lecture seule, ne modifie rien. Indique le réglage du BIOS ; c''est vous qui faites le changement.'; ha_sum_ok='{0} contrôles · aucun problème'; ha_sum_warn='{0} contrôles · {1} avertissements'; ha_src='Source : {0}'; ha_src_part=' + référence'; ha_src_dev='Propriété du périphérique'; ha_rec_src='Contrôle matériel · {0}'; ha_card_title='Réglages matériels'; ha_card_hint='lecture seule · ne modifie rien'; ha_card_more='Détails'; ha_card_wait='Vérification…'; ha_card_fail='Vérification impossible'; ha_t_na='Non vérifié sur ce système'; ha_t_mc='Microcode {0}'; ha_t_mc_old='Ancien : mettez à jour le BIOS (correctif Intel 13e / 14e gén.)'; ha_hero_hw='Réglages matériels : {0} avertissement(s)'; ha_k_ram='VITESSE MÉMOIRE'; ha_k_ch='CANAUX MÉMOIRE'; ha_k_pcie='LIAISON GRAPHIQUE'; ha_k_rebar='RESIZABLE BAR'; ha_k_display='ÉCRAN'; ha_k_disk='DISQUES'; ha_k_mc='MICROCODE'; ha_k_bios='BIOS'; ha_k_drv='PILOTE'; ha_t_ram_ok='Vitesse du kit · {0}'; ha_t_ram_unk='Vitesse du kit inconnue'; ha_t_ram_lap='Portable : pas de profil mémoire'; ha_t_ram_lock='Limite du chipset ({0})'; ha_t_ch_one='Module unique'; ha_t_ch_single='Simple canal'; ha_t_pcie_ok='Toutes les lignes · {0}'; ha_t_on='Activé'; ha_t_off='Désactivé'; ha_t_ig='Sur la partie graphique intégrée'; ha_t_mc_ok='Correctif installé'; ha_t_btn_display='Paramètres d''affichage'; ha_t_disk_n='{0} disques'; ha_disk_h_ok='Sain'; ha_disk_h_warn='Avertissement'; ha_disk_h_bad='Défectueux'; ha_disk_h_unk='Inconnu'; ha_disk_ok_t='Disques : {0}, état Windows Sain'; ha_disk_unk_t='Disques : Windows n''indique aucun état'; ha_disk_list='{0}. Usure, température et erreurs : Infos matériel détaillées.'; ha_disk_bad_t='{0} : état du disque Windows {1}'; ha_disk_bad_d='Le disque signale un problème. Sauvegardez vos fichiers importants ; détails : Paramètres > Système > Stockage > Paramètres de stockage avancés > Disques et volumes.'; ha_disk_bad_s='le disque signale un problème, sauvegardez'; ha_btn_display='Ouvrir les paramètres d''affichage'; ha_age_new='ce mois-ci'; ha_age_m='il y a {0} mois'; ha_age_y='il y a {0} ans'; ha_ram_ok_t='La mémoire tourne à la vitesse du kit : {0} MT/s'; ha_ram_ok_d='Vitesse actuelle {0} MT/s, vitesse du kit {1} MT/s ({2}).'; ha_ram_unk_t='La mémoire tourne à {0} MT/s'; ha_ram_unk_d='Vitesse du kit illisible depuis la référence ({0}) ; vitesse maximale indiquée par Windows : {1} MT/s.'; ha_ram_low_t='La mémoire tourne sous la vitesse du kit : {0} / {1} MT/s'; ha_ram_low_d='Kit {0} MT/s ({1}), vitesse actuelle {2} MT/s. Le profil XMP / EXPO semble désactivé dans le BIOS. BIOS > réglages mémoire (Memory / Ai Tweaker / OC) > XMP ou EXPO : Profil 1.'; ha_ram_low_s='XMP / EXPO semble désactivé dans le BIOS'; ha_ram_low_lap='Kit {0} MT/s ({1}), vitesse actuelle {2} MT/s. Le BIOS des portables propose rarement un profil mémoire.'; ha_ram_low_lock='Sur ce chipset ({0}), la vitesse mémoire reste à la limite officielle du processeur ; XMP ne peut pas l''augmenter.'; ha_ch_one_t='Module unique : {0}'; ha_ch_one_d='La mémoire tourne en simple canal. Un second module identique active le double canal.'; ha_ch_single_t='Simple canal : les {0} modules sont sur le canal {1} ({2})'; ha_ch_single_d='Les modules partagent un canal, la mémoire tourne donc en simple canal. Placez-les dans les emplacements recommandés par le manuel de la carte mère (A2 + B2 sur la plupart des cartes).'; ha_ch_single_s='la mémoire tourne en simple canal'; ha_ch_dual='Double canal'; ha_ch_multi='{0} canaux'; ha_ch_ok_t='{0} : {1} modules, {2}'; ha_ch_ok_d='Les modules sont sur {0} canaux distincts.'; ha_ch_slot='Sur les cartes à 4 emplacements, les emplacements recommandés pour 2 modules sont en général A2 + B2 (voir le manuel).'; ha_ch_mixed='Kits différents installés : {0}.'; ha_pcie_ok_t='Liaison de la carte graphique : PCIe {0}x{1}'; ha_pcie_ok_d='{0} : maximum pris en charge {1}x{2}. Le nombre de lignes est contrôlé ; la baisse de la génération au repos est normale.'; ha_pcie_low_t='La carte graphique tourne en x{0} (la carte gère x{1})'; ha_pcie_low_d='{0} : la carte est peut-être dans le second emplacement long, ou l''emplacement est partagé avec un SSD M.2. Utilisez l''emplacement long le plus proche du processeur ; voir le partage des emplacements dans le manuel.'; ha_pcie_low_s='la carte graphique n''utilise pas toutes ses lignes'; ha_rebar_ok_t='Resizable BAR : activé'; ha_rebar_off_t='Resizable BAR désactivé'; ha_rebar_d='BAR1 {0}, mémoire vidéo {1}.'; ha_rebar_off_d='Activez « Above 4G Decoding » et « Re-Size BAR Support » dans le BIOS ; le CSM doit être désactivé (UEFI).'; ha_rebar_off_s='Resizable BAR désactivé dans le BIOS'; ha_ig_t='L''écran est branché sur la sortie de la carte mère'; ha_ig_d='{0} est relié à la partie graphique du processeur ({1}) ; l''image passe par elle et non par la sortie de la {2}. Branchez le câble sur la carte graphique.'; ha_ig_s='l''image passe par la partie graphique intégrée'; ha_hz_ok_t='Écran : {0} — {1}, {2} Hz'; ha_hz_ok_d='Maximum pris en charge à cette résolution : {0} Hz.'; ha_hz_conn='Relié à {1} en {0}.'; ha_hz_conn2='Relié à {0}.'; ha_hz_low_t='{0} : tourne à {1} Hz (maximum pris en charge {2} Hz)'; ha_hz_low_d='{0} Hz peut être choisi dans Paramètres > Système > Écran > Affichage avancé > Taux de rafraîchissement.'; ha_hz_low_s='l''écran n''est pas à sa fréquence maximale'; ha_mc_t='{0} : microcode du BIOS {1}'; ha_mc_d='Le correctif d''instabilité (Vmin Shift) des processeurs Intel de bureau 13e / 14e génération est dans le microcode 0x12B et suivants. Mettez à jour le BIOS depuis le site du fabricant de la carte mère.'; ha_mc_s='microcode du BIOS ancien'; ha_mc_ok_t='Microcode Intel {0}'; ha_mc_ok_d='Le correctif d''instabilité 13e / 14e génération (0x12B ou plus) est installé.'; ha_bios_t='BIOS {0} — {1} ({2})'; ha_bios_old='Plus de 2 ans. Vous pouvez vérifier sur le site du fabricant de la carte mère s''il existe une version plus récente.'; ha_drv_t='Pilote graphique {0} — {1} ({2})'; diag_hw_ok='Réglages matériels : {0} contrôles, aucun problème'; diag_hw_ok_d='Détails dans le fichier de rapport (section Réglages matériels) et dans la fenêtre Infos matériel détaillées.'; diag_ev_none='Aucun arrêt inattendu, écran bleu, plantage du pilote graphique, erreur matérielle (WHEA), disque ou NTFS enregistré ces 14 derniers jours'
-        ha_disk_unc_t='{0} : {1} erreurs de lecture / écriture non corrigées'; ha_disk_wear_t='{0} : usure {1} %'; ha_disk_wear_d='Le disque approche de la fin de sa durée de vie indiquée par le fabricant. Sauvegardez vos fichiers importants et prévoyez son remplacement.'; ha_disk_wear_s='disque en fin de vie'; ha_t_disk_err='Erreurs'; ha_t_disk_w='Usure {0} %'; ha_t_disk_wt='Usure {0} % · {1} °C'; ha_t_trim_off='TRIM désactivé'; ha_trim_t='TRIM désactivé pour les SSD'; ha_trim_d='Windows ne signale pas les blocs supprimés au SSD (NTFS DisableDeleteNotify = 1) ; la vitesse d''écriture peut baisser avec le temps. Activé par défaut dans Windows.'; ha_trim_s='TRIM désactivé pour les SSD'; hw_btn_hz='Passer à {0} Hz'; hw_btn_trim='Activer TRIM'; hw_copied='Copié'; hw_copy_report='Copier le rapport'; hw_rescan='Analyser à nouveau'; hw_disk_err='Erreurs'; hw_disk_err_v='{0} ({1} non corrigées)'; hw_disk_hours='Fonctionnement'; hw_disk_hours_v='{0} h'; hw_disk_n='{0} disques physiques'; hw_disk_nocnt='Le disque ne fournit pas de compteurs de santé'; hw_disk_serial='N° de série {0}'; hw_disk_temp='Température'; hw_disk_trim='TRIM'; hw_disk_wear='Usure'; hw_hz_title='L''affichage est-il correct à {0} Hz ?'; hw_hz_text='Si l''image est correcte, cliquez sur Conserver. Sans choix, retour à {1} Hz dans {0} secondes.'; hw_hz_back='Annuler'; hw_hz_keep='Conserver'; hw_hz_fail='Windows n''a pas accepté {0} Hz (code {1}). Rien n''a été modifié.'; hw_kv_aib='Fabricant de la carte'; hw_kv_bios='BIOS'; hw_kv_cfg='Vitesse actuelle'; hw_kv_ch='Canaux'; hw_kv_conn='Connexion'; hw_kv_drv='Pilote'; hw_kv_frompart='d''après la référence'; hw_kv_hz='Fréquence'; hw_kv_igpu='Graphique intégré'; hw_kv_max='maximum {0}'; hw_kv_mc='Microcode'; hw_kv_pcie='Liaison PCIe'; hw_kv_rated='Vitesse du kit'; hw_kv_rebar='Resizable BAR'; hw_kv_res='Résolution'; hw_kv_slots='Emplacements mémoire'; hw_kv_slots_n='{0} modules installés'; hw_kv_via='via {0}'; hw_kv_vram='VRAM'; hw_link_board='Page d''assistance {0} (BIOS, pilotes)'; hw_link_drv='Page des pilotes {0}'; hw_pill_info='Info'; hw_pill_ok='Correct'; hw_pill_warn='{0} avertissements'; hw_sec_board='Carte mère et BIOS'; hw_sec_disk='Disques'; hw_sec_disp='Écran'; hw_sec_gpu='Carte graphique'; hw_sec_mem='Mémoire'; hw_sub_scan='analysé à {0}'; hw_sum_none_t='Aucune donnée de contrôle'; hw_sum_none='Lancez le contrôle avec Analyser à nouveau.'; hw_sum_ok_t='Les réglages semblent corrects'; hw_sum_ok_d='{0} contrôles, aucun avertissement'; hw_sum_warn_t='{0} réglages demandent attention'; hw_sum_warn_d='Corrigeable ici : {0} · À faire dans le BIOS ou le matériel : {1}'; hw_tag_bios='Réglage BIOS'; hw_tag_hw='Matériel'; hw_tag_biosupd='Mise à jour du BIOS'; hw_tag_cable='Câble'; hw_trim_ok='TRIM activé. Pour annuler : Activité.'; hw_trim_fail='Impossible d''activer TRIM : {0}'; dr_hist_n='Présent depuis {0} analyses · première le {1}'; dr_hist_new='Nouveau'; dr_hist_fixed='Résolu : {0}'; dr_hist_fixed_d='Présent lors de l''analyse précédente, absent de celle-ci.'; ha_disk_crit_t='{0} : le disque signale un avertissement critique ({1})'; ha_disk_crit_n='Avertissement critique : {0}'; ha_t_disk_crit='Avertissement critique'; ha_cw_1='réserve sous le seuil'; ha_cw_2='température hors limites'; ha_cw_4='fiabilité dégradée'; ha_cw_8='passé en lecture seule'; ha_cw_16='sauvegarde de la mémoire volatile défaillante'; hw_disk_written='{0} To écrits'; hw_disk_unsafe='Arrêts non sécurisés {0}'; hw_disk_spare='Réserve {0} %'; to_dpc='Latence DPC / ISR'; to_dpc_d='Trouver par son nom le pilote qui cause saccades et coupures audio ; ne modifie rien'; dpc_title='Latence DPC / ISR'; dpc_sub='Mesure le temps passé par les pilotes en interruption (ISR) et en appel différé (DPC) ; un pilote lent peut causer saccades et coupures audio. Ne modifie aucun réglage.'; dpc_dur='Durée'; dpc_sec='{0} s'; dpc_tip='Utilisez le PC normalement pendant la mesure. Si les saccades surviennent en jeu, lancez d''abord le jeu, cliquez ici sur Lancer la mesure puis revenez au jeu ; le résultat s''affiche ici à la fin.'; dpc_start='Lancer la mesure'; dpc_conflict='La mesure ne démarre pas si LatencyMon, Process Monitor ou Windows Performance Recorder est ouvert (ils utilisent la même session de suivi Windows).'; dpc_err_t='La mesure n''a pas démarré'; dpc_err_busy='La session de suivi du noyau Windows est utilisée par un autre outil (LatencyMon, Process Monitor, WPR...). Fermez-le et réessayez. Si aucun outil n''est ouvert, dans une invite de commandes administrateur : logman stop "NT Kernel Logger" -ets'; dpc_err_admin='Accès refusé ; la mesure nécessite les droits administrateur.'; dpc_err_code='Code d''erreur Windows : {0}'; dpc_err_compile='Le composant de mesure n''a pas pu être préparé (détails dans le journal de session).'; dpc_run='Mesure en cours… {0} s restantes'; dpc_run_live='{0} événements · plus long jusqu''ici {1} µs ({2})'; dpc_run_wait='En attente d''événements…'; dpc_run_keep='Continuez à utiliser le PC normalement.'; dpc_stop='Arrêter'; dpc_again='Mesurer à nouveau'; dpc_res_ok='Latence correcte · plus long {0} µs ({1})'; dpc_res_mid='{0} événements au-delà de 500 µs · plus long {1} µs ({2})'; dpc_res_bad='{0} événements au-delà de 1 ms · plus long {1} µs ({2})'; dpc_res_none='Aucun événement capturé'; dpc_res_sub='{0} s · {1} événements'; dpc_res_none500='Aucun événement au-delà de 500 µs.'; dpc_res_feel='un tel délai peut se ressentir en jeu (saccade brève) et en audio (craquements).'; dpc_res_lost='{0} événements non enregistrés'; dpc_link_t='MrClean a appliqué un réglage lié à {0}'; dpc_link_d='« {0} » a été appliqué le {1}. Annulez-le et mesurez à nouveau sur la même durée ; sans différence, vous pouvez le réappliquer depuis Tweaks.'; dpc_link_btn='Annuler et mesurer à nouveau'; dpc_undo_fail='Impossible d''annuler « {0} » : {1}'; dpc_undo_reboot='« {0} » a été annulé. L''effet apparaît après un redémarrage ; redémarrez le PC puis mesurez à nouveau.'; dpc_addr_t='Les adresses des pilotes n''ont pas pu être lues ; les noms peuvent apparaître comme « ? ».'; dpc_tbl='Pilotes'; dpc_tbl_sub='Par durée maximale · {0} premiers sur {1}'; dpc_c_drv='Pilote'; dpc_c_max='Plus long'; dpc_c_total='Total'; dpc_c_n='Événements'; dpc_c_1ms='> 1 ms'; dpc_umb='infrastructure'; dpc_umb_tip='Le pilote réel du périphérique peut fonctionner derrière celui-ci'; dpc_foot='Référence : les recommandations Microsoft pour les pilotes préconisent qu''un DPC ne dépasse pas 100 µs ; saccades et coupures audio commencent en général à l''échelle de la milliseconde. Pour un pilote « infrastructure », le pilote réel du périphérique peut fonctionner derrière.'; diag_dpc_bad='DPC / ISR : {0} événements au-delà de 1 ms, plus long {1} µs ({2})'; diag_dpc_mid='DPC / ISR : {0} événements au-delà de 500 µs, plus long {1} µs ({2})'; diag_dpc_ok='Latence DPC / ISR correcte (plus long {0} µs, {1})'; diag_dpc_d='Outils > Latence DPC / ISR, mesure du {0}. En cas de saccades ou de coupures audio, mettez ce pilote à jour ; si un réglage MrClean lié est appliqué, annulez-le et mesurez à nouveau.'
+        ha_disk_unc_t='{0} : {1} erreurs de lecture / écriture non corrigées'; ha_disk_wear_t='{0} : usure {1} %'; ha_disk_wear_d='Le disque approche de la fin de sa durée de vie indiquée par le fabricant. Sauvegardez vos fichiers importants et prévoyez son remplacement.'; ha_disk_wear_s='disque en fin de vie'; ha_t_disk_err='Erreurs'; ha_t_disk_w='Usure {0} %'; ha_t_disk_wt='Usure {0} % · {1} °C'; ha_t_trim_off='TRIM désactivé'; ha_trim_t='TRIM désactivé pour les SSD'; ha_trim_d='Windows ne signale pas les blocs supprimés au SSD (NTFS DisableDeleteNotify = 1) ; la vitesse d''écriture peut baisser avec le temps. Activé par défaut dans Windows.'; ha_trim_s='TRIM désactivé pour les SSD'; hw_btn_hz='Passer à {0} Hz'; hw_btn_trim='Activer TRIM'; hw_copied='Copié'; hw_copy_report='Copier le rapport'; hw_rescan='Analyser à nouveau'; hw_disk_err='Erreurs'; hw_disk_err_v='{0} ({1} non corrigées)'; hw_disk_hours='Fonctionnement'; hw_disk_hours_v='{0} h'; hw_disk_n='{0} disques physiques'; hw_disk_nocnt='Le disque ne fournit pas de compteurs de santé'; hw_disk_serial='N° de série {0}'; hw_disk_temp='Température'; hw_disk_trim='TRIM'; hw_disk_wear='Usure'; hw_hz_title='L''affichage est-il correct à {0} Hz ?'; hw_hz_text='Si l''image est correcte, cliquez sur Conserver. Sans choix, retour à {1} Hz dans {0} secondes.'; hw_hz_back='Annuler'; hw_hz_keep='Conserver'; hw_hz_fail='Windows n''a pas accepté {0} Hz (code {1}). Rien n''a été modifié.'; hw_kv_aib='Fabricant de la carte'; hw_kv_bios='BIOS'; hw_kv_cfg='Vitesse actuelle'; hw_kv_ch='Canaux'; hw_kv_conn='Connexion'; hw_kv_drv='Pilote'; hw_kv_frompart='d''après la référence'; hw_kv_hz='Fréquence'; hw_kv_igpu='Graphique intégré'; hw_kv_max='maximum {0}'; hw_kv_mc='Microcode'; hw_kv_pcie='Liaison PCIe'; hw_kv_rated='Vitesse du kit'; hw_kv_rebar='Resizable BAR'; hw_kv_res='Résolution'; hw_kv_slots='Emplacements mémoire'; hw_kv_slots_n='{0} modules installés'; hw_kv_via='via {0}'; hw_kv_vram='VRAM'; hw_link_board='Page d''assistance {0} (BIOS, pilotes)'; hw_link_drv='Page des pilotes {0}'; hw_pill_info='Info'; hw_pill_ok='Correct'; hw_pill_warn='{0} avertissements'; hw_sec_board='Carte mère et BIOS'; hw_sec_disk='Disques'; hw_sec_disp='Écran'; hw_sec_gpu='Carte graphique'; hw_sec_mem='Mémoire'; hw_sub_scan='analysé à {0}'; hw_sum_none_t='Aucune donnée de contrôle'; hw_sum_none='Lancez le contrôle avec Analyser à nouveau.'; hw_sum_ok_t='Les réglages semblent corrects'; hw_sum_ok_d='{0} contrôles, aucun avertissement'; hw_sum_warn_t='{0} réglages demandent attention'; hw_sum_warn_d='Corrigeable ici : {0} · À faire dans le BIOS ou le matériel : {1}'; hw_tag_bios='Réglage BIOS'; hw_tag_hw='Matériel'; hw_tag_biosupd='Mise à jour du BIOS'; hw_tag_cable='Câble'; hw_trim_ok='TRIM activé. Pour annuler : Activité.'; hw_trim_fail='Impossible d''activer TRIM : {0}'; dr_hist_n='Présent depuis {0} analyses · première le {1}'; dr_hist_new='Nouveau'; dr_hist_fixed='Résolu : {0}'; dr_hist_fixed_d='Présent lors de l''analyse précédente, absent de celle-ci.'; ha_disk_crit_t='{0} : le disque signale un avertissement critique ({1})'; ha_disk_crit_n='Avertissement critique : {0}'; ha_t_disk_crit='Avertissement critique'; ha_cw_1='réserve sous le seuil'; ha_cw_2='température hors limites'; ha_cw_4='fiabilité dégradée'; ha_cw_8='passé en lecture seule'; ha_cw_16='sauvegarde de la mémoire volatile défaillante'; hw_disk_written='{0} To écrits'; hw_disk_unsafe='Arrêts non sécurisés {0}'; hw_disk_spare='Réserve {0} %'; to_dpc='Latence DPC / ISR'; to_dpc_d='Trouver par son nom le pilote qui cause saccades et coupures audio ; ne modifie rien'; dpc_title='Latence DPC / ISR'; dpc_sub='Mesure le temps passé par les pilotes en interruption (ISR) et en appel différé (DPC) ; un pilote lent peut causer saccades et coupures audio. Ne modifie aucun réglage.'; dpc_dur='Durée'; dpc_sec='{0} s'; dpc_tip='Utilisez le PC normalement pendant la mesure. Si les saccades surviennent en jeu, lancez d''abord le jeu, cliquez ici sur Lancer la mesure puis revenez au jeu ; le résultat s''affiche ici à la fin.'; dpc_start='Lancer la mesure'; dpc_conflict='La mesure ne démarre pas si LatencyMon, Process Monitor ou Windows Performance Recorder est ouvert (ils utilisent la même session de suivi Windows).'; dpc_err_t='La mesure n''a pas démarré'; dpc_err_busy='La session de suivi du noyau Windows est utilisée par un autre outil (LatencyMon, Process Monitor, WPR...). Fermez-le et réessayez. Si aucun outil n''est ouvert, dans une invite de commandes administrateur : logman stop "NT Kernel Logger" -ets'; dpc_err_admin='Accès refusé ; la mesure nécessite les droits administrateur.'; dpc_err_code='Code d''erreur Windows : {0}'; dpc_err_compile='Le composant de mesure n''a pas pu être préparé (détails dans le journal de session).'; dpc_run='Mesure en cours… {0} s restantes'; dpc_run_live='{0} événements · plus long jusqu''ici {1} µs ({2})'; dpc_run_wait='En attente d''événements…'; dpc_run_keep='Continuez à utiliser le PC normalement.'; dpc_stop='Arrêter'; dpc_again='Mesurer à nouveau'; dpc_res_ok='Latence correcte · plus long {0} µs ({1})'; dpc_res_mid='{0} événements au-delà de 500 µs · plus long {1} µs ({2})'; dpc_res_bad='{0} événements au-delà de 1 ms · plus long {1} µs ({2})'; dpc_res_none='Aucun événement capturé'; dpc_res_sub='{0} s · {1} événements'; dpc_res_none500='Aucun événement au-delà de 500 µs.'; dpc_res_feel='un tel délai peut se ressentir en jeu (saccade brève) et en audio (craquements).'; dpc_res_lost='{0} événements non enregistrés'; dpc_link_t='MrClean a appliqué un réglage lié à {0}'; dpc_link_d='« {0} » a été appliqué le {1}. Annulez-le et mesurez à nouveau sur la même durée ; sans différence, vous pouvez le réappliquer depuis Tweaks.'; dpc_link_btn='Annuler et mesurer à nouveau'; dpc_undo_fail='Impossible d''annuler « {0} » : {1}'; dpc_undo_reboot='« {0} » a été annulé. L''effet apparaît après un redémarrage ; redémarrez le PC puis mesurez à nouveau.'; dpc_addr_t='Les adresses des pilotes n''ont pas pu être lues ; les noms peuvent apparaître comme « ? ».'; dpc_tbl='Pilotes'; dpc_tbl_sub='Par durée maximale · {0} premiers sur {1}'; dpc_c_drv='Pilote'; dpc_c_max='Plus long'; dpc_c_total='Total'; dpc_c_n='Événements'; dpc_c_1ms='> 1 ms'; dpc_umb='infrastructure'; dpc_umb_tip='Le pilote réel du périphérique peut fonctionner derrière celui-ci'; dpc_foot='Référence : les recommandations Microsoft pour les pilotes préconisent qu''un DPC ne dépasse pas 100 µs ; saccades et coupures audio commencent en général à l''échelle de la milliseconde. Pour un pilote « infrastructure », le pilote réel du périphérique peut fonctionner derrière.'; diag_dpc_bad='DPC / ISR : {0} événements au-delà de 1 ms, plus long {1} µs ({2})'; diag_dpc_mid='DPC / ISR : {0} événements au-delà de 500 µs, plus long {1} µs ({2})'; diag_dpc_ok='Latence DPC / ISR correcte (plus long {0} µs, {1})'; diag_dpc_d='Outils > Latence DPC / ISR, mesure du {0}. En cas de saccades ou de coupures audio, mettez ce pilote à jour ; si un réglage MrClean lié est appliqué, annulez-le et mesurez à nouveau.'; to_gs='Sessions de jeu'; to_gs_d='FPS, 1 % low et saccades des jeux enregistrés ; import CSV PresentMon / CapFrameX'; gs_title='Sessions de jeu'; gs_sub='Sessions de l''enregistreur de jeu et fichiers PresentMon / CapFrameX / FrameView importés. Lecture seule ; ne modifie aucun réglage.'; gs_import='Importer un CSV'; gs_folder='Ouvrir le dossier'; gs_empty_t='Aucune session de jeu'; gs_empty_d='L''enregistreur de jeu n''a laissé aucune session sur ce PC. Vous pouvez importer un relevé de temps d''image pris avec un autre outil (CSV PresentMon, CapFrameX, FrameView) ; FPS moyen, 1 % / 0,1 % low et saccades sont calculés de la même façon.'; gs_all='Tout'; gs_li_low='1 % low {0}'; gs_li_sens='capteurs seuls'; gs_dur_h='{0} h {1} min'; gs_dur_m='{0:N1} min'; gs_dur_m0='{0:N0} min'; gs_src='source des images {0}'; gs_src_imp='importé : {0}'; gs_src_none='aucune donnée d''image'; gs_t_avg='FPS moyen'; gs_t_med='image médiane {0:N2} ms'; gs_t_low1='1 % low'; gs_t_low01='0,1 % low'; gs_t_ofavg='{0} % de la moyenne'; gs_t_stut='Saccades'; gs_t_stut_d='par minute (image > {0} ms)'; gs_chart='Fréquence d''images'; gs_lg_avg='moyenne'; gs_lg_min='minimum'; gs_lg_stut='saccade'; gs_nf_t='Aucune donnée d''image dans cette session ; seuls les capteurs ont été enregistrés'; gs_nf_rtss='RTSS (fourni avec MSI Afterburner) n''était pas lancé et l''anti-triche de ce jeu bloque PresentMon. Pour mesurer les images, ouvrez Afterburner avant le jeu.'; gs_nf_ac='L''anti-triche de ce jeu bloque la capture d''images de PresentMon. Pour mesurer les images, ouvrez Afterburner / RTSS avant le jeu.'; gs_nf_pm='PresentMon n''a écrit aucune donnée d''image (détails dans le journal de l''enregistreur).'; gs_hw='Matériel pendant la session'; gs_k_bn='Goulot'; gs_k_bn_v='carte graphique {0} % · processeur {1} % (par image)'; gs_k_cpu='Processeur'; gs_k_cpu_v='{0} MHz moy · utilisation {1} %'; gs_k_cpu_t='{0} °C moy, maximum {1} °C'; gs_k_gpu='Carte graphique'; gs_k_gpu_v='{0} MHz moy · utilisation {1} % · maximum {2} °C · {3} W moy'; gs_ch_t='Réglages modifiés dans MrClean depuis la session précédente'; gs_ch_prev='session {0} précédente : {1}'; gs_ch_noprev='Aucune session précédente pour ce jeu.'; gs_ch_none='Aucun changement : MrClean n''a appliqué ni annulé de réglage entre les deux sessions.'; gs_ch_both='{0} (appliqué puis annulé)'; gs_ch_diff='Par rapport à la session précédente : FPS moyen {0} · 1 % low {1}. Une comparaison sur une seule session est bruitée (carte, serveur, scène) ; l''écart peut ne pas venir d''un réglage.'; gs_sp_t='Saccades les plus longues'; gs_sp_sub='{0} premières sur {1}'; gs_sp_at='Heure'; gs_sp_ms='Image'; gs_imp_filter='Relevé de temps d''image'; gs_imp_busy='Lecture… {0} %'; gs_imp_fail='Impossible d''importer {0} : {1}'; gs_imp_nocol='le fichier n''a pas de colonne de temps d''image (FrameTime ou MsBetweenPresents)'; gs_imp_few='moins de 200 images'; gs_imp_fail_compile='Le composant de lecture n''a pas pu être préparé (détails dans le journal de session).'; gs_sp_v='{0} % · {1} MHz · {2} °C · {3}'; gs_rm='Retirer'; gs_rm_tip='Retire la session importée de la liste ; le fichier CSV d''origine n''est pas modifié'; gs_rm_q='Retirer la session importée de la liste ?'; gs_rm_note='Seul le résumé MrClean est supprimé ; le fichier d''origine ({0}) reste en place.'; gs_rm_fail='Impossible de retirer : {0}'; gs_imp_dup='{0} n''a pas été importé : cette session est déjà dans la liste.'; gs_dup_rec='enregistreur de jeu'
         ss_title='🛡️ Détails système et sécurité'; desc_title='Modifier la description'; desc_deltip='Supprime complètement la description.'; gen_lowlatency='🎮 Jeu / Faible latence'; gen_lowlatency_desc='Réduction du lag, optimisation CPU/réseau'
         mb_info='Information'; mb_warn='Avertissement'; mb_confirm='Confirmation'; mb_success='Succès'
         mbx_clean_browsers='Des navigateurs sont ouverts. Les fermer pour le nettoyage ?'; mbx_clean_critical='ATTENTION ! Des données critiques (mots de passe ou favoris) sont sélectionnées. Continuer ?'; mbx_nochange='Aucune modification effectuée. Le système correspond déjà à votre sélection.'
@@ -7898,6 +7898,9 @@ $xaml = @"
                                     <Button x:Name="btnDpcLatency" Style="{StaticResource ToolCardBtn}" ToolTip="DPC / ISR">
                                         <StackPanel> <Border Style="{StaticResource ToolCardIconBox}"><TextBlock Style="{StaticResource ToolCardIcon}" Text="&#xE9F5;"/></Border> <TextBlock Text="@@to_dpc@@" Style="{StaticResource ToolCardTitle}"/> <TextBlock Text="@@to_dpc_d@@" Style="{StaticResource ToolCardDesc}"/> </StackPanel>
                                     </Button>
+                                    <Button x:Name="btnGameSessions" Style="{StaticResource ToolCardBtn}" ToolTip="Oyun Oturumları">
+                                        <StackPanel> <Border Style="{StaticResource ToolCardIconBox}"><TextBlock Style="{StaticResource ToolCardIcon}" Text="&#xE7FC;"/></Border> <TextBlock Text="@@to_gs@@" Style="{StaticResource ToolCardTitle}"/> <TextBlock Text="@@to_gs_d@@" Style="{StaticResource ToolCardDesc}"/> </StackPanel>
+                                    </Button>
                                 </UniformGrid>
                                 <TextBlock Text="@@to_grp_system@@" Style="{StaticResource NavCaption}" Margin="0,10,0,10"/>
                                 <UniformGrid Columns="3" Margin="0,0,-12,0">
@@ -10570,6 +10573,7 @@ $btnFixAmd = $Win.FindName('btnFixAmd')
 $btnTimerResTest = $Win.FindName('btnTimerResTest')
 $btnNetQuality   = $Win.FindName('btnNetQuality')
 $btnDpcLatency   = $Win.FindName('btnDpcLatency')
+$btnGameSessions = $Win.FindName('btnGameSessions')
 $btnAudioProfile = $Win.FindName('btnAudioProfile')
 $btnActivityLog = $Win.FindName('btnActivityLog')
 $btnDriverBackup = $Win.FindName('btnDriverBackup')
@@ -25808,6 +25812,599 @@ $($global:SubTheme)
     }
 }
 
+# ---- Oyun Oturumlari (§192, ZETX plani H9a, Onizleme32) ----
+# Salt okur: oyun kaydedicisinin (olcum_araclari\oyun_kaydedici, gorev MrClean-OyunKaydi) %LOCALAPPDATA%\MrClean\OyunKaydi altindaki
+# ozet (_ozet.txt) ve saniyelik cizelge (_zaman.csv) dosyalarini ve ice aktarilan kare suresi CSV'lerini (PresentMon / CapFrameX /
+# FrameView) gosterir. Ice aktarilan CSV kaydedicinin yontemiyle ozetlenir (250 ms ustu kare istatistige girmez; %1 / %0,1 low =
+# en yavas %1 / %0,1 karenin ortalamasi; takilma esigi max(3 x ortanca, 20 ms)) ve %APPDATA%\MrClean\OyunOturumlari\*.json'a yazilir.
+# "Onceki oturumdan bu yana degisen ayarlar": tweak_history.log, ayni oyunun bir onceki oturumunun bitisinden bu oturuma kadar.
+$script:MrCleanFrameCsvCode = @"
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Threading;
+
+public static class MrCleanFrameCsv {
+    public class Result {
+        public string App = "", Error = "";
+        public int N, Long, Stut, CpuB, GpuB, Known;
+        public double AvgMs, Med, Low1Ms, Low01Ms, Thr, DurSec;
+        public double[] SecFps, SecMax; public int[] SecStut;
+        public double[] SpikeAt, SpikeMs;
+    }
+    public static volatile int Progress;
+    public static volatile bool Busy;
+    public static Result Last;
+    static Thread worker;
+
+    public static void Start(string path) {
+        Busy = true; Progress = 0; Last = null;
+        worker = new Thread(() => { try { Last = Analyze(path); } catch (Exception e) { Last = new Result(); Last.Error = e.Message; } finally { Busy = false; } });
+        worker.IsBackground = true; worker.Start();
+    }
+
+    static int Find(Dictionary<string, int> col, params string[] names) { foreach (string n in names) { int i; if (col.TryGetValue(n, out i)) return i; } return -1; }
+
+    public static Result Analyze(string path) {
+        Result r = new Result();
+        Dictionary<string, List<double>[]> apps = new Dictionary<string, List<double>[]>(StringComparer.OrdinalIgnoreCase);
+        CultureInfo inv = CultureInfo.InvariantCulture;
+        using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        using (StreamReader sr = new StreamReader(fs)) {
+            long len = Math.Max(1, fs.Length);
+            string line; string[] hdr = null;
+            while ((line = sr.ReadLine()) != null) { if (line.Length == 0 || line.StartsWith("//")) continue; hdr = line.Split(','); break; }
+            if (hdr == null) { r.Error = "empty"; return r; }
+            Dictionary<string, int> col = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < hdr.Length; i++) { string h = hdr[i].Trim().Trim('"'); if (!col.ContainsKey(h)) col[h] = i; }
+            int iApp = Find(col, "Application", "ProcessName");
+            int iFt = Find(col, "FrameTime", "MsBetweenPresents", "msBetweenPresents");
+            int iCpu = Find(col, "CPUBusy", "MsCPUBusy");
+            int iGpu = Find(col, "GPUBusy", "MsGPUBusy", "msGPUActive", "MsGPUActive");
+            if (iFt < 0) { r.Error = "nocol"; return r; }
+            long k = 0;
+            while ((line = sr.ReadLine()) != null) {
+                string[] f = line.Split(',');
+                if (f.Length <= iFt) continue;
+                double v;
+                if (!double.TryParse(f[iFt].Trim('"'), NumberStyles.Float, inv, out v) || v <= 0) continue;
+                string app = iApp >= 0 && f.Length > iApp ? f[iApp].Trim('"') : "";
+                List<double>[] L;
+                if (!apps.TryGetValue(app, out L)) { L = new List<double>[] { new List<double>(), new List<double>(), new List<double>() }; apps[app] = L; }
+                double c = -1, g = -1;
+                if (iCpu >= 0 && f.Length > iCpu) double.TryParse(f[iCpu].Trim('"'), NumberStyles.Float, inv, out c);
+                if (iGpu >= 0 && f.Length > iGpu) double.TryParse(f[iGpu].Trim('"'), NumberStyles.Float, inv, out g);
+                L[0].Add(v); L[1].Add(c); L[2].Add(g);
+                if ((++k & 0x3FFF) == 0) Progress = (int)(fs.Position * 100 / len);
+            }
+        }
+        List<double>[] best = null;
+        foreach (KeyValuePair<string, List<double>[]> kv in apps) if (best == null || kv.Value[0].Count > best[0].Count) { best = kv.Value; r.App = kv.Key; }
+        if (best == null || best[0].Count < 200) { r.Error = "few"; return r; }
+        double[] ft = best[0].ToArray(), cpu = best[1].ToArray(), gpu = best[2].ToArray();
+        List<double> play = new List<double>();
+        foreach (double x in ft) { if (x <= 250) play.Add(x); else r.Long++; }
+        double[] s = play.ToArray(); Array.Sort(s);
+        int n = s.Length; r.N = n;
+        if (n < 200) { r.Error = "few"; return r; }
+        double sum = 0; foreach (double x in s) sum += x;
+        r.AvgMs = sum / n;
+        r.Med = s[(n - 1) / 2];
+        r.Low1Ms = TailAvg(s, 0.01); r.Low01Ms = TailAvg(s, 0.001);
+        r.Thr = Math.Max(3 * r.Med, 20.0);
+        double acc = 0; int secs = (int)Math.Ceiling(SumAll(ft) / 1000.0) + 1;
+        double[] sSum = new double[secs]; int[] sN = new int[secs]; double[] sMax = new double[secs]; int[] sSt = new int[secs];
+        List<double> spA = new List<double>(), spM = new List<double>();
+        for (int i = 0; i < ft.Length; i++) {
+            acc += ft[i];
+            int sk = Math.Min(secs - 1, (int)Math.Floor(acc / 1000));
+            sN[sk]++; sSum[sk] += ft[i]; if (ft[i] > sMax[sk]) sMax[sk] = ft[i];
+            if (ft[i] > r.Thr && ft[i] <= 250) { sSt[sk]++; r.Stut++; spA.Add(acc / 1000.0); spM.Add(ft[i]); }
+            if (gpu[i] >= 0 && ft[i] <= 250) { r.Known++; if (gpu[i] >= 0.9 * ft[i]) r.GpuB++; else if (cpu[i] >= 0.9 * ft[i]) r.CpuB++; }
+        }
+        r.DurSec = acc / 1000.0;
+        int used = Math.Max(1, (int)Math.Ceiling(r.DurSec));
+        r.SecFps = new double[used]; r.SecMax = new double[used]; r.SecStut = new int[used];
+        for (int i = 0; i < used && i < secs; i++) { r.SecFps[i] = sN[i]; r.SecMax[i] = sMax[i]; r.SecStut[i] = sSt[i]; }   // saniyedeki kare sayisi = o saniyenin FPS
+        // en uzun 15 takilma (zamana gore sirali)
+        int[] idx = new int[spM.Count]; for (int i = 0; i < idx.Length; i++) idx[i] = i;
+        Array.Sort(idx, (a, b) => spM[b].CompareTo(spM[a]));
+        int take = Math.Min(15, idx.Length); int[] top = new int[take]; Array.Copy(idx, top, take); Array.Sort(top);
+        r.SpikeAt = new double[take]; r.SpikeMs = new double[take];
+        for (int i = 0; i < take; i++) { r.SpikeAt[i] = spA[top[i]]; r.SpikeMs[i] = spM[top[i]]; }
+        Progress = 100;
+        return r;
+    }
+    static double SumAll(double[] a) { double t = 0; foreach (double x in a) t += x; return t; }
+    static double TailAvg(double[] sorted, double pct) {
+        int n = sorted.Length, k = Math.Max(1, (int)Math.Floor(n * pct));
+        double t = 0; for (int i = n - k; i < n; i++) t += sorted[i];
+        return t / k;
+    }
+}
+"@
+
+function Initialize-MrCleanFrameCsvType {
+    if ('MrCleanFrameCsv' -as [type]) { return $true }
+    try { Add-Type -TypeDefinition $script:MrCleanFrameCsvCode -Language CSharp -ErrorAction Stop; return $true }
+    catch { WpfLog "[Oyun Oturumlari] derlenemedi: $($_.Exception.Message)"; return $false }
+}
+
+function Get-MrCleanGameRecDir { Join-Path $env:LOCALAPPDATA 'MrClean\OyunKaydi' }
+function Get-MrCleanGameImpDir { Join-Path $AppDataPath 'OyunOturumlari' }
+
+# "5.409" (binlik nokta) / "293,5" (ondalik virgul) -> double; kaydedicinin ozet bicimi
+function ConvertFrom-MrCleanGsNum([string]$s) {
+    if (-not $s) { return $null }
+    $v = 0.0
+    if ([double]::TryParse(($s -replace '\.', '' -replace ',', '.'), [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$v)) { return $v }
+    return $null
+}
+
+# Kaydedici ozeti -> oturum nesnesi
+function ConvertFrom-MrCleanGameOzet([string]$Path) {
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $t = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8)
+    $h = [regex]::Match($t, 'oturumu: (\S+)\s+\((\d{4}-\d\d-\d\d \d\d:\d\d) , ([\d.]+) dk\)')
+    if (-not $h.Success) { return $null }
+    $k = [regex]::Match($t, 'Ort FPS: ([\d,.]+)\s+%1 low: ([\d,.]+)\s+%0.1 low: ([\d,.]+)\s+Ortanca kare: ([\d,.]+) ms\s+\(kaynak: (\w+)\)')
+    $st = [regex]::Match($t, 'Takilma \(kare > ([\d,.]+) ms\): (\d+) adet, dakikada ([\d,.]+)')
+    $no = [regex]::Match($t, 'Kare verisi yok: ([^\r\n]+)')
+    $bn = [regex]::Match($t, 'Darbogaz \(kare basina\): ekran karti (\d+)%\s+islemci (\d+)%')
+    $ct = [regex]::Match($t, 'Core Temp\): ort (\d+) C, en yuksek (\d+) C')
+    $gp = [regex]::Match($t, 'Ekran karti: saat ort ([\d.]+) MHz\s+sicaklik en yuksek (\d+) C\s+guc ort (\d+) W\s+kullanim ort (\d+)%')
+    $cp = [regex]::Match($t, 'Islemci: efektif saat ort ([\d.]+) MHz.*?kullanim ort (\d+)%')
+    $sp = @()
+    foreach ($m in [regex]::Matches($t, '(?m)^\s+(\d\d:\d\d:\d\d)\s+([\d,.]+) ms\s+CPU ([\d.]+)/([\d.]+) MHz %(\d+) (\d+) C (-?\d+) W\s+GPU %(\d+) ([\d.]+) MHz (\d+) C (\d+) W')) {
+        $cw = [int]$m.Groups[7].Value
+        $sp += [pscustomobject]@{ At = $m.Groups[1].Value; Ms = (ConvertFrom-MrCleanGsNum $m.Groups[2].Value)
+            Cpu = @($m.Groups[5].Value, $m.Groups[3].Value, $m.Groups[6].Value, $(if ($cw -lt 0 -or $cw -gt 1000) { [string][char]0x2014 } else { "$cw W" }))   # 1000 W ustu: Core Temp hatali okuma
+            Gpu = @($m.Groups[8].Value, $m.Groups[9].Value, $m.Groups[10].Value, ($m.Groups[11].Value + " W")) }
+    }
+    $id = [IO.Path]::GetFileName($Path) -replace '_ozet\.txt$', ''
+    [pscustomobject]@{ Id = $id; Kind = 'rec'; Game = $h.Groups[1].Value; Time = [datetime]::ParseExact($h.Groups[2].Value, 'yyyy-MM-dd HH:mm', $inv); Min = [double]::Parse($h.Groups[3].Value, $inv)
+        Fps = ConvertFrom-MrCleanGsNum $k.Groups[1].Value; Low1 = ConvertFrom-MrCleanGsNum $k.Groups[2].Value; Low01 = ConvertFrom-MrCleanGsNum $k.Groups[3].Value; Med = ConvertFrom-MrCleanGsNum $k.Groups[4].Value
+        Src = $k.Groups[5].Value; Thr = ConvertFrom-MrCleanGsNum $st.Groups[1].Value; StPerMin = ConvertFrom-MrCleanGsNum $st.Groups[3].Value; NoWhy = $no.Groups[1].Value
+        BnGpu = $bn.Groups[1].Value; BnCpu = $bn.Groups[2].Value; CpuT = $ct.Groups[1].Value; CpuTMax = $ct.Groups[2].Value
+        GpuMhz = $gp.Groups[1].Value; GpuT = $gp.Groups[2].Value; GpuW = $gp.Groups[3].Value; GpuU = $gp.Groups[4].Value; CpuMhz = $cp.Groups[1].Value; CpuU = $cp.Groups[2].Value
+        Spikes = $sp; Path = $Path; Zaman = ($Path -replace '_ozet\.txt$', '_zaman.csv'); FileName = '' }
+}
+
+function Get-MrCleanGameSessions {
+    $list = New-Object System.Collections.Generic.List[object]
+    $rd = Get-MrCleanGameRecDir
+    if (Test-Path $rd) {
+        foreach ($f in Get-ChildItem $rd -Filter '*_ozet.txt' -ErrorAction SilentlyContinue) {
+            try { $o = ConvertFrom-MrCleanGameOzet $f.FullName; if ($o) { $list.Add($o) } } catch { WpfLog "[Oyun Oturumlari] okunamadi: $($f.Name) ($($_.Exception.Message))" }
+        }
+    }
+    $id = Get-MrCleanGameImpDir
+    if (Test-Path $id) {
+        foreach ($f in Get-ChildItem $id -Filter '*.json' -ErrorAction SilentlyContinue) {
+            try {
+                $j = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8) | ConvertFrom-Json
+                $sp = @(@($j.Spikes) | Where-Object { $_ } | ForEach-Object { [pscustomobject]@{ At = "$($_.At)"; Ms = [double]$_.Ms; Cpu = ''; Gpu = '' } })
+                $list.Add([pscustomobject]@{ Id = [IO.Path]::GetFileNameWithoutExtension($f.Name); Kind = 'imp'; Game = "$($j.Game)"; Time = [datetime]::ParseExact("$($j.Time)", 'yyyy-MM-dd HH:mm:ss', [Globalization.CultureInfo]::InvariantCulture); Min = [double]$j.Min
+                    Fps = [double]$j.Fps; Low1 = [double]$j.Low1; Low01 = [double]$j.Low01; Med = [double]$j.Med; Src = "$($j.Src)"; Thr = [double]$j.Thr; StPerMin = [double]$j.StPerMin; NoWhy = ''
+                    BnGpu = "$($j.BnGpu)"; BnCpu = "$($j.BnCpu)"; CpuT = ''; CpuTMax = ''; GpuMhz = ''; GpuT = ''; GpuW = ''; GpuU = ''; CpuMhz = ''; CpuU = ''
+                    Spikes = $sp; Path = $f.FullName; Zaman = ''; FileName = "$($j.FileName)"; SecFps = @($j.SecFps); SecStut = @($j.SecStut) })
+            } catch { WpfLog "[Oyun Oturumlari] okunamadi: $($f.Name) ($($_.Exception.Message))" }
+        }
+    }
+    return @($list | Sort-Object Time -Descending)
+}
+
+# Saniyelik kare hizi + takilma sayisi (grafik icin)
+function Get-MrCleanGameTimeline($S) {
+    if ($S.Kind -eq 'imp') { return @{ Fps = [double[]]@($S.SecFps); Stut = [int[]]@($S.SecStut) } }
+    if (-not $S.Zaman -or -not (Test-Path $S.Zaman)) { return $null }
+    $fps = New-Object System.Collections.Generic.List[double]; $stu = New-Object System.Collections.Generic.List[int]
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $lines = [IO.File]::ReadAllLines($S.Zaman)
+    if ($lines.Count -lt 2) { return $null }
+    $hdr = $lines[0].Trim([char]0xFEFF).Split(','); $iF = [array]::IndexOf($hdr, 'fps'); $iS = [array]::IndexOf($hdr, 'takilma')
+    if ($iF -lt 0) { return $null }
+    for ($i = 1; $i -lt $lines.Count; $i++) {
+        $f = $lines[$i].Split(','); $v = 0.0
+        [void][double]::TryParse($f[$iF], [Globalization.NumberStyles]::Float, $inv, [ref]$v); $fps.Add($v)
+        $n = 0; if ($iS -ge 0) { [void][int]::TryParse($f[$iS], [ref]$n) }; $stu.Add($n)
+    }
+    return @{ Fps = $fps.ToArray(); Stut = $stu.ToArray() }
+}
+
+# Iki zaman arasinda MrClean'de uygulanan (+) / geri alinan (-) ayarlar; ayni ad icin hem + hem - varsa tek satir ("both")
+function Get-MrCleanTweakChangesBetween([datetime]$From, [datetime]$To) {
+    $p = Join-Path $LogsDir 'tweak_history.log'
+    $ev = New-Object System.Collections.Generic.List[object]
+    if (-not (Test-Path $p)) { return @() }
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    $cur = $null
+    foreach ($l in [IO.File]::ReadAllLines($p)) {
+        if ($l -match '^\W*=== \[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]') { $cur = [datetime]::ParseExact($Matches[1], 'yyyy-MM-dd HH:mm:ss', $inv); continue }
+        if (-not $cur -or $cur -le $From -or $cur -ge $To) { continue }
+        if ($l -match '^  ([+-]) (.+)$') { $ev.Add([pscustomobject]@{ T = $cur; Op = $Matches[1]; Name = $Matches[2].Trim() }) }
+    }
+    $out = @()
+    foreach ($g in ($ev | Group-Object Name)) {
+        $ops = @($g.Group | ForEach-Object { $_.Op }) | Sort-Object -Unique
+        $last = $g.Group | Sort-Object T | Select-Object -Last 1
+        $out += [pscustomobject]@{ T = $last.T; Op = $(if ($ops.Count -gt 1) { 'both' } else { $last.Op }); Name = $g.Name }
+    }
+    return @($out | Sort-Object T)
+}
+
+# Secili oturumun ayrintisi
+function Update-GsDetail($State) {
+    $W = $State.Win; $p = $W.FindName('pnlGsDetail'); $p.Children.Clear()
+    $S = $State.Sel; if (-not $S) { return }
+    $bc = New-Object System.Windows.Media.BrushConverter
+    $glc = New-Object System.Windows.GridLengthConverter
+    $ci = Get-MrCleanUiCulture
+    $cols = { param($g, $w) foreach ($x in $w) { $cd = New-Object System.Windows.Controls.ColumnDefinition; $cd.Width = $glc.ConvertFromString($x); [void]$g.ColumnDefinitions.Add($cd) } }
+    $put = { param($g, $el, $c) [System.Windows.Controls.Grid]::SetColumn($el, $c); [void]$g.Children.Add($el) }
+    $dur = { param($m) if ($m -ge 60) { (T 'gs_dur_h') -f [math]::Floor($m / 60), [math]::Round($m % 60) } else { (T 'gs_dur_m') -f [math]::Round($m, 1) } }
+
+    $dh = New-Object System.Windows.Controls.StackPanel; $dh.Margin = '2,0,0,14'
+    $gn = Get-MrCleanGameTitle $S.Game
+    $t1 = New-HwdText ("{0} · {1}" -f $gn, $S.Time.ToString('d MMMM yyyy, HH:mm', $ci)) 18 '#E6E8EB' 'SemiBold'; $t1.TextWrapping = 'Wrap'; [void]$dh.Children.Add($t1)
+    $src = if ($S.Kind -eq 'imp') { (T 'gs_src_imp') -f $S.FileName } elseif ($S.Src) { (T 'gs_src') -f $S.Src } else { T 'gs_src_none' }
+    $t2 = New-HwdText ("{0} · {1}" -f (& $dur $S.Min), $src) 12.5 '#8A919C'; $t2.TextTrimming = 'CharacterEllipsis'; [void]$dh.Children.Add($t2)
+    $hd = New-Object System.Windows.Controls.DockPanel; $hd.LastChildFill = $true
+    if ($S.Kind -eq 'imp') {
+        $rb = New-DpcBtn (T 'gs_rm') $false { Remove-GsImported $script:GsState }
+        $rb.VerticalAlignment = 'Top'; $rb.Margin = '12,0,0,0'; $rb.ToolTip = T 'gs_rm_tip'
+        [System.Windows.Controls.DockPanel]::SetDock($rb, 'Right'); [void]$hd.Children.Add($rb)
+    }
+    [void]$hd.Children.Add($dh)
+    [void]$p.Children.Add($hd)
+
+    if ($S.Fps) {
+        $tg = New-Object System.Windows.Controls.Grid; & $cols $tg @('*', '12', '*', '12', '*', '12', '*'); $tg.Margin = '0,0,0,14'
+        $r1 = $S.Low1 / $S.Fps; $r01 = $S.Low01 / $S.Fps
+        $tiles = @(@((T 'gs_t_avg'), ('{0:N1}' -f $S.Fps), ((T 'gs_t_med') -f $S.Med), $false),
+                   @((T 'gs_t_low1'), ('{0:N1}' -f $S.Low1), ((T 'gs_t_ofavg') -f [math]::Round(100 * $r1)), ($r1 -lt 0.4)),
+                   @((T 'gs_t_low01'), ('{0:N1}' -f $S.Low01), ((T 'gs_t_ofavg') -f [math]::Round(100 * $r01)), $false),
+                   @((T 'gs_t_stut'), ('{0:N1}' -f $S.StPerMin), ((T 'gs_t_stut_d') -f ('{0:N0}' -f $S.Thr)), ($S.StPerMin -ge 10)))
+        $i = 0
+        foreach ($tl in $tiles) {
+            $c = New-DpcCard; $c.Padding = '16,12'; $sp = New-Object System.Windows.Controls.StackPanel
+            [void]$sp.Children.Add((New-HwdText $tl[0] 12 '#8A919C'))
+            [void]$sp.Children.Add((New-HwdText $tl[1] 24 $(if ($tl[3]) { '#F2C46D' } else { '#E6E8EB' }) 'SemiBold'))
+            $d = New-HwdText $tl[2] 11.5 '#6B7280'; $d.TextTrimming = 'CharacterEllipsis'; [void]$sp.Children.Add($d)
+            $c.Child = $sp; & $put $tg $c ($i * 2); $i++
+        }
+        [void]$p.Children.Add($tg)
+
+        $tl2 = $null; try { $tl2 = Get-MrCleanGameTimeline $S } catch {}
+        if ($tl2 -and $tl2.Fps.Count -gt 1) {
+            $cc = New-DpcCard; $cc.Padding = '18,14,18,12'; $cc.Margin = '0,0,0,14'; $csp = New-Object System.Windows.Controls.StackPanel
+            $cht = New-Object System.Windows.Controls.DockPanel; $cht.Margin = '0,0,0,8'
+            $lg = New-Object System.Windows.Controls.StackPanel; $lg.Orientation = 'Horizontal'; [System.Windows.Controls.DockPanel]::SetDock($lg, 'Right')
+            foreach ($l in @(@('#4C8DFF', (T 'gs_lg_avg')), @('#2E4B7F', (T 'gs_lg_min')), @('#F29B5C', (T 'gs_lg_stut')))) {
+                $r = New-Object System.Windows.Shapes.Rectangle; $r.Width = 10; $r.Height = 3; $r.Fill = $bc.ConvertFromString($l[0]); $r.Margin = '12,0,5,0'; $r.VerticalAlignment = 'Center'; [void]$lg.Children.Add($r); [void]$lg.Children.Add((New-HwdText $l[1] 11.5 '#8A919C'))
+            }
+            [void]$cht.Children.Add($lg); [void]$cht.Children.Add((New-HwdText (T 'gs_chart') 14 '#E6E8EB' 'SemiBold')); [void]$csp.Children.Add($cht)
+            $cg = New-Object System.Windows.Controls.Grid; & $cols $cg @('40', '*')
+            $ax = New-Object System.Windows.Controls.Canvas; $ax.Height = 150; & $put $cg $ax 0
+            $cv = New-Object System.Windows.Controls.Canvas; $cv.Height = 150; $cv.ClipToBounds = $true; $cv.Tag = @{ Fps = $tl2.Fps; Stut = $tl2.Stut; Axis = $ax }
+            $cv.Add_SizeChanged({ Update-GsChart $this })
+            & $put $cg $cv 1; [void]$csp.Children.Add($cg)
+            $xl = New-Object System.Windows.Controls.Grid; & $cols $xl @('40', '*', '*'); $xl.Margin = '0,4,0,0'
+            & $put $xl (New-HwdText $S.Time.ToString('HH:mm') 10.5 '#6B7280') 1
+            $xe = New-HwdText $S.Time.AddMinutes($S.Min).ToString('HH:mm') 10.5 '#6B7280'; $xe.HorizontalAlignment = 'Right'; & $put $xl $xe 2
+            [void]$csp.Children.Add($xl)
+            $cc.Child = $csp; [void]$p.Children.Add($cc)
+        }
+    } else {
+        $why = if ($S.NoWhy -match 'RTSS kare vermedi') { T 'gs_nf_rtss' } elseif ($S.NoWhy -match 'hile') { T 'gs_nf_ac' } else { T 'gs_nf_pm' }
+        $a = New-HwdAlert 'info' (T 'gs_nf_t') $why; $a.Margin = '0,0,0,14'; [void]$p.Children.Add($a)
+    }
+
+    # Donanim (yalniz kaydedici oturumu ya da darbogaz bilgisi olan CSV)
+    $kv = @()
+    if ($S.BnGpu) { $kv += , @((T 'gs_k_bn'), ((T 'gs_k_bn_v') -f $S.BnGpu, $S.BnCpu)) }
+    if ($S.CpuMhz) { $kv += , @((T 'gs_k_cpu'), (((T 'gs_k_cpu_v') -f $S.CpuMhz, $S.CpuU) + $(if ($S.CpuT) { ' · ' + ((T 'gs_k_cpu_t') -f $S.CpuT, $S.CpuTMax) } else { '' }))) }
+    if ($S.GpuMhz) { $kv += , @((T 'gs_k_gpu'), ((T 'gs_k_gpu_v') -f $S.GpuMhz, $S.GpuU, $S.GpuT, $S.GpuW)) }
+    if ($kv.Count) {
+        $kc = New-DpcCard; $kc.Padding = '18,14'; $kc.Margin = '0,0,0,14'; $ksp = New-Object System.Windows.Controls.StackPanel
+        [void]$ksp.Children.Add((New-HwdText (T 'gs_hw') 14 '#E6E8EB' 'SemiBold'))
+        foreach ($r in $kv) { $g = New-Object System.Windows.Controls.Grid; & $cols $g @('120', '*'); $g.Margin = '0,8,0,0'; & $put $g (New-HwdText $r[0] 13 '#8A919C') 0; $v = New-HwdText $r[1] 13; $v.TextWrapping = 'Wrap'; & $put $g $v 1; [void]$ksp.Children.Add($g) }
+        $kc.Child = $ksp; [void]$p.Children.Add($kc)
+    }
+
+    # Onceki ayni oyun oturumundan bu yana degisen ayarlar
+    $prev = $State.All | Where-Object { $_.Game -eq $S.Game -and $_.Time -lt $S.Time } | Sort-Object Time -Descending | Select-Object -First 1
+    $yc = New-DpcCard; $yc.Padding = '18,14'; $yc.Margin = '0,0,0,14'; $ysp = New-Object System.Windows.Controls.StackPanel
+    $yh = New-Object System.Windows.Controls.DockPanel
+    if ($prev) { $pr = New-HwdText ((T 'gs_ch_prev') -f $S.Game, $prev.Time.ToString('d MMM HH:mm', $ci)) 12 '#6B7280'; [System.Windows.Controls.DockPanel]::SetDock($pr, 'Right'); $pr.VerticalAlignment = 'Center'; [void]$yh.Children.Add($pr) }
+    [void]$yh.Children.Add((New-HwdText (T 'gs_ch_t') 14 '#E6E8EB' 'SemiBold')); [void]$ysp.Children.Add($yh)
+    if (-not $prev) { $x = New-HwdText (T 'gs_ch_noprev') 13 '#8A919C'; $x.Margin = '0,8,0,0'; [void]$ysp.Children.Add($x) }
+    else {
+        $ch = @(); try { $ch = @(Get-MrCleanTweakChangesBetween $prev.Time.AddMinutes($prev.Min) $S.Time) } catch {}
+        if (-not $ch.Count) { $x = New-HwdText (T 'gs_ch_none') 13 '#8A919C'; $x.Margin = '0,8,0,0'; $x.TextWrapping = 'Wrap'; [void]$ysp.Children.Add($x) }
+        foreach ($c in $ch) {
+            $g = New-Object System.Windows.Controls.Grid; & $cols $g @('22', '*', 'Auto'); $g.Margin = '0,8,0,0'
+            $sym = switch ($c.Op) { '+' { '+' } '-' { [string][char]0x2212 } default { [string][char]0x00B1 } }
+            & $put $g (New-HwdText $sym 14 $(switch ($c.Op) { '+' { '#7BD88F' } '-' { '#F29B5C' } default { '#8A919C' } }) 'Bold') 0
+            $nm = New-HwdText $(if ($c.Op -eq 'both') { (T 'gs_ch_both') -f $c.Name } else { $c.Name }) 13; $nm.TextWrapping = 'Wrap'; & $put $g $nm 1
+            & $put $g (New-HwdText $c.T.ToString('d MMM HH:mm', $ci) 12 '#6B7280') 2; [void]$ysp.Children.Add($g)
+        }
+        if ($prev.Fps -and $S.Fps) {
+            $df = New-HwdText ((T 'gs_ch_diff') -f ('{0:+0.0;-0.0;0.0}' -f ($S.Fps - $prev.Fps)), ('{0:+0.0;-0.0;0.0}' -f ($S.Low1 - $prev.Low1))) 12 '#6B7280'
+            $df.TextWrapping = 'Wrap'; $df.Margin = '0,10,0,0'; [void]$ysp.Children.Add($df)
+        }
+    }
+    $yc.Child = $ysp; [void]$p.Children.Add($yc)
+
+    # En uzun takilmalar
+    $spk = @($S.Spikes | Select-Object -First 5)
+    if ($spk.Count) {
+        $hasSens = [bool]($spk | Where-Object { $_.Cpu })
+        $tc = New-DpcCard; $tc.Padding = '18,14,18,8'; $tsp = New-Object System.Windows.Controls.StackPanel
+        $th = New-Object System.Windows.Controls.DockPanel; $th.Margin = '0,0,0,8'
+        $tr2 = New-HwdText ((T 'gs_sp_sub') -f $spk.Count, @($S.Spikes).Count) 12 '#6B7280'; [System.Windows.Controls.DockPanel]::SetDock($tr2, 'Right'); [void]$th.Children.Add($tr2)
+        [void]$th.Children.Add((New-HwdText (T 'gs_sp_t') 14 '#E6E8EB' 'SemiBold')); [void]$tsp.Children.Add($th)
+        $cw = if ($hasSens) { @('80', '90', '*', '*') } else { @('80', '*') }
+        $hd = New-Object System.Windows.Controls.Grid; & $cols $hd $cw; $j = 0
+        foreach ($h in @((T 'gs_sp_at'), (T 'gs_sp_ms'), (T 'gs_k_cpu'), (T 'gs_k_gpu')) | Select-Object -First $cw.Count) { & $put $hd (New-HwdText $h 12 '#6B7280') $j; $j++ }
+        [void]$tsp.Children.Add($hd)
+        foreach ($m in $spk) {
+            $g = New-Object System.Windows.Controls.Grid; & $cols $g $cw
+            $ln = New-Object System.Windows.Controls.Border; $ln.BorderBrush = $bc.ConvertFromString('#1F232B'); $ln.BorderThickness = '0,1,0,0'; $ln.Padding = '0,7'
+            & $put $g (New-HwdText $m.At 13 '#A9AFB8') 0
+            & $put $g (New-HwdText ('{0:N1} ms' -f $m.Ms) 13 '#F29B5C' 'SemiBold') 1
+            if ($hasSens) { & $put $g (New-HwdText ((T 'gs_sp_v') -f @($m.Cpu)) 12.5) 2; & $put $g (New-HwdText ((T 'gs_sp_v') -f @($m.Gpu)) 12.5) 3 }
+            $ln.Child = $g; [void]$tsp.Children.Add($ln)
+        }
+        $tc.Child = $tsp; [void]$p.Children.Add($tc)
+    }
+}
+
+function Get-MrCleanUiCulture {
+    $n = switch ("$($global:CurrentLang)") { 'en' { 'en-GB' } 'fr' { 'fr-FR' } default { 'tr-TR' } }
+    return [Globalization.CultureInfo]::GetCultureInfo($n)
+}
+function Get-MrCleanGameTitle([string]$Game) {
+    $t = @{ cs2 = 'Counter-Strike 2'; bf6 = 'Battlefield 6'; bf1 = 'Battlefield 1'; bf2042 = 'Battlefield 2042'; valorant = 'Valorant'; fortniteclient = 'Fortnite' }
+    $k = "$Game".ToLowerInvariant()
+    if ($t.ContainsKey($k)) { return $t[$k] }
+    return $Game
+}
+
+# Grafik: kanvas boyutu degisince yeniden cizilir. Saniyelik deger 300 dilime indirilir (dilim ortalamasi + en dusugu).
+function Update-GsChart($Cv) {
+    $d = $Cv.Tag; if (-not $d) { return }
+    $W = [double]$Cv.ActualWidth; $H = [double]$Cv.ActualHeight
+    if ($W -lt 20) { return }
+    $bc = New-Object System.Windows.Media.BrushConverter
+    $Cv.Children.Clear(); $d.Axis.Children.Clear()
+    $fps = $d.Fps; $stk = $d.Stut; $n = $fps.Count
+    $bk = [math]::Max(1, [math]::Ceiling($n / 300))
+    $avg = New-Object System.Collections.Generic.List[double]; $mn = New-Object System.Collections.Generic.List[double]; $sb = New-Object System.Collections.Generic.List[int]
+    for ($j = 0; $j -lt $n; $j += $bk) {
+        $e = [math]::Min($n, $j + $bk); $s = 0.0; $lo = [double]::MaxValue; $st = 0
+        for ($q = $j; $q -lt $e; $q++) { $s += $fps[$q]; if ($fps[$q] -lt $lo) { $lo = $fps[$q] }; if ($q -lt $stk.Count) { $st += $stk[$q] } }
+        $avg.Add($s / ($e - $j)); $mn.Add($lo); $sb.Add($st)
+    }
+    $mx = 0.0; foreach ($v in $avg) { if ($v -gt $mx) { $mx = $v } }
+    $top = [math]::Max(100, [math]::Ceiling($mx / 100) * 100)
+    foreach ($v in 0, ($top / 2), $top) {
+        $y = $H - $H * $v / $top
+        $gl = New-Object System.Windows.Shapes.Line; $gl.X1 = 0; $gl.X2 = $W; $gl.Y1 = $y; $gl.Y2 = $y; $gl.Stroke = $bc.ConvertFromString('#20252E'); $gl.StrokeThickness = 1; [void]$Cv.Children.Add($gl)
+        $l = New-HwdText ('{0:N0}' -f $v) 10.5 '#6B7280'; [System.Windows.Controls.Canvas]::SetTop($l, $y - 7); [void]$d.Axis.Children.Add($l)
+    }
+    $m = $avg.Count
+    $pmin = New-Object System.Windows.Shapes.Polyline; $pmin.Stroke = $bc.ConvertFromString('#2E4B7F'); $pmin.StrokeThickness = 1.2
+    $pavg = New-Object System.Windows.Shapes.Polyline; $pavg.Stroke = $bc.ConvertFromString('#4C8DFF'); $pavg.StrokeThickness = 1.6
+    for ($j = 0; $j -lt $m; $j++) {
+        $x = $W * $j / [math]::Max(1, $m - 1)
+        [void]$pavg.Points.Add((New-Object System.Windows.Point($x, ($H - $H * [math]::Min($top, $avg[$j]) / $top))))
+        [void]$pmin.Points.Add((New-Object System.Windows.Point($x, ($H - $H * [math]::Min($top, $mn[$j]) / $top))))
+        if ($sb[$j] -gt 0) { $tk = New-Object System.Windows.Shapes.Line; $tk.X1 = $x; $tk.X2 = $x; $tk.Y1 = $H - 2; $tk.Y2 = $H - 2 - [math]::Min(14, 3 + 2 * $sb[$j]); $tk.Stroke = $bc.ConvertFromString('#F29B5C'); $tk.StrokeThickness = 1.2; [void]$Cv.Children.Add($tk) }
+    }
+    [void]$Cv.Children.Add($pmin); [void]$Cv.Children.Add($pavg)
+}
+
+# Sol liste + suzme dugmeleri
+function Update-GsList($State) {
+    $W = $State.Win; $bc = New-Object System.Windows.Media.BrushConverter
+    $ci = Get-MrCleanUiCulture
+    $hasAny = $State.All.Count -gt 0
+    $W.FindName('gridGsBody').Visibility = $(if ($hasAny) { 'Visible' } else { 'Collapsed' })
+    $W.FindName('bdGsEmpty').Visibility = $(if ($hasAny) { 'Collapsed' } else { 'Visible' })
+    if (-not $hasAny) { return }
+    $chips = $W.FindName('pnlGsChips'); $chips.Children.Clear()
+    $games = @($State.All | Group-Object Game | Sort-Object Count -Descending)
+    $chipList = New-Object System.Collections.Generic.List[object]
+    $chipList.Add(@('', (T 'gs_all'), $State.All.Count))
+    foreach ($gg in $games) { $chipList.Add(@($gg.Name, $gg.Name, $gg.Count)) }
+    foreach ($c in $chipList) {
+        $on = "$($State.Filter)" -eq $c[0]
+        $b = New-Object System.Windows.Controls.Border; $b.CornerRadius = 13; $b.Padding = '11,3'; $b.Margin = '0,0,6,6'; $b.BorderThickness = 1; $b.Cursor = 'Hand'; $b.Tag = $c[0]
+        $b.Background = $bc.ConvertFromString($(if ($on) { '#1C2433' } else { '#161920' })); $b.BorderBrush = $bc.ConvertFromString($(if ($on) { '#4C8DFF' } else { '#2A2F39' }))
+        $b.Child = New-HwdText "$($c[1])  $($c[2])" 12.5 $(if ($on) { '#FFFFFF' } else { '#A9B0BB' })
+        $b.Add_MouseLeftButtonUp({ $script:GsState.Filter = "$($this.Tag)"; Update-GsList $script:GsState })
+        [void]$chips.Children.Add($b)
+    }
+    $lst = $W.FindName('pnlGsList'); $lst.Children.Clear()
+    $col = @{ cs2 = '#E0A23B'; bf6 = '#4C8DFF'; bf1 = '#9C7BEA' }
+    foreach ($it0 in @($State.All | Where-Object { -not $State.Filter -or $_.Game -eq $State.Filter })) {
+        $on = $State.Sel -and $it0.Id -eq $State.Sel.Id
+        $it = New-Object System.Windows.Controls.Border; $it.CornerRadius = 8; $it.Padding = '10,8'; $it.Margin = '0,0,0,2'; $it.Cursor = 'Hand'; $it.Tag = $it0.Id
+        $it.Background = $bc.ConvertFromString($(if ($on) { '#1C2433' } else { '#0015181E' }))
+        $g = New-Object System.Windows.Controls.Grid
+        foreach ($w in 'Auto', '*', 'Auto') { $cd = New-Object System.Windows.Controls.ColumnDefinition; $cd.Width = (New-Object System.Windows.GridLengthConverter).ConvertFromString($w); [void]$g.ColumnDefinitions.Add($cd) }
+        $tag = New-Object System.Windows.Controls.Border; $tag.MinWidth = 36; $tag.CornerRadius = 4; $tag.Padding = '4,2'; $tag.VerticalAlignment = 'Center'; $tag.Background = $bc.ConvertFromString('#20252E')
+        $tt = New-HwdText $it0.Game 11.5 $(if ($col.ContainsKey($it0.Game)) { $col[$it0.Game] } else { '#A9B0BB' }) 'SemiBold'; $tt.HorizontalAlignment = 'Center'; $tag.Child = $tt; [void]$g.Children.Add($tag)
+        $mid = New-Object System.Windows.Controls.StackPanel; $mid.Margin = '10,0,8,0'; [System.Windows.Controls.Grid]::SetColumn($mid, 1)
+        [void]$mid.Children.Add((New-HwdText $it0.Time.ToString('d MMM yyyy, HH:mm', $ci) 13 '#E6E8EB' $(if ($on) { 'SemiBold' } else { 'Normal' })))
+        $sub = if ($it0.Min -ge 60) { (T 'gs_dur_h') -f [math]::Floor($it0.Min / 60), [math]::Round($it0.Min % 60) } else { (T 'gs_dur_m0') -f [math]::Round($it0.Min) }
+        if ($it0.Kind -eq 'imp') { $sub += ' · CSV' }
+        [void]$mid.Children.Add((New-HwdText $sub 11.5 '#6B7280')); [void]$g.Children.Add($mid)
+        $rt = New-Object System.Windows.Controls.StackPanel; $rt.VerticalAlignment = 'Center'; [System.Windows.Controls.Grid]::SetColumn($rt, 2)
+        if ($it0.Fps) {
+            $a = New-HwdText ('{0:N0} FPS' -f $it0.Fps) 13 '#E6E8EB' 'SemiBold'; $a.HorizontalAlignment = 'Right'; [void]$rt.Children.Add($a)
+            $b2 = New-HwdText ((T 'gs_li_low') -f ('{0:N0}' -f $it0.Low1)) 11.5 '#8A919C'; $b2.HorizontalAlignment = 'Right'; [void]$rt.Children.Add($b2)
+        } else { $a = New-HwdText (T 'gs_li_sens') 11.5 '#6B7280'; $a.HorizontalAlignment = 'Right'; [void]$rt.Children.Add($a) }
+        [void]$g.Children.Add($rt)
+        $it.Child = $g
+        $it.Add_MouseLeftButtonUp({ $s = $script:GsState; $s.Sel = $s.All | Where-Object { $_.Id -eq "$($this.Tag)" } | Select-Object -First 1; Update-GsList $s; Update-GsDetail $s })
+        [void]$lst.Children.Add($it)
+    }
+}
+
+# §192: listede zaten olan oturum icin bilgi iletisi + o oturumu sec
+function Show-GsDuplicate($State, $Dup, [string]$FileName) {
+    $dsrc = if ($Dup.Kind -eq 'imp') { (T 'gs_src_imp') -f $Dup.FileName } else { T 'gs_dup_rec' }
+    [void](Show-MrCleanMessage -Text ("{0}`n`n{1} · {2} ({3})" -f ((T 'gs_imp_dup') -f $FileName), (Get-MrCleanGameTitle $Dup.Game), $Dup.Time.ToString('d MMMM yyyy, HH:mm', (Get-MrCleanUiCulture)), $dsrc) -Title (T 'gs_title') -Icon Info -Owner $State.Win)
+    $State.Sel = $Dup; $State.Filter = ''; Update-GsList $State; Update-GsDetail $State
+}
+
+function Import-GsCsv($State) {
+    $dlg = New-Object Microsoft.Win32.OpenFileDialog
+    $dlg.Filter = (T 'gs_imp_filter') + ' (*.csv)|*.csv'
+    if (-not $dlg.ShowDialog()) { return }
+    $path = $dlg.FileName
+    # §192: kaydedicinin kendi ham CSV'si (ad = oturum kimligi) okunmadan taninir; 900 MB'lik dosyayi bosuna okumaz
+    $base = [IO.Path]::GetFileNameWithoutExtension($path)
+    $recDup = $State.All | Where-Object { $_.Kind -eq 'rec' -and $_.Id -eq $base } | Select-Object -First 1
+    if ($recDup) { WpfLog "[Oyun Oturumlari] ice aktarilmadi, kaydedicinin kendi kaydi: $path"; Show-GsDuplicate $State $recDup ([IO.Path]::GetFileName($path)); return }
+    if (-not (Initialize-MrCleanFrameCsvType)) { [void](Show-MrCleanMessage -Text (T 'gs_imp_fail_compile') -Title (T 'gs_title') -Icon Warning); return }
+    $W = $State.Win; $btn = $W.FindName('btnGsImport'); $btn.IsEnabled = $false
+    $txt = $W.FindName('txtGsBusy'); $txt.Visibility = 'Visible'; $txt.Text = (T 'gs_imp_busy') -f 0
+    WpfLog "[Oyun Oturumlari] ice aktariliyor: $path"
+    [MrCleanFrameCsv]::Start($path)
+    $State.ImpPath = $path
+    $t = New-Object System.Windows.Threading.DispatcherTimer; $t.Interval = [TimeSpan]::FromMilliseconds(300)
+    $t.Add_Tick({
+        $s = $script:GsState; if (-not $s) { $this.Stop(); return }
+        $w = $s.Win
+        if ([MrCleanFrameCsv]::Busy) { $w.FindName('txtGsBusy').Text = (T 'gs_imp_busy') -f [MrCleanFrameCsv]::Progress; return }
+        $this.Stop(); $w.FindName('txtGsBusy').Visibility = 'Collapsed'; $w.FindName('btnGsImport').IsEnabled = $true
+        Complete-GsImport $s
+    })
+    $State.ImpTimer = $t; $t.Start()
+}
+
+function Complete-GsImport($State) {
+    $r = [MrCleanFrameCsv]::Last; $path = $State.ImpPath
+    if (-not $r -or $r.Error) {
+        $why = switch ("$($r.Error)") { 'nocol' { T 'gs_imp_nocol' } 'few' { T 'gs_imp_few' } 'empty' { T 'gs_imp_nocol' } default { "$($r.Error)" } }
+        WpfLog "[Oyun Oturumlari] ice aktarilamadi: $path ($($r.Error))"
+        [void](Show-MrCleanMessage -Text ((T 'gs_imp_fail') -f [IO.Path]::GetFileName($path), $why) -Title (T 'gs_title') -Icon Warning); return
+    }
+    $fi = Get-Item -LiteralPath $path
+    $start = $fi.LastWriteTime.AddSeconds(-$r.DurSec)
+    $game = ([IO.Path]::GetFileNameWithoutExtension("$($r.App)")).ToLowerInvariant() -replace '-win64-shipping$', '' -replace '_x64$', ''; if (-not $game) { $game = 'csv' }
+    $min = $r.DurSec / 60.0
+    # §192: ayni oturum zaten listede mi (kaydedicinin kendi ham CSV'si ya da ayni dosyanin ikinci kez ice aktarilmasi)
+    $dup = $State.All | Where-Object { $_.Game -eq $game -and [math]::Abs(($_.Time - $start).TotalMinutes) -le 3 -and [math]::Abs($_.Min - $min) -le [math]::Max(2, 0.05 * $min) } | Select-Object -First 1
+    if ($dup) {
+        WpfLog "[Oyun Oturumlari] ice aktarilmadi, zaten listede: $($fi.Name) = $($dup.Id)"
+        Show-GsDuplicate $State $dup $fi.Name; return
+    }
+    $spk = @(); for ($i = 0; $i -lt $r.SpikeAt.Count; $i++) { $spk += [ordered]@{ At = $start.AddSeconds($r.SpikeAt[$i]).ToString('HH:mm:ss'); Ms = [math]::Round($r.SpikeMs[$i], 1) } }
+    $o = [ordered]@{ Game = $game; Time = $start.ToString('yyyy-MM-dd HH:mm:ss'); Min = [math]::Round($min, 2); FileName = $fi.Name; Src = 'CSV'
+        Fps = [math]::Round(1000 / $r.AvgMs, 1); Low1 = [math]::Round(1000 / $r.Low1Ms, 1); Low01 = [math]::Round(1000 / $r.Low01Ms, 1); Med = [math]::Round($r.Med, 2)
+        Thr = [math]::Round($r.Thr, 1); StPerMin = [math]::Round($r.Stut / [math]::Max($min, 0.01), 2); Frames = $r.N; Long = $r.Long
+        BnGpu = $(if ($r.Known -gt 0) { [math]::Round(100 * $r.GpuB / $r.Known) } else { '' }); BnCpu = $(if ($r.Known -gt 0) { [math]::Round(100 * $r.CpuB / $r.Known) } else { '' })
+        Spikes = $spk; SecFps = @($r.SecFps | ForEach-Object { [math]::Round($_, 1) }); SecStut = @($r.SecStut) }
+    $dir = Get-MrCleanGameImpDir
+    try {
+        if (-not (Test-Path $dir)) { [void](New-Item -ItemType Directory -Path $dir -Force) }
+        $fn = Join-Path $dir ("{0}_{1}.json" -f ($game -replace '[^\w-]', '_'), $start.ToString('yyyyMMdd_HHmmss'))
+        [IO.File]::WriteAllText($fn, ($o | ConvertTo-Json -Depth 4 -Compress), (New-Object Text.UTF8Encoding($false)))
+        WpfLog ("[Oyun Oturumlari] ice aktarildi: {0} ({1:N0} kare, ort {2} FPS, %1 low {3})" -f $fi.Name, $r.N, $o.Fps, $o.Low1)
+    } catch { [void](Show-MrCleanMessage -Text ((T 'gs_imp_fail') -f $fi.Name, $_.Exception.Message) -Title (T 'gs_title') -Icon Warning); return }
+    $State.All = @(Get-MrCleanGameSessions)
+    $State.Sel = $State.All | Where-Object { $_.Path -eq $fn } | Select-Object -First 1
+    $State.Filter = ''
+    Update-GsList $State; Update-GsDetail $State
+}
+
+function Remove-GsImported($State) {
+    $S = $State.Sel; if (-not $S -or $S.Kind -ne 'imp' -or -not $S.Path) { return }
+    $q = "{0}`n`n{1} · {2}`n`n{3}" -f (T 'gs_rm_q'), (Get-MrCleanGameTitle $S.Game), $S.Time.ToString('d MMMM yyyy, HH:mm', (Get-MrCleanUiCulture)), ((T 'gs_rm_note') -f $S.FileName)
+    if ((Show-MrCleanMessage -Text $q -Title (T 'gs_title') -Buttons YesNo -Icon Question -Danger -Owner $State.Win) -ne 'Yes') { return }
+    try { Remove-Item -LiteralPath $S.Path -Force -ErrorAction Stop; WpfLog "[Oyun Oturumlari] ice aktarilan oturum kaldirildi: $($S.Path)" }
+    catch { [void](Show-MrCleanMessage -Text ((T 'gs_rm_fail') -f $_.Exception.Message) -Title (T 'gs_title') -Icon Warning -Owner $State.Win); return }
+    $State.All = @(Get-MrCleanGameSessions)
+    $State.Sel = $State.All | Where-Object { -not $State.Filter -or $_.Game -eq $State.Filter } | Select-Object -First 1
+    if (-not $State.Sel) { $State.Filter = ''; $State.Sel = $State.All | Select-Object -First 1 }
+    Update-GsList $State; Update-GsDetail $State
+}
+
+function Show-GameSessions {
+    $xamlGs = @"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@gs_title@@" Height="880" Width="1180" MinWidth="960" MinHeight="560"
+        Background="#0F1115" Foreground="#E6E8EB" FontFamily="{DynamicResource UiFont}" FontSize="14" WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow" ResizeMode="CanResize">
+    <Window.Resources>
+$($global:SubTheme)
+    </Window.Resources>
+    <Grid Margin="24,18,24,16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="@@gs_title@@" Style="{StaticResource SwTitle}"/>
+                <TextBlock Text="@@gs_sub@@" Foreground="#8A919C" FontSize="13" Margin="0,4,16,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="txtGsBusy" Foreground="#8A919C" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed"/>
+                <Button x:Name="btnGsImport" Content="@@gs_import@@" Style="{StaticResource SwBtn}" Height="34" Padding="14,0"/>
+                <Button x:Name="btnGsFolder" Content="@@gs_folder@@" Style="{StaticResource SwBtn}" Height="34" Padding="14,0" Margin="8,0,0,0"/>
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="gridGsBody" Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="360"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Background="#15181E" BorderBrush="#232831" BorderThickness="1" CornerRadius="10" Padding="10">
+                <DockPanel>
+                    <WrapPanel x:Name="pnlGsChips" DockPanel.Dock="Top" Margin="6,4,0,6"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="pnlGsList"/></ScrollViewer>
+                </DockPanel>
+            </Border>
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="pnlGsDetail" Margin="0,0,6,0"/></ScrollViewer>
+        </Grid>
+        <Border x:Name="bdGsEmpty" Grid.Row="1" VerticalAlignment="Top" Background="#15181E" BorderBrush="#232831" BorderThickness="1" CornerRadius="10" Padding="26,24" Visibility="Collapsed">
+            <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+                <Border Width="44" Height="44" CornerRadius="10" Background="#1C2433" HorizontalAlignment="Left"><TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="22" Foreground="#8CB4FF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <TextBlock Text="@@gs_empty_t@@" FontSize="17" FontWeight="SemiBold" Foreground="#E6E8EB" Margin="0,14,0,0"/>
+                <TextBlock Text="@@gs_empty_d@@" FontSize="13" Foreground="#A9AFB8" TextWrapping="Wrap" Margin="0,6,0,18"/>
+                <Button x:Name="btnGsImport2" Content="@@gs_import@@" Style="{StaticResource SwBtnPrimary}" Height="34" Padding="16,0" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+        <Button x:Name="btnGsClose" Grid.Row="2" Content="@@m_close@@" Style="{StaticResource SwBtn}" Height="34" MinWidth="100" HorizontalAlignment="Right" Margin="0,12,0,0"/>
+    </Grid>
+</Window>
+"@
+    try {
+        $reader = New-Object System.Xml.XmlNodeReader ([xml](Localize-Xaml $xamlGs))
+        $w = [Windows.Markup.XamlReader]::Load($reader)
+        $w.Owner = $Win
+        Initialize-SubWindow $w
+        $all = @(Get-MrCleanGameSessions)
+        $script:GsState = @{ Win = $w; All = $all; Sel = $(if ($all.Count) { $all[0] } else { $null }); Filter = ''; ImpPath = ''; ImpTimer = $null }
+        Update-GsList $script:GsState; Update-GsDetail $script:GsState
+        WpfLog "[Oyun Oturumlari] $($all.Count) oturum"
+        $w.FindName('btnGsImport').Add_Click({ Import-GsCsv $script:GsState })
+        $w.FindName('btnGsImport2').Add_Click({ Import-GsCsv $script:GsState })
+        $w.FindName('btnGsFolder').Add_Click({
+            $d = Get-MrCleanGameRecDir; if (-not (Test-Path $d)) { $d = Get-MrCleanGameImpDir }
+            if (-not (Test-Path $d)) { [void](New-Item -ItemType Directory -Path $d -Force) }
+            Start-Process explorer.exe -ArgumentList "`"$d`""
+        })
+        $w.FindName('btnGsClose').Add_Click({ $script:GsState.Win.Close() })
+        $w.Add_Closed({ try { if ($script:GsState.ImpTimer) { $script:GsState.ImpTimer.Stop() } } catch {}; $script:GsState = $null })
+        $w.ShowDialog() | Out-Null
+    } catch {
+        [void](Show-MrCleanMessage -Text "Pencere acilamadi: $($_.Exception.Message)" -Title "Hata" -Icon Error)
+    }
+}
+
 # ---- Load-DashboardData ----
 # v1.3.0 (§54): tek palet — normal çubuk vurgu mavisi, eşik aşılınca kırmızı
 function Get-DashBrush([string]$hex) { return (New-Object System.Windows.Media.BrushConverter).ConvertFromString($hex) }
@@ -33863,6 +34460,7 @@ $btnResetNet.Add_Click({
 if ($btnAudioProfile) { $btnAudioProfile.Add_Click({ try { Show-AudioProfileTool } catch { WpfLog "[Otomatik Ses] Hata: $($_.Exception.Message)" } }) }
 if ($btnNetQuality) { $btnNetQuality.Add_Click({ try { Show-NetworkQualityTest } catch { WpfLog "[Ag Testi] Hata: $($_.Exception.Message)" } }) }
 if ($btnDpcLatency) { $btnDpcLatency.Add_Click({ try { Show-DpcLatencyTest } catch { WpfLog "[DPC] Hata: $($_.Exception.Message)" } }) }   # §191
+if ($btnGameSessions) { $btnGameSessions.Add_Click({ try { Show-GameSessions } catch { WpfLog "[Oyun Oturumlari] Hata: $($_.Exception.Message)" } }) }   # §192
 $btnTimerResTest.Add_Click({
     Show-TimerResolutionTest
 })
