@@ -23808,7 +23808,8 @@ function Invoke-MrCleanDiagScan([string]$Type, $Since, [scriptblock]$Progress) {
                 else { $F.Add((New-MrCleanDiagFinding "ok" ((T 'diag_dpc_ok') -f $dl.MaxUs, $dl.MaxDriver) "")) }
             }
         }
-    } catch {}    Do-Events
+    } catch {}
+    Do-Events
 
     # 4) Soruna ozel denetimler
     if ($Type -eq "clip") {
