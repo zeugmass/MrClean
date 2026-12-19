@@ -6,7 +6,9 @@ name: Build & Release (PS1 → EXE)
 #   2. git add + commit + push
 #   3. git tag v1.2.0
 #   4. git push --tags     ← bu workflow'u tetikler
-#   5. ~3 dakika sonra GitHub Releases'ta yeni release ve EXE/PS1/SHA256 hazir
+#   5. ~3 dakika sonra GitHub Releases'ta TASLAK release ve EXE/PS1/SHA256 hazir
+#   6. Gelistirici bilgisayarinda Surum-Imza.ps1: derlemeyi etiketle karsilastirir, imzalar, yayinlar
+#      (gizli anahtar bilerek GitHub'da durmaz; imzasiz surumu program kurmaz)
 #
 # NOT: Tum 'shell: pwsh' (PowerShell 7+) kullanilir cunku UTF-8 default'tur.
 # 'shell: powershell' (5.1) Turkce/Unicode karakterlerle encoding sorunu yasar.
@@ -70,6 +72,18 @@ jobs:
             exit 1
           }
           Write-Host "[OK] Version sync: $tagVersion"
+
+      - name: Verify update signing keys
+        shell: pwsh
+        run: |
+          $ps1Content = Get-Content "$env:GITHUB_WORKSPACE\TemizlikAsistani.ps1" -Raw -Encoding UTF8
+          $m = [regex]::Match($ps1Content, '(?s)\$global:UpdatePublicKeys = @\((.*?)\)')
+          $n = [regex]::Matches($m.Groups[1].Value, "'[0-9a-f]{768}'").Count
+          if ($n -lt 2) {
+            Write-Host "::error::Guncelleme imza anahtarlari eksik ($n / 2). Bu surumu kuranlar bir daha guncelleyemez."
+            exit 1
+          }
+          Write-Host "[OK] $n acik anahtar"
 
       - name: Compile PS1 to EXE
         shell: pwsh
@@ -161,7 +175,7 @@ jobs:
           name: ${{ github.ref_name }}
           body_path: RELEASE_BODY.md
           generate_release_notes: true
-          draft: false
+          draft: true   # Surum-Imza.ps1 imzalayinca yayinlanir
           prerelease: false
           files: |
             TemizlikAsistani.exe

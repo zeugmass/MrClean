@@ -37,8 +37,8 @@ Ayrıca: zamanlanmış kapatma / indirme takibi, profil dışa / içe aktarma, T
 ### Otomatik güncelleme
 Program açılışta arka planda GitHub'daki son sürümü denetler:
 - Yeni sürüm varsa alttaki durum çubuğunda `🔔 Yeni sürüm: vX.Y.Z` yazar; tıklayınca güncelleme penceresi açılır.
-- Elle denetim: **Ayarlar > Şimdi Kontrol Et**.
-- "Güncelle" dosyayı indirir, SHA256 ile doğrular ve programı yeniden başlatır.
+- Elle denetim: sol menüdeki **Program Güncelle** düğmesi.
+- "Güncelle" dosyayı indirir, imzasını ve SHA256 özetini doğrular, programı yeniden başlatır.
 - İstemediğiniz bir sürümü "Bu sürümü atla" ile susturabilirsiniz.
 
 ### SmartScreen / Akıllı Uygulama Denetimi
@@ -58,7 +58,7 @@ git push
 git tag v2.0.1
 git push origin v2.0.1
 ```
-Birkaç dakika sonra Releases'ta yeni sürüm oluşur: `TemizlikAsistani.exe` (PS2EXE), `TemizlikAsistani.ps1`, `SHA256SUMS.txt`, `Baslat.cmd`, `BeniOku.txt`.
+Birkaç dakika sonra Releases'ta **taslak** sürüm oluşur. `Surum-Imza.ps1` derlemeyi etiketteki kaynakla karşılaştırır, imzalar ve yayınlar; imzasız sürümü program kurmaz. Dosyalar: `TemizlikAsistani.exe` (PS2EXE), `TemizlikAsistani.ps1`, `SHA256SUMS.txt`, `Baslat.cmd`, `BeniOku.txt`.
 
 `$global:AppVersion` ile etiket (`v2.0.1`) **aynı olmalı**; değilse iş akışı durur. Tweak tanımlarındaki `Since="X.Y.Z"` değeri, ana ve ara sürümü `AppVersion` ile aynıysa programda "YENİ" rozeti gösterir.
 
@@ -79,14 +79,15 @@ Birkaç dakika sonra Releases'ta yeni sürüm oluşur: `TemizlikAsistani.exe` (P
 - Kod içi gezinme: `KOD_HARITASI.md`.
 
 ### CI (GitHub Actions)
-`.github/workflows/build-release.yml`, `v*` etiketiyle çalışır: sözdizimi denetimi → sürüm / etiket eşleşmesi → PS2EXE derleme → SHA256 → Release.
+`.github/workflows/build-release.yml`, `v*` etiketiyle çalışır: sözdizimi denetimi → sürüm / etiket eşleşmesi → PS2EXE derleme → SHA256 → taslak Release (imza ve yayın: `Surum-Imza.ps1`).
 
 ## Güvenlik
 
 | Katman | Açıklama |
 |---|---|
 | **HTTPS / TLS 1.2+** | GitHub API ve indirmeler TLS üzerinden |
-| **SHA256 doğrulama** | İndirilen dosyanın hash'i `SHA256SUMS.txt` ile eşleşmezse güncelleme iptal |
+| **İmza doğrulama** | `SHA256SUMS.txt`, GitHub'da durmayan bir RSA-3072 anahtarıyla imzalanır (sürüm numarası dahil). İmza yoksa ya da uymazsa güncelleme iptal |
+| **SHA256 doğrulama** | İndirilen dosyanın hash'i imzalı listeyle eşleşmezse, liste ya da satırı yoksa güncelleme iptal |
 | **Boyut denetimi** | Beklenmeyen boyuttaki dosya reddedilir |
 | **Atomik değişim** | Eski dosya yedeğe alınır, yenisi yerleştirilir, program yeniden başlar |
 

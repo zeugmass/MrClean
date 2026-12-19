@@ -44,6 +44,8 @@ SHA256SUMS.txt
 .env.local
 *.env
 secrets.json
+*.anahtar
+imza_acik_anahtarlar.txt
 config.local.*
 
 # Windows sistem dosyaları

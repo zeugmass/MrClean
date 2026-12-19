@@ -54,9 +54,10 @@ DOSYA BOYUTU
 
 ALT MENÜ
   - Güncelle: listeleri yeniler.
+  - Program Güncelle: yeni sürümü denetler ve kurar.
   - Shutdown: zamanlanmış kapatma ve indirme bitince kapatma.
   - Ayarlar: dil, geri yükleme noktası tercihi, profil / ayar dışa ve içe aktarma,
-    program güncellemesi ("Şimdi Kontrol Et").
+    Winapp2.ini güncellemesi.
 
 
 3. GÜVENLİK VE ÇALIŞMA MANTIĞI
