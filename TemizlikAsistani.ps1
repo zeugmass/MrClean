@@ -736,7 +736,8 @@ try {
     $sessionLogStream = New-Object System.IO.StreamWriter($sessionLog, $false, (New-Object System.Text.UTF8Encoding($false)))
     $sessionLogStream.AutoFlush = $true
     $global:SessionLogWriter = [System.IO.TextWriter]::Synchronized($sessionLogStream)
-    $global:SessionLogWriter.WriteLine("=== MrClean oturumu: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | Windows $([Environment]::OSVersion.Version) ===")
+    $_lv = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" -ErrorAction SilentlyContinue   # OSVersion EXE'de 6.2.9200 der (§205)
+    $global:SessionLogWriter.WriteLine("=== MrClean oturumu: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | Windows $($_lv.CurrentMajorVersionNumber).$($_lv.CurrentMinorVersionNumber).$($_lv.CurrentBuildNumber).$($_lv.UBR) ===")
     $global:BootT0 = [Diagnostics.Stopwatch]::StartNew()
 } catch {}
 if (-not $global:BootT0) { $global:BootT0 = [Diagnostics.Stopwatch]::StartNew() }
@@ -816,16 +817,18 @@ $global:DetectedGpuVendors = $null
 # AppVersion: Mevcut programin SemVer numarasi. Her release'de elle artirilir + GitHub'a tag olarak push edilir.
 # GitHub Actions tag'i alir, PS2EXE ile EXE compile eder, Release olusturur, SHA256SUMS yazar.
 # Program acilis kontrolu bu sayiyi GitHub'taki en son release tag'i ile karsilastirir.
-$global:AppVersion = "2.0.10"
+$global:AppVersion = "2.0.11"
 
 # v1.3.0: Windows surum bilgisi — Tweaks sekmesi uyumluluk filtresi (tweak.MinBuild / tweak.MaxBuild) ve
 # ust bilgi bandi icin. 24H2=26100, 25H2=26200, 26H2=26300 (ortak servis dali, eKB ile surum degisir).
-$global:WinBuild = 0; $global:WinUBR = 0; $global:WinDisplayVersion = ""
+# §205: [Environment]::OSVersion KULLANMA — PS2EXE'nin EXE'sinde Windows 10 / 11 bildirimi (manifest) olmadigi icin 6.2.9200 doner.
+$global:WinBuild = 0; $global:WinUBR = 0; $global:WinDisplayVersion = ""; $global:WinVersion = [Environment]::OSVersion.Version
 try {
     $_cv = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" -ErrorAction Stop
     $global:WinBuild          = [int]$_cv.CurrentBuildNumber
     $global:WinUBR            = [int]$_cv.UBR
     $global:WinDisplayVersion = "$($_cv.DisplayVersion)"
+    if ($_cv.CurrentMajorVersionNumber) { $global:WinVersion = [version]"$($_cv.CurrentMajorVersionNumber).$([int]$_cv.CurrentMinorVersionNumber).$($global:WinBuild).0" }
 } catch {}
 
 # AppRepo: GitHub kullanici/repo formatinda. README'de "burayi kendi repo'na gore degistir" talimati.
@@ -19040,7 +19043,7 @@ function Get-AmdChipsetDevices {
 # (or. cihaz AMD Interface kullaniyorken paketteki eski "SMBus" surucusu) ONERILMEZ. Surucusu olmayan / hatali cihaza kurulum onerilir.
 function Get-AmdDriverPlan([string]$ExpandedRoot, $Devices) {
     $ri = [System.Text.RegularExpressions.RegexOptions]'IgnoreCase, CultureInvariant'
-    $osTag = if ([Environment]::OSVersion.Version.Build -ge 22000) { "W11" } else { "WT" }
+    $osTag = if ($global:WinBuild -ge 22000) { "W11" } else { "WT" }
     $infs = @(Get-ChildItem $ExpandedRoot -Recurse -Filter *.inf -ErrorAction SilentlyContinue)
     $chosen = foreach ($g in ($infs | Group-Object { Split-Path $_.DirectoryName -Parent })) {
         $pref = @($g.Group | Where-Object { [regex]::IsMatch((Split-Path $_.DirectoryName -Leaf), "^$osTag", $ri) })
@@ -21143,7 +21146,7 @@ function Parse-Winapp2 {
     $txtWinappStatus.Text = "Winapp2: Ayıklanıyor (Turbo)..."; Do-Events
     
     $localAppsBuffer = @{}; $localBrowserBuffer = @{}; $cacheList = @()
-    $osVer = [System.Environment]::OSVersion.Version
+    $osVer = $global:WinVersion
 
     # --- YARDIMCI FONKSİYON: Orijinal Mantık Birebir Korundu ---
     function Process-AppBlock {
@@ -31058,7 +31061,7 @@ $($global:SubTheme)
 }
 
 # §203: MrCleanWlan.Read cikisini cozer. Donus: @{ Q = kalite % | $null; Rssi; Band = '2.4'|'5'|'6'|''; Ch } ya da $null (okunamadi).
-function ConvertFrom-MrCleanWifiRaw([int[]]$Raw, [int]$Build = [Environment]::OSVersion.Version.Build) {
+function ConvertFrom-MrCleanWifiRaw([int[]]$Raw, [int]$Build = $global:WinBuild) {
     if (-not $Raw -or $Raw.Count -lt 4) { return $null }
     $links = @()
     for ($k = 4; $k + 1 -lt $Raw.Count; $k += 2) {
