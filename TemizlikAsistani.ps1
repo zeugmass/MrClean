@@ -31411,15 +31411,20 @@ $($global:SubTheme)
         $lines += ""; $lines += "Kullanılan veri: ~$mbTot MB"
         $txtNqStatus.Text = ($lines -join "`n")
 
-        # Gecmis (son 6 test) — kararlar TEK olcume degil ortancaya dayanir
-        $hist = @(& $loadHist)
-        $entry = [ordered]@{ T = (Get-Date).ToString("yyyy-MM-dd HH:mm"); Dom = $sy.Dom.Mbps; Intl = $intlMed; Up = $sy.Up.Mbps; Bd = $dDelta; Bu = $uDelta; Idle = $i.Med; Vpn = [bool]$vpn.Count; Colo = $sy.Colo }
+        # Gecmis (baglanti turu basina son 6 test) — kararlar TEK olcume degil ortancaya dayanir.
+        # §204: kablo / Wi-Fi ayri tutulur; turu yazilmamis eski kayitlar sayilmaz. Test sirasinda kart degistiyse tur 'x'.
+        $net = if (-not $act) { 'x' } elseif ($script:NqWifi0 -and $script:NqWifi0.Act -and "$($script:NqWifi0.Act.InterfaceGuid)" -ne "$($act.InterfaceGuid)") { 'x' } elseif ($act.InterfaceType -eq 71) { 'wifi' } else { 'lan' }
+        $all = @(& $loadHist | Where-Object { "$($_.Net)" })
+        $entry = [ordered]@{ T = (Get-Date).ToString("yyyy-MM-dd HH:mm"); Dom = $sy.Dom.Mbps; Intl = $intlMed; Up = $sy.Up.Mbps; Bd = $dDelta; Bu = $uDelta; Idle = $i.Med; Vpn = [bool]$vpn.Count; Colo = $sy.Colo; Net = $net }
         if (-not $vpn.Count) {
-            $hist = @(@($hist) + @([pscustomobject]$entry) | Select-Object -Last 6)
+            $all = @($all) + @([pscustomobject]$entry)
+            $all = @(foreach ($nt in 'lan', 'wifi', 'x') { $all | Where-Object { $_.Net -eq $nt } | Select-Object -Last 6 })
             # v2.0.0 (§113): her kayit ayri ayri JSON'a cevrilip elle diziye birlestirilir (PS 5.1 dizi sarmalayicisi yazilmaz)
-            $histJson = "[" + ((@($hist) | ForEach-Object { ConvertTo-Json -InputObject $_ -Compress }) -join ",") + "]"
+            $histJson = "[" + ((@($all) | ForEach-Object { ConvertTo-Json -InputObject $_ -Compress }) -join ",") + "]"
             try { if (-not (Test-Path $script:NqHistKey)) { New-Item -Path $script:NqHistKey -Force | Out-Null }; Set-ItemProperty -Path $script:NqHistKey -Name "NetTestHistory" -Value $histJson -Type String -Force } catch {}
         }
+        $hist = @($all | Where-Object { $_.Net -eq $net })
+        $netName = switch ($net) { 'lan' { 'kablolu testin' } 'wifi' { 'Wi-Fi testinin' } default { 'testin' } }
         $hn = @($hist).Count
         $hDom = & $med @($hist | ForEach-Object { [double]$_.Dom }); $hUp = & $med @($hist | ForEach-Object { [double]$_.Up }); $hIntl = & $med @($hist | ForEach-Object { [double]$_.Intl })
         $bloatRuns = @($hist | Where-Object { ($null -ne $_.Bd -and $_.Bd -ge 60) -or ($null -ne $_.Bu -and $_.Bu -ge 60) }).Count
@@ -31453,10 +31458,18 @@ $($global:SubTheme)
         # Bufferbloat — gecmise gore
         $mx = [Math]::Max([double]$(if ($null -ne $dDelta) { $dDelta } else { 0 }), [double]$(if ($null -ne $uDelta) { $uDelta } else { 0 }))
         if ($mx -ge 60) {
-            $sure = if ($bloatRuns -ge 2) { "Son $hn testin $bloatRuns tanesinde tekrarlandı — KALICI." } else { "Tek ölçüm: farklı bir saatte 1-2 kez daha test edin; tekrarlanırsa kalıcıdır." }
+            $sure = if ($bloatRuns -ge 2) { "Son $hn $netName $bloatRuns tanesinde tekrarlandı — KALICI." } else { "Tek ölçüm: farklı bir saatte 1-2 kez daha test edin; tekrarlanırsa kalıcıdır." }
             $sqmD = if ($hDom) { [Math]::Round($hDom * 0.85) } else { [Math]::Round($sy.Dom.Mbps * 0.85) }
             $sqmU = if ($hUp) { [Math]::Round($hUp * 0.85) } else { [Math]::Round($sy.Up.Mbps * 0.85) }
-            $adv.Add("🟠 Bufferbloat: hat dolunca ping +$([Math]::Round($mx)) ms artıyor. $sure Oyun + Discord + YouTube/Spotify birlikteyken yaşanan ping sıçramasının nedeni budur ve kaynağı modemin kuyruğudur (PC ayarıyla çözülmez). ÇÖZÜM: modem/router'da SQM / Akıllı QoS (CAKE / fq_codel) açın, hız sınırını ölçülenin ~%85'ine girin → indirme ≈ $sqmD Mbps, yükleme ≈ $sqmU Mbps (son testlerin ortancasına göre). Bu, uygulama önceliği vermeden TÜM uygulamalar için hattı dengeler. Ek: 'Windows Update Arka Plan İndirme Hızını Sınırla' tweak'i; Steam/Battle.net/EA indirme limitini açın.")
+            if ($net -eq 'wifi') {
+                # §204: Wi-Fi hizinin %85'i modeme sinir diye girilirse kablolu hat da o hiza duser
+                $lan = @($all | Where-Object { $_.Net -eq 'lan' }); $lanBad = @($lan | Where-Object { ($null -ne $_.Bd -and $_.Bd -ge 60) -or ($null -ne $_.Bu -and $_.Bu -ge 60) }).Count
+                $why = if ($lan.Count -and -not $lanBad) { "Son $($lan.Count) kablolu testte bu artış yok; neden büyük olasılıkla Wi-Fi bağlantısı, internet hattı değil. Oyunda kablo kullanın." }
+                    elseif ($lanBad) { "Kablolu testlerde de görüldü ($lanBad / $($lan.Count)); modem ayarı için kablolu testin önerisine bakın." }
+                    else { "Wi-Fi'den de modemden de gelebilir; ayırmak için kabloyla bir test yapın." }
+                $adv.Add("🟠 Hat dolunca ping +$([Math]::Round($mx)) ms artıyor (bufferbloat). $sure $why Modeme hız sınırını (SQM) Wi-Fi sonucuna göre girmeyin: kablolu cihazları da yavaşlatır.")
+            }
+            else { $adv.Add("🟠 Bufferbloat: hat dolunca ping +$([Math]::Round($mx)) ms artıyor. $sure Oyun + Discord + YouTube/Spotify birlikteyken yaşanan ping sıçramasının nedeni budur ve kaynağı modemin kuyruğudur (PC ayarıyla çözülmez). ÇÖZÜM: modem/router'da SQM / Akıllı QoS (CAKE / fq_codel) açın, hız sınırını ölçülenin ~%85'ine girin → indirme ≈ $sqmD Mbps, yükleme ≈ $sqmU Mbps (son testlerin ortancasına göre). Bu, uygulama önceliği vermeden TÜM uygulamalar için hattı dengeler. Ek: 'Windows Update Arka Plan İndirme Hızını Sınırla' tweak'i; Steam/Battle.net/EA indirme limitini açın.") }
             if ($null -ne $uDelta -and $null -ne $dDelta -and $uDelta -gt $dDelta + 30) { $adv.Add("   • Yükleme yönü daha kötü: düşük yüklemeli hatlarda (ADSL/VDSL) Discord ekran paylaşımı, bulut yedekleme ve yayın ping'i en çok bozan şeylerdir.") }
         } elseif ($mx -ge 30) {
             $adv.Add("🟡 Hafif bufferbloat (+$([Math]::Round($mx)) ms). Arka planda büyük indirme olmadıkça oyunda hissedilmez.")
@@ -31487,7 +31500,7 @@ $($global:SubTheme)
                 $adv.Add("🎮 WinDivert sürücüsü (GoodbyeDPI / zapret) yüklü: Call of Duty Warzone / BO6-7 (Ricochet) ve PUBG hile koruması bu sürücüyü görünce oyunu AÇTIRMAZ — paket ayarlarından bağımsız, sürücü yüklü olması yeterli (servisi durdurmak da çoğu zaman yetmez, yeniden başlatma gerekir). Discord için sürücüsüz yöntem: ByeDPI (yerel proxy) + discord-drover (sadece Discord'u proxy'den geçirir) — örn. SplitWire-Turkey'in 'ByeDPI DLL (Drover)' modu. MrClean bu araçlara dokunmaz.")
             }
         } catch {}
-        if ($hn -ge 2) { $adv.Add("📊 Son $hn testin ortancası: yurtiçi $([Math]::Round($hDom)) Mbps · yurtdışı $([Math]::Round($hIntl)) Mbps · yükleme $([Math]::Round($hUp)) Mbps. Öneriler tek ölçüme değil bu ortancaya göredir.") }
+        if ($hn -ge 2) { $adv.Add("📊 Son $hn $netName ortancası: yurtiçi $([Math]::Round($hDom)) Mbps · yurtdışı $([Math]::Round($hIntl)) Mbps · yükleme $([Math]::Round($hUp)) Mbps. Öneriler tek ölçüme değil bu ortancaya göredir.") }
         $adv.Add("ℹ️ Hız bazlı elle ayar YAPILMAZ ve bu test hiçbir ayarı değiştirmez: Windows TCP otomatik ayarı 10 Mbps'ten 10 Gbps'e kadar her hıza ve her mesafeye (İstanbul 15 ms, Frankfurt 55 ms) kendiliğinden uyum sağlar. Hat kapasitesinin tamamını oyun + Discord + müzik arasında dengeli kullanmanın doğru yolu uygulama önceliği değil, modemde SQM'dir.")
         $txtNqAdvice.Text = ($adv -join "`n`n")
         } catch {
