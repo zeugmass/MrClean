@@ -547,6 +547,40 @@ public static class MrCleanNvme {
         }
     }
 }
+
+// §203: bagli Wi-Fi kartinin sinyali ve kanali. YALNIZ OKUR; ag adi / BSSID istenmez. current_connection ve BSS listesi konum
+// izni ister (kapaliysa ERROR_ACCESS_DENIED); realtime_connection_quality (19) istemez, eski Windows'ta yoktur -> RSSI + kanal sorgusu.
+public static class MrCleanWlan {
+    [DllImport("wlanapi.dll")] static extern int WlanOpenHandle(int ver, IntPtr res, out int neg, out IntPtr h);
+    [DllImport("wlanapi.dll")] static extern int WlanCloseHandle(IntPtr h, IntPtr res);
+    [DllImport("wlanapi.dll")] static extern void WlanFreeMemory(IntPtr p);
+    [DllImport("wlanapi.dll")] static extern int WlanQueryInterface(IntPtr h, ref Guid g, uint op, IntPtr res, out int size, out IntPtr data, IntPtr type);
+    static byte[] Query(IntPtr h, Guid g, uint op, out int err) {
+        int size; IntPtr p; err = WlanQueryInterface(h, ref g, op, IntPtr.Zero, out size, out p, IntPtr.Zero);
+        if (err != 0 || p == IntPtr.Zero) return null;
+        try { byte[] b = new byte[size]; Marshal.Copy(p, b, 0, size); return b; } finally { WlanFreeMemory(p); }
+    }
+    // Donus: [0] realtime hata kodu, [1] kalite % (-1 yok), [2] kanal sorgusu (0 yok), [3] RSSI (0 yok), sonra baglanti basina { frekans, RSSI }
+    public static int[] Read(Guid g) {
+        int neg, e; IntPtr h; e = WlanOpenHandle(2, IntPtr.Zero, out neg, out h);
+        if (e != 0) return new int[] { e, -1, 0, 0 };
+        try {
+            int rt; byte[] q = Query(h, g, 19, out rt);
+            byte[] c = Query(h, g, 8, out e), s = Query(h, g, 0x10000102, out e);
+            var o = new System.Collections.Generic.List<int>();
+            o.Add(rt); o.Add(-1); o.Add(c != null && c.Length >= 4 ? BitConverter.ToInt32(c, 0) : 0); o.Add(s != null && s.Length >= 4 ? BitConverter.ToInt32(s, 0) : 0);
+            return Parse(q, o);
+        } finally { WlanCloseHandle(h, IntPtr.Zero); }
+    }
+    // WLAN_REALTIME_CONNECTION_QUALITY: 24 bayt baslik (kalite @4, baglanti sayisi @20) + baglanti basina 272 bayt (frekans @4, RSSI @12)
+    public static int[] Parse(byte[] q, System.Collections.Generic.List<int> o) {
+        if (q != null && q.Length >= 24) {
+            o[1] = BitConverter.ToInt32(q, 4); int n = BitConverter.ToInt32(q, 20);
+            for (int i = 0; i < n && i < 8 && 24 + 272 * i + 16 <= q.Length; i++) { o.Add(BitConverter.ToInt32(q, 24 + 272 * i + 4)); o.Add(BitConverter.ToInt32(q, 24 + 272 * i + 12)); }
+        }
+        return o.ToArray();
+    }
+}
 "@
 # Derleyici sadece 1 kez çalışır
 $global:BootAddTypeT0 = [DateTime]::Now   # §182: soguk acilista C# derlemesinin (csc.exe) suresi
@@ -31023,6 +31057,77 @@ $($global:SubTheme)
     }
 }
 
+# §203: MrCleanWlan.Read cikisini cozer. Donus: @{ Q = kalite % | $null; Rssi; Band = '2.4'|'5'|'6'|''; Ch } ya da $null (okunamadi).
+function ConvertFrom-MrCleanWifiRaw([int[]]$Raw, [int]$Build = [Environment]::OSVersion.Version.Build) {
+    if (-not $Raw -or $Raw.Count -lt 4) { return $null }
+    $links = @()
+    for ($k = 4; $k + 1 -lt $Raw.Count; $k += 2) {
+        $f = $Raw[$k]; if ($f -gt 100000) { $f = [int][Math]::Round($f / 1000) }   # belge kHz, alan adi MHz diyor
+        $b = ''; $ch = 0
+        if ($f -ge 2400 -and $f -le 2500) { $b = '2.4'; $ch = if ($f -eq 2484) { 14 } else { [int][Math]::Round(($f - 2407) / 5) } }
+        elseif ($f -ge 5925 -and $f -le 7125) { $b = '6'; $ch = [int][Math]::Round(($f - 5950) / 5) }
+        elseif ($f -ge 4900 -and $f -lt 5925) { $b = '5'; $ch = [int][Math]::Round(($f - 5000) / 5) }
+        $links += [pscustomobject]@{ Band = $b; Ch = $ch; Rssi = $Raw[$k + 1] }
+    }
+    $o = @{ Q = $null; Rssi = $null; Band = ''; Ch = 0; Links = $links.Count }
+    if ($links.Count) { $l0 = @($links | Sort-Object Rssi -Descending)[0]; $o.Band = $l0.Band; $o.Ch = $l0.Ch; $o.Rssi = $l0.Rssi }   # Wi-Fi 7 coklu baglanti: en guclusu
+    else {
+        $o.Rssi = $Raw[3]; $c = $Raw[2]; $o.Ch = $c
+        # Kanal numarasi 6 GHz'de yeniden 1'den baslar; Windows 10'da 6 GHz yoktur. Belirsizse bant yazilmaz.
+        $six = $Build -ge 22000 -and $c % 4 -eq 1
+        if ($c -ge 1 -and $c -le 14 -and -not $six) { $o.Band = '2.4' } elseif ($c -ge 32 -and $c -le 177 -and -not $six) { $o.Band = '5' }
+    }
+    if ($o.Rssi -ge 0 -or $o.Rssi -lt -120) { $o.Rssi = $null }
+    if ($Raw[1] -ge 0 -and $Raw[1] -le 100) { $o.Q = $Raw[1] } elseif ($null -ne $o.Rssi) { $o.Q = [Math]::Max(0, [Math]::Min(100, 2 * ($o.Rssi + 100))) }
+    if ($null -eq $o.Q -and -not $o.Ch) { return $null }
+    return $o
+}
+
+# Bagli fiziksel kart (kablo once) ve Wi-Fi ise sinyal bilgisi
+function Get-MrCleanWifiLink {
+    $o = @{ Act = $null; Wifi = $null }
+    try { $o.Act = Get-MrCleanPhysicalAdapters | Where-Object { "$($_.Status)" -eq "Up" } | Sort-Object { if ($_.InterfaceType -eq 6) { 0 } else { 1 } } | Select-Object -First 1 } catch {}
+    if ($o.Act -and $o.Act.InterfaceType -eq 71) {
+        try {
+            $raw = [MrCleanWlan]::Read([guid]$o.Act.InterfaceGuid); $o.Wifi = ConvertFrom-MrCleanWifiRaw $raw
+            WpfLog "[Ag Testi] Wi-Fi ham: $($raw -join ',')"
+        } catch { WpfLog "[Ag Testi] Wi-Fi bilgisi okunamadi: $($_.Exception.Message)" }
+    }
+    return $o
+}
+
+# Sonuc satiri ve oneriler. $Pre = testten once, $Post = sonra. Donus: @{ Line; Adv = string[] }
+function Get-MrCleanWifiReport($Act, $Pre, $Post, [double]$Jit) {
+    $adv = @(); $line = ''
+    $isWifi = $Act -and $Act.InterfaceType -eq 71; $isLan = $Act -and $Act.InterfaceType -eq 6
+    $q = $null; $n = $Post; if (-not $n) { $n = $Pre }
+    if ($isWifi -and $n) {
+        $q = $n.Q; $p = @()
+        if ($null -ne $q) { $p += "sinyal %$q" + $(if ($null -ne $n.Rssi) { " ($($n.Rssi) dBm)" } else { '' }) }
+        if ($n.Band) { $p += "$($n.Band.Replace('.', ',')) GHz" }
+        if ($n.Ch) { $p += "kanal $($n.Ch)" }
+        $mb = [Math]::Round([double]$Act.ReceiveLinkSpeed / 1e6); if ($mb -gt 0) { $p += "bağlantı $mb Mbps" }
+        if ($p.Count) { $line = "Wi-Fi           : " + ($p -join ' · ') }
+        if ($Pre -and $Post -and $null -ne $Pre.Q -and $null -ne $Post.Q) {
+            if ([Math]::Abs($Post.Q - $Pre.Q) -ge 15) { $line += "`n                  sinyal test sırasında değişti: %$($Pre.Q) → %$($Post.Q)" }
+            $q = [Math]::Min($Pre.Q, $Post.Q)
+        }
+    }
+    if ($Jit -ge 5) {
+        $t = "🟡 Boştayken ping dalgalanıyor ($Jit ms). "
+        $adv += $t + $(if ($isLan) { 'Kabloyla bağlısınız; neden modem, internet hattı ya da hattı o sırada kullanan başka bir cihaz olabilir.' }
+            elseif ($null -ne $q -and $q -lt 50) { 'Wi-Fi sinyaliniz zayıf, neden bu olabilir.' }
+            elseif ($null -ne $q -and $q -ge 70) { 'Wi-Fi sinyaliniz iyi, zayıf sinyal olası değil; kanal kalabalığı, modem ya da internet hattı olabilir.' }
+            else { 'Wi-Fi paraziti, modem ya da internet hattı kaynaklı olabilir.' })
+    }
+    if ($isWifi) {
+        $adv += "📶 Wi-Fi ile bağlısınız. Oyunda en kararlı sonuç kablodur. Kablo yoksa Tweaks > Wi-Fi altındaki '5 GHz tercih' / 'Dolaşımı azalt' (kartınız destekliyorsa) yardımcı olabilir."
+        if ($null -ne $q -and $q -lt 50) { $adv += "   • Sinyal zayıf (%$q). Modeme yaklaşın, modemi yüksek ve açık bir yere koyun ya da aradaki engelleri azaltın." }
+        if ($n -and $n.Band -eq '2.4') { $adv += "   • 2,4 GHz bandındasınız; bu bandı komşu ağlar, Bluetooth ve mikrodalga da kullanır." + $(if ($null -ne $q -and $q -lt 50) { ' 5 GHz daha az kalabalıktır ama duvardan zor geçer: önce modeme yaklaşın.' } else { ' Modeminiz destekliyorsa 5 GHz ağına bağlanıp testi yineleyin.' }) }
+    }
+    return @{ Line = $line; Adv = $adv }
+}
+
 # =========================================================
 # v1.3.0 (6. tur): AG KALITE TESTI — hiz + yuk altinda gecikme (bufferbloat) + hatta gore oneri
 # Hiz BAZLI elle ayar yoktur (Windows TCP otomatik ayari 10 Mbps - 10 Gbps arasini zaten uyarlar). Asil sorunlar:
@@ -31283,8 +31388,12 @@ $($global:SubTheme)
         foreach ($pp in @(@("vie","Viyana"),@("fra","Frankfurt"),@("waw","Varşova"),@("ams","Amsterdam"),@("par","Paris"),@("sto","Stockholm"))) { $k = "valve_$($pp[0])"; if ($R -and $R.Contains($k) -and $null -ne $R[$k].Med -and ($null -eq $valveBest -or $R[$k].Med -lt $valveBest)) { $valveBest = $R[$k].Med; $valveBestName = $pp[1] } }
         $coloTxt = if ($sy.Colo -eq "IST") { "Cloudflare İstanbul" } elseif ($sy.Colo) { "Cloudflare $($sy.Colo) (YURTDIŞI!)" } else { "Cloudflare" }
 
+        $wl = Get-MrCleanWifiLink; $act = $wl.Act
+        $pre = if ($script:NqWifi0 -and $script:NqWifi0.Act -and $act -and "$($script:NqWifi0.Act.InterfaceGuid)" -eq "$($act.InterfaceGuid)") { $script:NqWifi0.Wifi } else { $null }
+        $wr = Get-MrCleanWifiReport $act $pre $wl.Wifi $i.Jit
         $lines = @()
         if ($vpn.Count) { $lines += "🔒 VPN BAĞLI: $($vpn -join ', ') — ölçümler VPN sunucusu üzerinden." }
+        if ($wr.Line) { $lines += $wr.Line }
         $lines += ("Boşta ping      : {0} ms (en düşük {1}, p90 {2}, dalgalanma {3} ms, kayıp %{4}){5}" -f $i.Med, $i.Min, $i.P90, $i.Jit, $idleLoss, $(if (-not $sy.Icmp) { " [TCP]" } else { "" }))
         $lines += ("Yurtiçi indirme : {0} Mbps  ({1})  yük altında ping +{2} ms → {3}" -f $sy.Dom.Mbps, $coloTxt, $(if ($null -ne $dDelta) { [Math]::Round($dDelta) } else { "?" }), $(if ($null -ne $dDelta) { & $grade $dDelta } else { "?" }))
         $lines += ("Yurtdışı indirme: {0} Mbps (sunucuların ortancası)" -f $intlMed)
@@ -31359,10 +31468,7 @@ $($global:SubTheme)
         if ($R -and $R.Contains("valve_dxb") -and $null -ne $R["valve_dxb"].Med -and $null -ne $valveBest -and $R["valve_dxb"].Med -gt $valveBest + 60) { $adv.Add("⚠️ Orta Doğu (Dubai) Türkiye'den daha uzak yönlendiriliyor ($(& $rg 'valve_dxb')). Oyunlarda bölge seçimi varsa Avrupa (Frankfurt / Viyana) seçin; 'en yakın ülke' mantığı burada yanıltıcı.") }
         # Kayip / dalgalanma / Wi-Fi / kablo
         if ($idleLoss -ge 2) { $adv.Add("🔴 Boştayken bile paket kaybı %$idleLoss. Kablo/modem/ISS hattını kontrol edin (modemi yeniden başlatın, kabloyu değiştirin); sürerse ISS arızası.") }
-        if ($i.Jit -ge 5) { $adv.Add("🟡 Boştayken ping dalgalanıyor ($($i.Jit) ms). Genelde Wi-Fi parazitidir ya da modem/ISS kaynaklıdır.") }
-        $act = $null
-        try { $act = Get-MrCleanPhysicalAdapters | Where-Object { "$($_.Status)" -eq "Up" } | Sort-Object { if ($_.InterfaceType -eq 6) { 0 } else { 1 } } | Select-Object -First 1 } catch {}
-        if ($act -and $act.InterfaceType -eq 71) { $adv.Add("📶 Wi-Fi ile bağlısınız. Oyunda en kararlı sonuç kablodur. Kablo yoksa Tweaks > Wi-Fi altındaki '5 GHz tercih' / 'Dolaşımı azalt' (kartınız destekliyorsa) yardımcı olur.") }
+        foreach ($x in $wr.Adv) { $adv.Add($x) }
         try {
             if ($act -and $act.InterfaceType -eq 6) {
                 $link = [double]$act.ReceiveLinkSpeed / 1e6
@@ -31397,6 +31503,7 @@ $($global:SubTheme)
             if ($a -ne 'Yes') { return }
         }
         $btnNqStart.IsEnabled = $false; $txtNqAdvice.Text = ""
+        $script:NqWifi0 = Get-MrCleanWifiLink
         $script:NqSync.Done = $false; $script:NqSync.Err = ""; $script:NqSync.Live = ""; $script:NqSync.Phase = "Başlıyor..."
         $rs = [runspacefactory]::CreateRunspace(); $rs.Open()
         $script:NqPS = [powershell]::Create(); $script:NqPS.Runspace = $rs
