@@ -20,7 +20,14 @@ Ayrıca: zamanlanmış kapatma / indirme takibi, profil dışa / içe aktarma, T
 
 ## Kullanıcılar için
 
-### Kurulum
+### Tek komutla kurulum
+PowerShell'i açın (yönetici gerekmez) ve yapıştırın:
+```powershell
+irm https://raw.githubusercontent.com/zeugmass/MrClean/main/Kur.ps1 | iex
+```
+Betik ([Kur.ps1](Kur.ps1)) son sürümü indirir, MrClean imzasını ve SHA256 özetini doğrular; doğrulanamazsa hiçbir şey kurmaz. Program `%LOCALAPPDATA%\Programs\MrClean` klasörüne kurulur, Masaüstü ve Başlat menüsüne kısayol eklenir. Aynı komut güncellemek için de kullanılabilir. Komutu çalıştırmadan önce betiği okumak isterseniz bağlantıyı tarayıcıda açın.
+
+### Elle kurulum
 1. [Releases](https://github.com/zeugmass/MrClean/releases) sayfasından en son sürümün dosyalarını indirin:
    - `TemizlikAsistani.exe`: tek dosya program (önerilen)
    - `TemizlikAsistani.ps1`: kaynak kod (EXE yerine doğrudan çalıştırmak için)
@@ -100,6 +107,7 @@ MrClean/
 ├── TemizlikAsistani.ps1      # Ana program (tek dosya)
 ├── Baslat.cmd                # Yönetici izniyle başlatıcı
 ├── Launcher.ps1              # EXE / PS1 başlatma köprüsü
+├── Kur.ps1                   # Tek komutla kurulum (imza doğrulamalı)
 ├── Build-Local.ps1           # Yerel EXE derleme
 ├── mrclean.ico               # Program simgesi
 ├── BeniOku.txt               # Türkçe kullanım kılavuzu
