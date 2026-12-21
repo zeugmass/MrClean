@@ -25,7 +25,7 @@ PowerShell'i açın (yönetici gerekmez) ve yapıştırın:
 ```powershell
 irm https://raw.githubusercontent.com/zeugmass/MrClean/main/Kur.ps1 | iex
 ```
-Betik ([Kur.ps1](Kur.ps1)) son sürümü indirir, MrClean imzasını ve SHA256 özetini doğrular; doğrulanamazsa hiçbir şey kurmaz. Program `%LOCALAPPDATA%\Programs\MrClean` klasörüne kurulur, Masaüstü ve Başlat menüsüne kısayol eklenir. Aynı komut güncellemek için de kullanılabilir. Komutu çalıştırmadan önce betiği okumak isterseniz bağlantıyı tarayıcıda açın.
+Betik ([Kur.ps1](Kur.ps1)) son sürümü indirir, MrClean imzasını ve SHA256 özetini doğrular; doğrulanamazsa hiçbir şey kurmaz. Program `%LOCALAPPDATA%\Programs\MrClean` klasörüne kurulur, Masaüstü ve Başlat menüsüne kısayol eklenir. Aynı komut güncellemek için de kullanılabilir; kurulu sürüm güncelse yeniden indirilmez. MrClean açıksa önce kapatın. Komutu çalıştırmadan önce betiği okumak isterseniz bağlantıyı tarayıcıda açın.
 
 ### Elle kurulum
 1. [Releases](https://github.com/zeugmass/MrClean/releases) sayfasından en son sürümün dosyalarını indirin:

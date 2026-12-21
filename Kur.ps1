@@ -2,6 +2,7 @@
 #   irm https://raw.githubusercontent.com/zeugmass/MrClean/main/Kur.ps1 | iex
 # GitHub'daki son surumu indirir; MrClean imzasini ve SHA256 ozetini dogrular, dogrulanamazsa hicbir sey kurmaz.
 # Kurulum: %LOCALAPPDATA%\Programs\MrClean\TemizlikAsistani.exe + Masaustu / Baslat menusu kisayolu. Ayni komut guncellemek icin de calisir.
+# Kurulu kopya zaten son surumse yeniden indirilmez. "Onay sormadan baslat" aciksa programin kendi kisayollari korunur.
 # Imza dogrulamasi programdaki Test-MrCleanUpdateSignature ile aynidir; acik anahtarlar $global:UpdatePublicKeys ile ayni olmalidir.
 # Not: dosya UTF-8 (BOM'suz) kalmali; irm | iex ile calisir.
 
@@ -19,22 +20,39 @@ function Test-MrCleanKurImza([byte[]]$Sums, [string]$SigText, [string]$Tag, [str
     return $false
 }
 
-# Indirilen dosyalari dogrular. Donus: hata metni ya da '' (dogru)
-function Test-MrCleanKurDosyalari([string]$Klasor, [string]$Tag, [string[]]$Keys) {
-    $sumsYol = Join-Path $Klasor 'SHA256SUMS.txt'; $sigYol = Join-Path $Klasor 'SHA256SUMS.txt.sig'; $exe = Join-Path $Klasor 'TemizlikAsistani.exe'
-    if (-not (Test-Path -LiteralPath $sumsYol)) { return 'SHA256SUMS.txt indirilemedi.' }
-    if (-not (Test-Path -LiteralPath $sigYol)) { return "$Tag surumunde MrClean imzasi yok." }
+# Imzali listeyi dogrular; TemizlikAsistani.exe icin beklenen SHA256 ozetini dondurur, dogrulanamazsa hata verir
+function Get-MrCleanKurOzet([string]$Klasor, [string]$Tag, [string[]]$Keys) {
+    $sumsYol = Join-Path $Klasor 'SHA256SUMS.txt'; $sigYol = Join-Path $Klasor 'SHA256SUMS.txt.sig'
+    if (-not (Test-Path -LiteralPath $sumsYol)) { throw 'SHA256SUMS.txt indirilemedi. Kurulum yapilmadi.' }
+    if (-not (Test-Path -LiteralPath $sigYol)) { throw "$Tag surumunde MrClean imzasi yok. Kurulum yapilmadi." }
     $sums = [IO.File]::ReadAllBytes($sumsYol)
-    if (-not (Test-MrCleanKurImza $sums ([IO.File]::ReadAllText($sigYol)) $Tag $Keys)) { return 'Imza MrClean anahtariyla uyusmuyor. Dosyalar degistirilmis olabilir.' }
-    $beklenen = $null
-    foreach ($l in [Text.Encoding]::ASCII.GetString($sums) -split "`n") { if ($l.Trim() -match '^([0-9a-fA-F]{64})\s+\*?TemizlikAsistani\.exe$') { $beklenen = $Matches[1] } }
-    if (-not $beklenen) { return 'Imzali listede TemizlikAsistani.exe yok.' }
-    if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $beklenen.ToUpperInvariant()) { return 'TemizlikAsistani.exe ozeti imzali listeyle uyusmuyor.' }
-    return ''
+    if (-not (Test-MrCleanKurImza $sums ([IO.File]::ReadAllText($sigYol)) $Tag $Keys)) { throw 'Imza MrClean anahtariyla uyusmuyor. Dosyalar degistirilmis olabilir. Kurulum yapilmadi.' }
+    foreach ($l in [Text.Encoding]::ASCII.GetString($sums) -split "`n") { if ($l.Trim() -match '^([0-9a-fA-F]{64})\s+\*?TemizlikAsistani\.exe$') { return $Matches[1].ToUpperInvariant() } }
+    throw 'Imzali listede TemizlikAsistani.exe yok. Kurulum yapilmadi.'
+}
+
+# "Onay sormadan baslat" acikken ($GorevExe dolu) kisayol programi yonetici goreviyle acar; dogruysa dokunulmaz.
+# Kur.ps1'in ilk surumu bu kisayolu EXE'ye cevirmisti; oyle ya da eksikse goreve baglanir.
+function Set-MrCleanKurKisayol([string[]]$Klasorler, [string]$Exe, [string]$GorevExe) {
+    $sh = New-Object -ComObject WScript.Shell; $param = '/run /tn "MrClean (Yonetici Baslatici)"'
+    foreach ($d in $Klasorler) {
+        if (-not $d) { continue }
+        $yol = Join-Path $d 'MrClean.lnk'
+        if (Test-Path -LiteralPath $yol) {
+            if ($GorevExe) { $l = $sh.CreateShortcut($yol); if ($l.TargetPath -like '*\schtasks.exe' -and $l.Arguments -eq $param) { continue } }
+            Remove-Item -LiteralPath $yol -Force   # var olan .lnk acilip kaydedilirse eski parametreleri icinde kalir
+        }
+        $l = $sh.CreateShortcut($yol)
+        if ($GorevExe) { $l.TargetPath = Join-Path $env:SystemRoot 'System32\schtasks.exe'; $l.Arguments = $param; $l.WindowStyle = 7; $l.IconLocation = "$GorevExe,0"; $l.Description = 'MrClean (onay sormadan)' }
+        else { $l.TargetPath = $Exe; $l.WorkingDirectory = Split-Path -Parent $Exe; $l.Description = 'MrClean Sistem Bakim Araci' }
+        $l.Save(); Write-Host "  Kisayol olusturuldu: $yol"
+    }
 }
 
 function Install-MrClean {
-    param([string]$Hedef = (Join-Path $env:LOCALAPPDATA 'Programs\MrClean'), [switch]$KisayolYok, [switch]$Baslatma, [string]$Etiket = '')
+    param([string]$Hedef = (Join-Path $env:LOCALAPPDATA 'Programs\MrClean'), [switch]$KisayolYok, [switch]$Baslatma, [string]$Etiket = '',
+        [string]$BaslaticiExe = (Join-Path $env:ProgramFiles 'MrClean\TemizlikAsistani.exe'),
+        [string[]]$KisayolKlasorleri = @([Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')))
     $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $keys = @(
@@ -44,37 +62,54 @@ function Install-MrClean {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('MrClean_kur_' + [guid]::NewGuid().ToString('N'))
     try {
         Write-Host ''; Write-Host '  MrClean kurulumu' -ForegroundColor Cyan
+        # Yonetici olarak calisan surecin yolu buradan okunamaz; yalniz adina bakilir
+        if (Get-Process -Name 'TemizlikAsistani' -ErrorAction SilentlyContinue) { throw 'MrClean acik. Kapatip komutu yeniden calistirin.' }
         $api = 'https://api.github.com/repos/zeugmass/MrClean/releases/' + $(if ($Etiket) { "tags/$Etiket" } else { 'latest' })
         $rel = Invoke-RestMethod -Uri $api -UserAgent 'MrClean-Kur' -TimeoutSec 30
         if ($rel.draft -or $rel.prerelease) { throw "$($rel.tag_name) yayinlanmis bir surum degil." }
         $tag = "$($rel.tag_name)"; if ($tag -notmatch '^v\d+(\.\d+)+$') { throw "Beklenmeyen surum adi: $tag" }
         Write-Host "  Surum: $tag"
         [void](New-Item -ItemType Directory -Path $tmp)
-        foreach ($ad in 'TemizlikAsistani.exe', 'SHA256SUMS.txt', 'SHA256SUMS.txt.sig') {
+        $indir = {
+            param([string]$ad)
             $a = @($rel.assets | Where-Object { $_.name -ceq $ad })[0]
-            if (-not $a) { continue }
+            if (-not $a) { return }
             if ($a.browser_download_url -notmatch '^https://github\.com/zeugmass/MrClean/releases/download/') { throw "Beklenmeyen indirme adresi: $($a.browser_download_url)" }
             Write-Host "  Indiriliyor: $ad"
             Invoke-WebRequest -Uri $a.browser_download_url -OutFile (Join-Path $tmp $ad) -UseBasicParsing -UserAgent 'MrClean-Kur' -TimeoutSec 300
         }
-        $hata = Test-MrCleanKurDosyalari $tmp $tag $keys
-        if ($hata) { throw "$hata Kurulum yapilmadi." }
-        Write-Host '  Imza ve SHA256 dogrulandi.' -ForegroundColor Green
+        & $indir 'SHA256SUMS.txt'; & $indir 'SHA256SUMS.txt.sig'
+        $ozet = Get-MrCleanKurOzet $tmp $tag $keys
 
+        # Baslatici acikken kullanilan kopya Program Files'tadir; yoksa bu betigin kurdugu kopya
         $exe = Join-Path $Hedef 'TemizlikAsistani.exe'
-        if (Get-Process -Name 'TemizlikAsistani' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) { throw 'MrClean acik. Kapatip komutu yeniden calistirin.' }
-        [void](New-Item -ItemType Directory -Path $Hedef -Force)
-        Copy-Item -LiteralPath (Join-Path $tmp 'TemizlikAsistani.exe') -Destination $exe -Force
-        if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath (Join-Path $tmp 'TemizlikAsistani.exe') -Algorithm SHA256).Hash) { throw 'Kopyalanan dosya dogrulanamadi.' }
-        Write-Host "  Kuruldu: $exe"
-        if (-not $KisayolYok) {
-            $sh = New-Object -ComObject WScript.Shell
-            foreach ($d in [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')) {
-                $l = $sh.CreateShortcut((Join-Path $d 'MrClean.lnk')); $l.TargetPath = $exe; $l.WorkingDirectory = $Hedef; $l.Description = 'MrClean Sistem Bakim Araci'; $l.Save()
-            }
-            Write-Host '  Masaustu ve Baslat menusu kisayolu olusturuldu.'
+        $baslatici = ((Get-ItemProperty -Path 'HKCU:\Software\MrClean' -Name 'AdminLauncher' -ErrorAction SilentlyContinue).AdminLauncher -eq 1) -and (Test-Path -LiteralPath $BaslaticiExe)
+        if ($baslatici) { try { & schtasks.exe /query /tn 'MrClean (Yonetici Baslatici)' 2>$null | Out-Null; $baslatici = ($LASTEXITCODE -eq 0) } catch { $baslatici = $false } }
+        $kurulu = if ($baslatici) { $BaslaticiExe } else { $exe }
+        $guncel = $false
+        if (Test-Path -LiteralPath $kurulu) {
+            $kv = $null; try { $kv = [version](Get-Item -LiteralPath $kurulu).VersionInfo.FileVersion } catch {}
+            if ((Get-FileHash -LiteralPath $kurulu -Algorithm SHA256).Hash -eq $ozet) { $guncel = $true; Write-Host "  MrClean $tag zaten kurulu; yeniden indirilmedi." -ForegroundColor Green }
+            elseif ($kv -and $kv -gt [version]$tag.Substring(1)) { $guncel = $true; Write-Host "  Kurulu surum ($kv) daha yeni; degistirilmedi." -ForegroundColor Yellow }
         }
-        if (-not $Baslatma) { Write-Host '  MrClean aciliyor (yonetici izni ister)...'; Start-Process -FilePath $exe }
+        if (-not $guncel) {
+            & $indir 'TemizlikAsistani.exe'
+            $yeni = Join-Path $tmp 'TemizlikAsistani.exe'
+            if (-not (Test-Path -LiteralPath $yeni) -or (Get-FileHash -LiteralPath $yeni -Algorithm SHA256).Hash -ne $ozet) { throw 'TemizlikAsistani.exe ozeti imzali listeyle uyusmuyor. Kurulum yapilmadi.' }
+            Write-Host '  Imza ve SHA256 dogrulandi.' -ForegroundColor Green
+            [void](New-Item -ItemType Directory -Path $Hedef -Force)
+            Copy-Item -LiteralPath $yeni -Destination $exe -Force
+            if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $ozet) { throw 'Kopyalanan dosya dogrulanamadi.' }
+            Write-Host "  Kuruldu: $exe"
+        }
+        if (-not $KisayolYok) { Set-MrCleanKurKisayol $KisayolKlasorleri $exe $(if ($baslatici) { $BaslaticiExe } else { '' }) }
+        # Yeni EXE yonetici olarak acilinca Program Files kopyasini kendisi yeniler; guncelse gorev / kisayol izin sormadan acar
+        if (-not $Baslatma) {
+            $gorev = $false
+            if ($guncel -and $baslatici) { try { & schtasks.exe /run /tn 'MrClean (Yonetici Baslatici)' 2>$null | Out-Null; $gorev = ($LASTEXITCODE -eq 0) } catch {} }
+            if ($gorev) { Write-Host '  MrClean aciliyor...' }
+            else { Write-Host '  MrClean aciliyor (yonetici izni ister)...'; Start-Process -FilePath $(if ($guncel) { $kurulu } else { $exe }) }
+        }
         Write-Host ''
     } catch {
         Write-Host "  HATA: $($_.Exception.Message)" -ForegroundColor Red
