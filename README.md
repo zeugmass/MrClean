@@ -92,3 +92,7 @@ Found a problem? [Open an issue](https://github.com/zeugmass/MrClean/issues) and
 
 - Cleanup rules: [Winapp2.ini](https://github.com/MoscaDotTo/Winapp2), downloaded at run time
 - Interface font: [Inter](https://rsms.me/inter/), [SIL Open Font License 1.1](licenses/Inter-OFL.txt)
+
+## License
+
+Copyright (C) 2026 zeugmass. MrClean is licensed under the [GNU General Public License v3.0](LICENSE). The Inter font and the Winapp2.ini rules keep their own licenses.

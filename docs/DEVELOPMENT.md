@@ -10,6 +10,7 @@ MrClean/
 ├── Baslat.cmd                Yönetici izniyle başlatıcı (yanında EXE varsa onu açar)
 ├── Kur.ps1                   Tek komutla kurulum. Adresi yayında: taşımayın
 ├── CHANGELOG.md              Sürüm notları; yayın açıklaması buradan alınır
+├── LICENSE                   GPL-3.0
 ├── assets/mrclean.ico        Program simgesi
 ├── build/
 │   ├── Build-Local.ps1       Yerel EXE derleme

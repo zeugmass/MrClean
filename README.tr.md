@@ -92,3 +92,7 @@ Sorun mu buldunuz? [Bildirin](https://github.com/zeugmass/MrClean/issues) ve Ara
 
 - Temizlik kuralları: [Winapp2.ini](https://github.com/MoscaDotTo/Winapp2) (çalışırken indirilir)
 - Arayüz yazı tipi: [Inter](https://rsms.me/inter/), [SIL Open Font License 1.1](licenses/Inter-OFL.txt)
+
+## Lisans
+
+Telif hakkı (C) 2026 zeugmass. MrClean, [GNU Genel Kamu Lisansı v3.0](LICENSE) ile lisanslanmıştır. Inter yazı tipi ve Winapp2.ini kuralları kendi lisanslarına tabidir.
