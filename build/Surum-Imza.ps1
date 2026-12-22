@@ -1,11 +1,11 @@
 ﻿# =========================================================
 # MRCLEAN - SÜRÜM İMZALAMA (yalnız geliştirici bilgisayarında)
 # =========================================================
-#   .\Surum-Imza.ps1 -AnahtarOlustur     bir kez: asıl + yedek anahtar
-#   .\Surum-Imza.ps1 -ParolaDene         parolaları dene; hiçbir şeyi değiştirmez
-#   .\Surum-Imza.ps1                     AppVersion'daki sürümün taslağını denetle, imzala, yayınla
-#   .\Surum-Imza.ps1 -Etiket v2.0.11     belirli bir etiket
-#   .\Surum-Imza.ps1 -Yedek              yedek anahtarla imzala
+#   .\build\Surum-Imza.ps1 -AnahtarOlustur     bir kez: asıl + yedek anahtar
+#   .\build\Surum-Imza.ps1 -ParolaDene         parolaları dene; hiçbir şeyi değiştirmez
+#   .\build\Surum-Imza.ps1                     AppVersion'daki sürümün taslağını denetle, imzala, yayınla
+#   .\build\Surum-Imza.ps1 -Etiket v2.0.11     belirli bir etiket
+#   .\build\Surum-Imza.ps1 -Yedek              yedek anahtarla imzala
 #
 # Gizli anahtarlar: %USERPROFILE%\MrClean-Imza\*.anahtar (parolayla şifreli: PBKDF2-SHA256, AES-256, HMAC).
 # GitHub'a yüklenmez. Programın içinde yalnız açık anahtarlar vardır ($global:UpdatePublicKeys).
@@ -17,7 +17,7 @@ param(
     [string]$AnahtarKlasoru = (Join-Path $env:USERPROFILE 'MrClean-Imza')
 )
 $ErrorActionPreference = 'Stop'
-$Kok = $PSScriptRoot
+$Kok = Split-Path -Parent $PSScriptRoot   # depo kökü
 
 function ConvertTo-Hex([byte[]]$B) { [BitConverter]::ToString($B).Replace('-', '').ToLowerInvariant() }
 function ConvertFrom-Hex([string]$H) { $b = New-Object byte[] ($H.Length / 2); for ($i = 0; $i -lt $b.Length; $i++) { $b[$i] = [Convert]::ToByte($H.Substring($i * 2, 2), 16) }; , $b }

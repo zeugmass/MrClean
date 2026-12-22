@@ -28,8 +28,10 @@ ONARIM
   - SFC, DISM, ağ / DNS sıfırlama gibi hazır onarım komutları tek tıkla çalışır.
 
 ARAÇLAR
-  - Mağazada olmayan yardımcı araçları resmi kaynaklarından indirip kurar.
-  - Sürücü yedeği alır.
+  - Ölçüm ve test: benchmark, timer testi, ağ kalite testi, DPC / ISR gecikmesi,
+    oyun oturumları, işlemci yük testi.
+  - Sistem ve geçmiş: otomatik ses (EQ), Defender istisnaları, aktivite geçmişi,
+    sürücü yedeği, tanı raporu.
 
 WINGET
   - Kurulu uygulamaları günceller veya kaldırır; kendi kurulum listenizi tutabilirsiniz.
@@ -68,8 +70,7 @@ ALT MENÜ
 - Kayıt: Yapılan her işlem alttaki "İşlem Kayıtları" panelinde yazar; hata olursa nedeni orada.
 - Güncelleme: Program açılışta yeni sürümü denetler. Yeni sürüm varsa alttaki durum
   çubuğunda bildirim çıkar; tıklayınca güncelleme penceresi açılır. İndirilen dosya
-  SHA256 ile doğrulanır.
-- Program verileri: %APPDATA%\MrClean klasöründe tutulur. Virüs programı yanlış alarm
-  verirse bu klasörü istisnalara ekleyin.
+  MrClean imzası ve SHA256 ile doğrulanır.
+- Program verileri: %APPDATA%\MrClean klasöründe tutulur.
 
 Proje sayfası: https://github.com/zeugmass/MrClean

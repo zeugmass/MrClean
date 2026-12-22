@@ -8,4 +8,5 @@
 
 # Ikili dosyalar
 *.ico binary
+*.png binary
 *.exe binary

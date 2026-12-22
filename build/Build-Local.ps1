@@ -3,13 +3,12 @@
 # =========================================================
 # Bu script GitHub Actions workflow ile birebir ayni PS2EXE compile yapar.
 # Kullanim: PowerShell penceresinde:
-#   cd C:\Users\zeugmass\Desktop\MrClean
-#   .\Build-Local.ps1
+#   .\build\Build-Local.ps1
 #
-# Cikti: TemizlikAsistani.exe (script klasorunde)
+# Cikti: TemizlikAsistani.exe (depo kokunde)
 # Test akisi:
 #   1. PS1'de degisiklik yap
-#   2. .\Build-Local.ps1 (15-30 saniye)
+#   2. .\build\Build-Local.ps1 (15-30 saniye)
 #   3. .\TemizlikAsistani.exe (test et)
 #   4. Sorun yoksa: git commit + tag + push (workflow tetiklenir)
 # =========================================================
@@ -22,9 +21,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Script klasoru
-$scriptDir = $PSScriptRoot
-if (-not $scriptDir) { $scriptDir = (Get-Location).Path }
+# Depo koku (bu betik build\ icinde)
+$scriptDir = Split-Path -Parent $PSScriptRoot
 Set-Location $scriptDir
 
 Write-Host ""
@@ -39,7 +37,7 @@ if (-not (Test-Path $ps1Path)) {
     Write-Host "  HATA: TemizlikAsistani.ps1 bulunamadi: $ps1Path" -ForegroundColor Red
     exit 1
 }
-$icoPath = Join-Path $scriptDir "mrclean.ico"
+$icoPath = Join-Path $scriptDir "assets\mrclean.ico"
 $useIcon = (-not $NoIcon) -and (Test-Path $icoPath)
 
 # 2. Versiyonu PS1'den oku
@@ -174,10 +172,10 @@ if ($Run) {
     Start-Process $exePath
 } else {
     Write-Host "  Calistirmak icin: .\TemizlikAsistani.exe" -ForegroundColor DarkGray
-    Write-Host "  veya:             .\Build-Local.ps1 -Run" -ForegroundColor DarkGray
+    Write-Host "  veya:             .\build\Build-Local.ps1 -Run" -ForegroundColor DarkGray
     Write-Host ""
     Write-Host "  GitHub'a yayinlamak icin (test basarili ise):" -ForegroundColor DarkGray
-    Write-Host "    git add TemizlikAsistani.ps1" -ForegroundColor DarkGray
+    Write-Host "    git add TemizlikAsistani.ps1 CHANGELOG.md" -ForegroundColor DarkGray
     Write-Host "    git commit -m `"...`"" -ForegroundColor DarkGray
     Write-Host "    git push" -ForegroundColor DarkGray
     Write-Host "    git tag -a v$version -m `"v$version`"" -ForegroundColor DarkGray

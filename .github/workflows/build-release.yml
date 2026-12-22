@@ -7,7 +7,7 @@ name: Build & Release (PS1 → EXE)
 #   3. git tag v1.2.0
 #   4. git push --tags     ← bu workflow'u tetikler
 #   5. ~3 dakika sonra GitHub Releases'ta TASLAK release ve EXE/PS1/SHA256 hazir
-#   6. Gelistirici bilgisayarinda Surum-Imza.ps1: derlemeyi etiketle karsilastirir, imzalar, yayinlar
+#   6. Gelistirici bilgisayarinda build/Surum-Imza.ps1: derlemeyi etiketle karsilastirir, imzalar, yayinlar
 #      (gizli anahtar bilerek GitHub'da durmaz; imzasiz surumu program kurmaz)
 #
 # NOT: Tum 'shell: pwsh' (PowerShell 7+) kullanilir cunku UTF-8 default'tur.
@@ -99,7 +99,7 @@ jobs:
           # WindowsTerminal pencere ayri proceste, kullanici siyah pencere goruyor.
           # -NoConsole = $true ile PS2EXE GUI mode'da baslar, WindowsTerminal hic invoke olmaz.
           # "False" MessageBox spam sigortasi: PS1 basinda Out-Default + Write-* override.
-          $iconArg = if (Test-Path "mrclean.ico") { "mrclean.ico" } else { $null }
+          $iconArg = if (Test-Path "assets/mrclean.ico") { "assets/mrclean.ico" } else { $null }
           if ($iconArg) {
             Write-Host "Icon file: $iconArg"
           } else {
@@ -151,20 +151,22 @@ jobs:
           Write-Host "[OK] SHA256SUMS.txt written"
           Get-Content "SHA256SUMS.txt"
 
-      # Surum notu: depoda SURUM_NOTU_<tag>.md varsa release aciklamasinin basina konur,
-      # GitHub'in otomatik "Full Changelog" satiri altina eklenir. Dosya yoksa aciklama
-      # yalniz otomatik notlardan olusur (onceki davranis). Programin guncelleme penceresi
+      # Surum notu: CHANGELOG.md icindeki "## <tag> (tarih)" bolumu release aciklamasinin basina
+      # konur (### basliklar ## olur), GitHub'in otomatik "Full Changelog" satiri altina eklenir.
+      # Bolum yoksa aciklama yalniz otomatik notlardan olusur. Programin guncelleme penceresi
       # bu aciklamayi gosterir.
       - name: Prepare release notes
         shell: pwsh
         run: |
-          $notu = "SURUM_NOTU_${env:GITHUB_REF_NAME}.md"
-          if (Test-Path $notu) {
-            $t = Get-Content $notu -Raw -Encoding UTF8
-            Write-Host "[OK] Surum notu: $notu ($($t.Length) karakter)"
+          $tag = "${env:GITHUB_REF_NAME}"
+          $log = (Get-Content "$env:GITHUB_WORKSPACE\CHANGELOG.md" -Raw -Encoding UTF8) -replace "`r`n", "`n"
+          $m = [regex]::Match($log, "(?ms)^## $([regex]::Escape($tag))(?![\d.])[^\n]*\n(.*?)(?=^## |\z)")
+          if ($m.Success) {
+            $t = "# MrClean $tag`n`n" + ($m.Groups[1].Value.Trim() -replace '(?m)^###(?= )', '##') + "`n"
+            Write-Host "[OK] Surum notu: $tag ($($t.Length) karakter)"
           } else {
             $t = ""
-            Write-Host "::warning::$notu bulunamadi; release aciklamasi yalniz otomatik notlar olacak"
+            Write-Host "::warning::CHANGELOG.md icinde '## $tag' bolumu yok; release aciklamasi yalniz otomatik notlar olacak"
           }
           [IO.File]::WriteAllText("$env:GITHUB_WORKSPACE\RELEASE_BODY.md", $t, (New-Object Text.UTF8Encoding($false)))
 
@@ -182,6 +184,6 @@ jobs:
             TemizlikAsistani.ps1
             SHA256SUMS.txt
             Baslat.cmd
-            BeniOku.txt
+            docs/BeniOku.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

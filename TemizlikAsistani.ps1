@@ -19712,6 +19712,7 @@ function Enable-MrCleanAdminLauncher {
         $dst = Join-Path $dir ([IO.Path]::GetFileName($self))
         if ($self -ne $dst) { Copy-Item -Path $self -Destination $dst -Force }
         $ico = Join-Path (Split-Path -Parent $self) "mrclean.ico"
+        if (-not (Test-Path $ico)) { $ico = Join-Path (Split-Path -Parent $self) "assets\mrclean.ico" }   # depo klasorunden calisirken
         if ((Test-Path $ico) -and ($ico -ne (Join-Path $dir "mrclean.ico"))) { Copy-Item $ico (Join-Path $dir "mrclean.ico") -Force }
         $isExe = $dst -like "*.exe"
         $action = if ($isExe) { New-ScheduledTaskAction -Execute $dst -WorkingDirectory $dir }

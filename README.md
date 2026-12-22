@@ -1,123 +1,94 @@
-# MrClean Sistem Bakım Aracı
+<div align="center">
 
-Windows 10 / 11 için sistem temizliği, bakım, onarım ve ince ayar (tweak) aracı. PowerShell 5.1 + WPF ile yazılmıştır; tek dosya EXE olarak dağıtılır. Arayüz Türkçe, İngilizce ve Fransızca.
+<img src="docs/images/logo.png" alt="MrClean logo" width="88">
 
-## Özellikler
+# MrClean
 
-| Sayfa | Ne yapar |
-|---|---|
-| **Genel Bakış** | Sistem durumu, disk / bellek / ağ özeti, son işlemler ve öneriler |
-| **Temizlik** | Tarayıcı, uygulama ve sistem artıkları (Winapp2 kuralları), ShellBags; önce analiz, sonra temizlik; isteğe bağlı güvenli silme |
-| **Onarım** | SFC, DISM, ağ / DNS sıfırlama gibi hazır onarım komutları |
-| **Araçlar** | Mağazada olmayan yardımcı araçları resmi kaynaklarından indirme, sürücü yedeği |
-| **Winget** | Kurulu uygulamaları güncelleme, kaldırma, toplu kurulum listesi |
-| **Tweaks** | 200'ü aşkın Windows ayarı: gizlilik, telemetri, görev çubuğu, Windows Update, ağ, ses, düşük gecikme / oyun ayarları. Her ayarın şu anki durumu canlı denetlenir; risk etiketi ve açıklaması vardır; geri alınabilir |
-| **Başlangıç** | Windows ile açılan programlar ve görevler |
-| **Dosya Boyutu** | Diskteki büyük dosya ve klasörleri hızlıca bulur |
-| **Çökme Analizi** | Uygulama ve sistem çökmelerini olay günlüğünden toplar, olası nedeni gösterir |
+**Clean, repair and tune Windows 10 / 11, and measure whether it helped.**
 
-Ayrıca: zamanlanmış kapatma / indirme takibi, profil dışa / içe aktarma, Tweak işlemlerinden önce isteğe bağlı sistem geri yükleme noktası, otomatik güncelleme.
+[![Latest release](https://img.shields.io/github/v/release/zeugmass/MrClean?label=release&color=4C8DFF)](https://github.com/zeugmass/MrClean/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/zeugmass/MrClean/total?color=4C8DFF)](https://github.com/zeugmass/MrClean/releases)
+![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-4C8DFF)
 
-## Kullanıcılar için
+English · [Türkçe](README.tr.md)
 
-### Tek komutla kurulum
-PowerShell'i açın (yönetici gerekmez) ve yapıştırın:
+</div>
+
+![MrClean, Tools page](docs/images/tools-en.png)
+
+## Install
+
+Open PowerShell (no administrator rights needed) and run:
+
 ```powershell
 irm https://raw.githubusercontent.com/zeugmass/MrClean/main/Kur.ps1 | iex
 ```
-Betik ([Kur.ps1](Kur.ps1)) son sürümü indirir, MrClean imzasını ve SHA256 özetini doğrular; doğrulanamazsa hiçbir şey kurmaz. Program `%LOCALAPPDATA%\Programs\MrClean` klasörüne kurulur, Masaüstü ve Başlat menüsüne kısayol eklenir. Aynı komut güncellemek için de kullanılabilir; kurulu sürüm güncelse yeniden indirilmez. MrClean açıksa önce kapatın. Komutu çalıştırmadan önce betiği okumak isterseniz bağlantıyı tarayıcıda açın.
 
-### Elle kurulum
-1. [Releases](https://github.com/zeugmass/MrClean/releases) sayfasından en son sürümün dosyalarını indirin:
-   - `TemizlikAsistani.exe`: tek dosya program (önerilen)
-   - `TemizlikAsistani.ps1`: kaynak kod (EXE yerine doğrudan çalıştırmak için)
-   - `Baslat.cmd`: yönetici izniyle başlatıcı (isteğe bağlı)
-   - `SHA256SUMS.txt`: dosya bütünlüğü doğrulama
-   - `BeniOku.txt`: kısa kullanım kılavuzu
-2. Hash doğrulama (önerilen):
-   ```powershell
-   Get-FileHash TemizlikAsistani.exe -Algorithm SHA256
-   # SHA256SUMS.txt içindeki değerle karşılaştırın
-   ```
-3. EXE'yi çalıştırın. Program yönetici izni ister (UAC).
+[The script](Kur.ps1) downloads the latest release and checks its signature and SHA-256 hash. If either check fails, nothing is installed. Run the same command again to update.
 
-### Otomatik güncelleme
-Program açılışta arka planda GitHub'daki son sürümü denetler:
-- Yeni sürüm varsa alttaki durum çubuğunda `🔔 Yeni sürüm: vX.Y.Z` yazar; tıklayınca güncelleme penceresi açılır.
-- Elle denetim: sol menüdeki **Program Güncelle** düğmesi.
-- "Güncelle" dosyayı indirir, imzasını ve SHA256 özetini doğrular, programı yeniden başlatır.
-- İstemediğiniz bir sürümü "Bu sürümü atla" ile susturabilirsiniz.
+You can also download `TemizlikAsistani.exe` from the [latest release](https://github.com/zeugmass/MrClean/releases/latest) and run it. No installation is needed.
 
-### SmartScreen / Akıllı Uygulama Denetimi
-EXE imzasız olduğu için ilk açılışta "Windows bilgisayarınızı korudu" uyarısı çıkabilir: **Ek bilgi > Yine de çalıştır**.
-Virüs programı yanlış alarm verirse `%APPDATA%\MrClean` klasörünü istisnalara ekleyin.
+> [!IMPORTANT]
+> MrClean changes system settings and runs as administrator. Read a setting's description and risk label before you apply it, and create a restore point first (Settings).
 
-## Geliştiriciler için
+## Features
 
-### Yeni sürüm yayınlama
-```bash
-# 1. TemizlikAsistani.ps1 içinde: $global:AppVersion = "2.0.1"
-git add -A
-git commit -m "v2.0.1: ..."
-git push
-
-# 2. Etiket: GitHub Actions'ı tetikler
-git tag v2.0.1
-git push origin v2.0.1
-```
-Birkaç dakika sonra Releases'ta **taslak** sürüm oluşur. `Surum-Imza.ps1` derlemeyi etiketteki kaynakla karşılaştırır, imzalar ve yayınlar; imzasız sürümü program kurmaz. Dosyalar: `TemizlikAsistani.exe` (PS2EXE), `TemizlikAsistani.ps1`, `SHA256SUMS.txt`, `Baslat.cmd`, `BeniOku.txt`.
-
-`$global:AppVersion` ile etiket (`v2.0.1`) **aynı olmalı**; değilse iş akışı durur. Tweak tanımlarındaki `Since="X.Y.Z"` değeri, ana ve ara sürümü `AppVersion` ile aynıysa programda "YENİ" rozeti gösterir.
-
-### Sürüm kuralı ([SemVer](https://semver.org/lang/tr/))
-- **Major** (`2.0.0`): büyük / geriye uyumsuz değişiklik
-- **Minor** (`2.1.0`): yeni özellik
-- **Patch** (`2.0.1`): hata düzeltmesi
-
-### Yerel derleme
-`Build-Local.ps1`: PS2EXE ile yerelde EXE üretir (yayından önce deneme için).
-
-### Geliştirme kuralları
-- `TemizlikAsistani.ps1` **UTF-8 BOM + CRLF** olmalı (`.gitattributes` CRLF'i zorlar).
-- Sözdizimi denetimi:
-  ```powershell
-  $e = $null; [void][System.Management.Automation.Language.Parser]::ParseFile("TemizlikAsistani.ps1", [ref]$null, [ref]$e); $e.Count
-  ```
-- Kod içi gezinme: `KOD_HARITASI.md`.
-
-### CI (GitHub Actions)
-`.github/workflows/build-release.yml`, `v*` etiketiyle çalışır: sözdizimi denetimi → sürüm / etiket eşleşmesi → PS2EXE derleme → SHA256 → taslak Release (imza ve yayın: `Surum-Imza.ps1`).
-
-## Güvenlik
-
-| Katman | Açıklama |
+| Section | What it does |
 |---|---|
-| **HTTPS / TLS 1.2+** | GitHub API ve indirmeler TLS üzerinden |
-| **İmza doğrulama** | `SHA256SUMS.txt`, GitHub'da durmayan bir RSA-3072 anahtarıyla imzalanır (sürüm numarası dahil). İmza yoksa ya da uymazsa güncelleme iptal |
-| **SHA256 doğrulama** | İndirilen dosyanın hash'i imzalı listeyle eşleşmezse, liste ya da satırı yoksa güncelleme iptal |
-| **Boyut denetimi** | Beklenmeyen boyuttaki dosya reddedilir |
-| **Atomik değişim** | Eski dosya yedeğe alınır, yenisi yerleştirilir, program yeniden başlar |
+| **Tweaks** | 200+ Windows settings for privacy, telemetry, updates, network, audio and gaming. Each one shows its current state on your PC, a description and a risk label. |
+| **Cleanup** | Browser, app and system leftovers. You see what will be removed, and how much space it frees, before anything is deleted. |
+| **Repair** | SFC, DISM, network and DNS reset with one click. |
+| **Measure** | Game sessions (FPS, 1% lows, stutters), DPC / ISR latency by driver, processor load, network quality under load, timer resolution. |
+| **Winget** | Update, remove and batch-install apps. |
+| **Startup** | See and turn off programs and tasks that start with Windows. |
+| **Analysis** | Largest files and folders, and app and system crashes with their likely cause. |
+| **Undo** | Activity history with the last 100 actions, to undo one by one or in bulk. |
 
-EXE imzasızdır; kod imzalama sertifikası olmadan SmartScreen uyarısı tamamen kalkmaz.
+The interface is available in English, Turkish and French.
 
-## Depo yapısı
+## FAQ
 
-```
-MrClean/
-├── TemizlikAsistani.ps1      # Ana program (tek dosya)
-├── Baslat.cmd                # Yönetici izniyle başlatıcı
-├── Launcher.ps1              # EXE / PS1 başlatma köprüsü
-├── Kur.ps1                   # Tek komutla kurulum (imza doğrulamalı)
-├── Build-Local.ps1           # Yerel EXE derleme
-├── mrclean.ico               # Program simgesi
-├── BeniOku.txt               # Türkçe kullanım kılavuzu
-├── KOD_HARITASI.md           # Geliştirici: kod haritası
-├── licenses/Inter-OFL.txt    # Gömülü Inter yazı tipinin lisansı
-└── .github/workflows/
-    └── build-release.yml     # Etiket → EXE + Release
+<details>
+<summary><b>Windows says "Windows protected your PC"</b></summary>
+<br>
+
+The EXE has no Windows code-signing certificate, so SmartScreen may warn about files downloaded with a browser. Choose **More info > Run anyway**. You can check the file first:
+
+```powershell
+Get-FileHash .\TemizlikAsistani.exe -Algorithm SHA256
 ```
 
-## Üçüncü taraf
+The result must match the value in `SHA256SUMS.txt` of the same release.
+</details>
 
-- Arayüz yazı tipi **Inter** programa gömülüdür: SIL Open Font License 1.1 (`licenses/Inter-OFL.txt`).
-- Temizlik kuralları: [Winapp2.ini](https://github.com/MoscaDotTo/Winapp2) topluluk veritabanı (çalışırken indirilir).
+<details>
+<summary><b>MrClean sometimes takes about 10 seconds to start</b></summary>
+<br>
+
+Microsoft Defender can hold a program it does not know yet while it checks it online. This mostly affects the first start of a new version.
+</details>
+
+<details>
+<summary><b>How are updates protected?</b></summary>
+<br>
+
+The hash list of every release since v2.0.11 is signed with an RSA-3072 key that is not stored on GitHub. MrClean refuses an update if the signature or the hash does not match.
+</details>
+
+<details>
+<summary><b>Where does MrClean keep its data?</b></summary>
+<br>
+
+In `%APPDATA%\MrClean`: settings, history and logs.
+</details>
+
+## Development
+
+MrClean is written in PowerShell 5.1 and WPF. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for building and releasing, and [CHANGELOG.md](CHANGELOG.md) for version history (both in Turkish).
+
+Found a problem? [Open an issue](https://github.com/zeugmass/MrClean/issues) and attach the Diagnostic Report from the Tools page. Check its contents before you share it.
+
+## Credits
+
+- Cleanup rules: [Winapp2.ini](https://github.com/MoscaDotTo/Winapp2), downloaded at run time
+- Interface font: [Inter](https://rsms.me/inter/), [SIL Open Font License 1.1](licenses/Inter-OFL.txt)
