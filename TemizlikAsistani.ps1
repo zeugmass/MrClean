@@ -1151,6 +1151,7 @@ $global:Strings = @{
         su_g_anticheat='Hile koruması'; su_g_anticheat_d='Kapatılırsa bu korumayı isteyen oyunlar açılmayabilir. Geri açtıktan sonra yeniden başlatma isteyebilir.'; su_g_guvenlik='Güvenlik'; su_g_guvenlik_d='Kapatılırsa bu güvenlik programının simgesi ve uyarıları görünmeyebilir.'; su_g_defender='Güvenlik'; su_g_defender_d='Windows Güvenliği''nin görev çubuğu simgesi. Kapatmak Defender''ı kapatmaz; yalnız simge kaybolur.'; su_g_ses='Ses'; su_g_ses_d='Kapatılırsa ses efektleri, ses paneli ya da kulaklık algılama çalışmayabilir.'; su_g_dokunma='Dokunmatik yüzey'; su_g_dokunma_d='Kapatılırsa çok parmaklı hareketler ve dokunmatik yüzey ayarları çalışmayabilir.'; su_g_note='Rozet, kapatılınca sorun çıkarabilecek bilinen programları gösterir; rozetsiz öğe "güvenle kapatılabilir" demek değildir.'; su_del_title='Sil'; su_del_q='''{0}'' KALICI OLARAK SİLİNECEK! Emin misiniz?'; su_del_tip='Yalnız açılışta başlamasını istemiyorsanız silmek yerine anahtarı kapatın; kapatma geri alınabilir.'
         au_e_list='SHA256 listesi indirilemedi. Doğrulanamayan güncelleme kurulmaz.'; au_e_nosig='Bu sürümde MrClean imzası yok. Güncelleme kurulmadı.'; au_e_sig='Güncellemenin imzası MrClean''in anahtarıyla uyuşmuyor. Dosya değiştirilmiş olabilir; güncelleme kurulmadı.'; au_e_entry='SHA256 listesinde {0} yok. Güncelleme kurulmadı.'; au_e_hash='{0} SHA256 özeti uyuşmuyor. Güncelleme kurulmadı.'; au_e_fail='Güncelleme başarısız oldu:'; au_sig_ok='İmza doğrulandı'
         hw_sec_cpu='İşlemci'; hw_cpu_cores='Çekirdek'; hw_cpu_cores_v='{0} çekirdek / {1} iş parçacığı'; hw_cpu_base='Taban hız'; hw_cpu_l3='L3 önbellek'; hw_cpu_l3_one='bütün çekirdekler ortak'; hw_cpu_l3_n='çekirdek gruplarına ayrı'; hw_cpu_virt='Sanallaştırma'; hw_cpu_on='Açık'; hw_cpu_off='Kapalı'; hw_cpu_unk='Okunamadı'; hw_cpu_hvci='Bellek Bütünlüğü'; hw_cpu_hvci_on='Çalışıyor'; hw_cpu_hvci_d='güvenlik özelliği (HVCI)'; hw_cpu_plan='Güç planı'; hw_cpu_ac='prizdeki değerler'; hw_cpu_max='En yüksek durum'; hw_cpu_min='En düşük durum'; hw_cpu_boost='Hız artışı (boost)'; hw_cpu_cap='Saat üst sınırı'; hw_cpu_cap_no='Yok'; hw_cpu_epp='Enerji tercihi (EPP)'; hw_cpu_epp_d='0 = performans, 100 = tasarruf'; hw_cpu_g_all='Çekirdekler'; hw_cpu_g_p='P çekirdekleri'; hw_cpu_g_e='E çekirdekleri'; hw_cpu_g_l='LP-E çekirdekleri'; hw_cpu_g_n='Çekirdek grubu {0} · {1} MB L3'; hw_cpu_fav='Windows''un öncelikli kullandığı çekirdek'; hw_cpu_park='Park edilmiş (tarama anında uyutulan): {0} çekirdek. Yük gelince Windows uyandırır.'; hw_cpu_tip='Çekirdek {0} · {1} iş parçacığı'; hw_cpu_tip_f='Windows öncelikli kullanır'; hw_cpu_tip_p='park edilmiş'; hw_tag_power='Güç planı'; hw_sum_warn_pw='Güç planında: {0}'; ha_cpu_ok_t='Güç planı işlemciyi sınırlamıyor'; ha_cpu_boost_t='İşlemcide hız artışı (boost) kapalı'; ha_cpu_boost_d='İşlemci taban hızın ({0} MHz) üstüne çıkamıyor. Etkin güç planının ayarından geliyor.'; ha_cpu_boost_s='hız artışı kapalı'; ha_cpu_max_t='İşlemci en çok %{0} ile sınırlanmış'; ha_cpu_max_d='Etkin güç planındaki "En yüksek işlemci durumu" %100 değil. %99 bile birçok işlemcide hız artışını kapatır.'; ha_cpu_cap_t='İşlemci saati {0} MHz ile sınırlanmış'; ha_cpu_cap_d='Etkin güç planında "En yüksek işlemci sıklığı" ayarlanmış.'
+        to_mt='Bellek Testi'; to_mt_d='RAM gecikmesini ve hızını ölçer, önceki ölçümünüzle karşılaştırır'; mt_title='Bellek Testi'; mt_sub='RAM gecikmesini ve hızını ölçer.'; mt_b1='Genellikle 5–15 saniye sürer. Bu sırada bilgisayar yavaşlayabilir.'; mt_b2='Geçici olarak en çok 2 GB boş bellek kullanır, bitince geri verir. Hiçbir ayarı değiştirmez.'; mt_b3='Doğru sonuç için oyunları, tarayıcıyı ve diğer ölçüm programlarını kapatın.'; mt_b4='XMP / EXPO ya da RAM ayarını değiştirmeden önce ve sonra çalıştırırsanız farkı gösterir.'; mt_last='Son ölçüm: {0} · {1} · gecikme {2} · okuma {3}'; mt_run0='RAM gecikmesi ölçülüyor (1 / 3)'; mt_run1='Okuma, yazma ve kopyalama hızı ölçülüyor (2 / 3)'; mt_run2='Önbellek gecikmesi ölçülüyor (3 / 3)'; mt_wait='Ölçüm bitene kadar başka program açmayın.'; mt_lat='RAM gecikmesi'; mt_rd='Okuma'; mt_wr='Yazma'; mt_cp='Kopyalama'; mt_lat_s='gecikme'; mt_rd_s='okuma'; mt_wr_s='yazma'; mt_cp_s='kopyalama'; mt_nodiff='Fark yok'; mt_shorter='{0} daha kısa'; mt_longer='{0} daha uzun'; mt_faster='{0} daha hızlı'; mt_slower='{0} daha yavaş'; mt_prev='Önceki: {0}'; mt_cache='İşlemci önbelleği gecikmesi'; mt_mem='Bellek'; mt_type='Tür ve hız'; mt_mods='Modüller'; mt_cpu='İşlemci'; mt_foot='Gecikmede küçük, hızda büyük değer iyidir. Her programın ölçüm yöntemi farklı olduğu için sonuçları AIDA64 gibi programların değerleriyle değil, kendi önceki ölçümünüzle karşılaştırın.'; mt_h_first='RAM gecikmesi {0}, okuma hızı {1}'; mt_s_first='Bu ilk ölçümünüz. RAM ayarını değiştirip testi yineleyince farkı burada görürsünüz.'; mt_h_same='Öncekiyle aynı: ölçülebilir fark yok'; mt_s_same='Değerler önceki ölçüme %5''ten yakın. Bu kadar küçük fark testin kendi oynamasından da gelebilir.'; mt_h_better='Bellek öncekinden hızlı: {0}'; mt_h_worse='Bellek öncekinden yavaş: {0}'; mt_h_mixed='Bazı değerler iyileşti, bazıları kötüleşti'; mt_s_cfg='Önceki ölçüm {0}, bu ölçüm {1} ile yapıldı.'; mt_s_time='Önceki ölçüm: {0}.'; mt_s_fps='Bu fark bellek hızını gösterir; oyundaki FPS farkını Oyun Oturumları ile ölçün.'; mt_s_worse='RAM ayarını değiştirmediyseniz arkada çalışan bir program sonucu düşürmüş olabilir; kapatıp testi yineleyin.'; mt_n_spread='Ölçüm sırasında gecikme oynadı. Arkada çalışan programları kapatıp testi yineleyin.'; mt_n_bat='Bilgisayar pilde çalışıyor. Doğru sonuç için prize takıp yineleyin.'; mt_err_mem='Boş bellek yetersiz: {0} GB. Açık programları kapatıp yeniden deneyin.'; mt_err_compile='Ölçüm bileşeni hazırlanamadı; ayrıntı işlem kaydında.'; mt_err_busy='Önceki ölçüm henüz kapanıyor. Birkaç saniye sonra yeniden deneyin.'
         to_ct='İşlemci Yük Testi'; to_ct_d='60 saniye tam yükte işlemcinin ısı ya da güç sınırı yüzünden yavaşlayıp yavaşlamadığını ölçer'; ct_title='İşlemci Yük Testi'; ct_sub='İşlemcinin uzun süren yükte ısı ya da güç sınırı yüzünden yavaşlayıp yavaşlamadığını ölçer.'; ct_during='Test sırasında'; ct_b1='İşlemci 60 saniye tam yükte çalışır; fanlar hızlanır, bilgisayar yavaşlayabilir.'; ct_b2='Yapılan iş, saat hızı, sıcaklık ve güç ölçülür. Hiçbir ayar değiştirilmez.'; ct_b3='Doğru sonuç için oyunları ve ağır programları kapatın. Dizüstüyse prize takın.'; ct_b4='İstediğiniz an durdurabilirsiniz. İşlemci ısı sınırında kalırsa test erken biter.'; ct_start='Testi başlat'; ct_src_on='Sıcaklık Core Temp''ten okunuyor.'; ct_src_ab='Sıcaklık Afterburner''dan okunuyor. İşlemcinin ısı sınırı buradan bilinmediği için Core Temp daha kesin sonuç verir.'; ct_nt_t='İşlemci sıcaklığı okunamıyor'; ct_nt_d='Test yavaşlamayı yine ölçer, ama nedenini söyleyemez. Sıcaklık ve güç için Core Temp gerekir.'; ct_nt_inst='Core Temp''i kur'; ct_nt_open='Core Temp''i aç'; ct_err_t='Test başlatılamadı'; ct_err_game='Bu oyun açık: {0}. Kapatıp yeniden deneyin.'; ct_err_compile='Yük bileşeni hazırlanamadı; ayrıntı işlem kaydında.'; ct_run='Tam yük sürüyor · {0} saniye kaldı'; ct_work='Yapılan iş'; ct_temp='İşlemci sıcaklığı'; ct_clock='Saat hızı'; ct_power='Güç'; ct_limit='sınır {0} °C'; ct_pct='%{0}'; ct_s='{0} sn'; ct_first='İlk 10 sn'; ct_last='Son 10 sn'; ct_r_ok='Yavaşlama yok'; ct_r_limit='İşlemci ısı sınırında çalışıyor; test sırasında yavaşlama ölçülmedi'; ct_r_heat='İşlemci ısındığı için yavaşlıyor: yapılan iş {0} düştü'; ct_r_power='İşlemci büyük olasılıkla güç sınırına takılıyor: yapılan iş {0} düştü'; ct_r_unclear='İşlemci yavaşladı ama nedeni kesin değil: yapılan iş {0} düştü'; ct_r_notemp='İşlemci yavaşladı, nedeni bilinmiyor: yapılan iş {0} düştü'; ct_d_drop='{0} saniye tam yükte yapılan iş {1} azaldı.'; ct_d_tmax='En yüksek sıcaklık {0} °C; sınır {1} °C.'; ct_d_tmax0='En yüksek sıcaklık {0} °C; sınır bilinmiyor.'; ct_d_not='Sıcaklık okunamadı.'; ct_d_watt='Güç {0} W''tan {1} W''a indi.'; ct_d_early='Isı sınırında kaldığı için test {0}. saniyede bitirildi.'; ct_a_heat_t='Ne yapılabilir?'; ct_a_heat_d='Soğutucunun ve fanların çalıştığına, tozlanmadığına bakın. Bilgisayar birkaç yıllıksa termal macunu yenilemek işe yarayabilir. Sonra testi yineleyip sonuçları karşılaştırın.'; ct_a_limit_t='Bu olağan olabilir'; ct_a_limit_d='Bazı işlemciler tam yükte bu sınırda çalışacak şekilde tasarlanmıştır. Hız daha ilk saniyede düşürülmüş de olabilir; bu test onu göremez. Daha iyi soğutma hızı artırabilir.'; ct_a_power_t='Bu bir arıza olmayabilir'; ct_a_power_d='Birçok işlemci yüksek gücü yalnız kısa süre kullanır; dizüstülerde bu düşüş olağandır. Dizüstünüz pildeyse prize takıp yineleyin.'; ct_a_unclear_t='Testi yineleyin'; ct_a_unclear_d='Ölçülen değerler ısı ile güç sınırını ayırmaya yetmedi ya da başka bir program araya girdi. Diğer programları kapatıp yeniden ölçün.'; ct_n_share='Test sırasında başka programlar işlemcinin yaklaşık {0} kadarını kullandı; sonuç daha az güvenilir.'; ct_n_bat='Test pille çalışırken yapıldı; prizdeki hız daha yüksek olabilir.'; ct_foot='Sonuç bu test yükü için geçerlidir; daha ağır bir yükte işlemci yine de yavaşlayabilir. Yapılan iş, ilk saniyelerdeki en iyi hıza göre yüzdedir.'
         ss_title='🛡️ Sistem ve Güvenlik Detayı'; desc_title='Açıklama Düzenle'; desc_deltip='Açıklamayı tamamen kaldırır.'; gen_lowlatency='🎮 Oyun / Düşük Gecikme'; gen_lowlatency_desc='Input lag azaltma, CPU/ağ optimizasyonu'
         mb_info='Bilgi'; mb_warn='Uyarı'; mb_confirm='Onay'; mb_success='Başarılı'
@@ -1285,6 +1286,7 @@ $global:Strings = @{
         su_g_anticheat='Anti-cheat'; su_g_anticheat_d='If turned off, games that require this protection may not start. It may need a restart after you turn it back on.'; su_g_guvenlik='Security'; su_g_guvenlik_d='If turned off, the icon and alerts of this security program may not appear.'; su_g_defender='Security'; su_g_defender_d='The Windows Security taskbar icon. Turning it off does not turn off Defender; only the icon disappears.'; su_g_ses='Audio'; su_g_ses_d='If turned off, sound effects, the audio panel or headphone detection may not work.'; su_g_dokunma='Touchpad'; su_g_dokunma_d='If turned off, multi-finger gestures and touchpad settings may not work.'; su_g_note='A badge marks known programs that may cause trouble when turned off; no badge does not mean "safe to turn off".'; su_del_title='Delete'; su_del_q='''{0}'' WILL BE PERMANENTLY DELETED! Are you sure?'; su_del_tip='If you only want to stop it from starting with Windows, turn the switch off instead of deleting; that can be undone.'
         au_e_list='The SHA256 list could not be downloaded. An update that cannot be verified is not installed.'; au_e_nosig='This release has no MrClean signature. The update was not installed.'; au_e_sig='The update signature does not match the MrClean key. The file may have been altered; the update was not installed.'; au_e_entry='The SHA256 list has no entry for {0}. The update was not installed.'; au_e_hash='The SHA256 hash of {0} does not match. The update was not installed.'; au_e_fail='The update failed:'; au_sig_ok='Signature verified'
         hw_sec_cpu='Processor'; hw_cpu_cores='Cores'; hw_cpu_cores_v='{0} cores / {1} threads'; hw_cpu_base='Base clock'; hw_cpu_l3='L3 cache'; hw_cpu_l3_one='shared by all cores'; hw_cpu_l3_n='split between core groups'; hw_cpu_virt='Virtualization'; hw_cpu_on='On'; hw_cpu_off='Off'; hw_cpu_unk='Could not be read'; hw_cpu_hvci='Memory Integrity'; hw_cpu_hvci_on='Running'; hw_cpu_hvci_d='security feature (HVCI)'; hw_cpu_plan='Power plan'; hw_cpu_ac='values when plugged in'; hw_cpu_max='Maximum state'; hw_cpu_min='Minimum state'; hw_cpu_boost='Boost'; hw_cpu_cap='Clock limit'; hw_cpu_cap_no='None'; hw_cpu_epp='Energy preference (EPP)'; hw_cpu_epp_d='0 = performance, 100 = saving'; hw_cpu_g_all='Cores'; hw_cpu_g_p='P-cores'; hw_cpu_g_e='E-cores'; hw_cpu_g_l='LP E-cores'; hw_cpu_g_n='Core group {0} · {1} MB L3'; hw_cpu_fav='Core Windows uses first'; hw_cpu_park='Parked (asleep at scan time): {0} cores. Windows wakes them when there is load.'; hw_cpu_tip='Core {0} · {1} threads'; hw_cpu_tip_f='used first by Windows'; hw_cpu_tip_p='parked'; hw_tag_power='Power plan'; hw_sum_warn_pw='In the power plan: {0}'; ha_cpu_ok_t='The power plan does not limit the processor'; ha_cpu_boost_t='Processor boost is off'; ha_cpu_boost_d='The processor cannot go above its base clock ({0} MHz). This comes from the active power plan.'; ha_cpu_boost_s='boost is off'; ha_cpu_max_t='The processor is limited to {0}%'; ha_cpu_max_d='"Maximum processor state" in the active power plan is not 100%. Even 99% turns boost off on many processors.'; ha_cpu_cap_t='The processor clock is limited to {0} MHz'; ha_cpu_cap_d='"Maximum processor frequency" is set in the active power plan.'
+        to_mt='Memory Test'; to_mt_d='Measures RAM latency and speed and compares them with your previous result'; mt_title='Memory Test'; mt_sub='Measures RAM latency and speed.'; mt_b1='Usually takes 5–15 seconds. The computer may feel slower meanwhile.'; mt_b2='Temporarily uses up to 2 GB of free memory and gives it back at the end. No setting is changed.'; mt_b3='For an accurate result, close games, the browser and other benchmark programs.'; mt_b4='Run it before and after changing XMP / EXPO or a RAM setting to see the difference.'; mt_last='Last result: {0} · {1} · latency {2} · read {3}'; mt_run0='Measuring RAM latency (1 / 3)'; mt_run1='Measuring read, write and copy speed (2 / 3)'; mt_run2='Measuring cache latency (3 / 3)'; mt_wait='Do not open other programs until the test ends.'; mt_lat='RAM latency'; mt_rd='Read'; mt_wr='Write'; mt_cp='Copy'; mt_lat_s='latency'; mt_rd_s='read'; mt_wr_s='write'; mt_cp_s='copy'; mt_nodiff='No difference'; mt_shorter='{0} shorter'; mt_longer='{0} longer'; mt_faster='{0} faster'; mt_slower='{0} slower'; mt_prev='Previous: {0}'; mt_cache='Processor cache latency'; mt_mem='Memory'; mt_type='Type and speed'; mt_mods='Modules'; mt_cpu='Processor'; mt_foot='Lower is better for latency, higher is better for speed. Every program measures differently, so compare the results with your own previous result, not with values from programs such as AIDA64.'; mt_h_first='RAM latency {0}, read speed {1}'; mt_s_first='This is your first result. Change a RAM setting and repeat the test to see the difference here.'; mt_h_same='Same as before: no measurable difference'; mt_s_same='The values are within 5% of the previous result. A difference this small can come from the test itself.'; mt_h_better='Memory is faster than before: {0}'; mt_h_worse='Memory is slower than before: {0}'; mt_h_mixed='Some values improved, others got worse'; mt_s_cfg='The previous result was with {0}, this one with {1}.'; mt_s_time='Previous result: {0}.'; mt_s_fps='This difference is memory speed; measure the FPS difference in games with Game Sessions.'; mt_s_worse='If you did not change a RAM setting, a background program may have lowered the result; close it and repeat the test.'; mt_n_spread='Latency varied during the test. Close background programs and repeat the test.'; mt_n_bat='The computer is on battery. Plug it in and repeat for an accurate result.'; mt_err_mem='Not enough free memory: {0} GB. Close open programs and try again.'; mt_err_compile='The test component could not be prepared; see the log for details.'; mt_err_busy='The previous test is still closing. Try again in a few seconds.'
         to_ct='Processor Load Test'; to_ct_d='Measures whether the processor slows down because of heat or power limits during 60 seconds of full load'; ct_title='Processor Load Test'; ct_sub='Measures whether the processor slows down under sustained load because of heat or power limits.'; ct_during='During the test'; ct_b1='The processor runs at full load for 60 seconds; fans speed up and the computer may feel slower.'; ct_b2='Work done, clock speed, temperature and power are measured. No setting is changed.'; ct_b3='For an accurate result, close games and heavy programs. Plug in a laptop.'; ct_b4='You can stop at any time. If the processor stays at its heat limit, the test ends early.'; ct_start='Start test'; ct_src_on='Temperature is read from Core Temp.'; ct_src_ab='Temperature is read from Afterburner. It does not report the processor''s heat limit, so Core Temp gives a more certain result.'; ct_nt_t='Processor temperature cannot be read'; ct_nt_d='The test still measures slowdown but cannot tell the cause. Core Temp is needed for temperature and power.'; ct_nt_inst='Install Core Temp'; ct_nt_open='Open Core Temp'; ct_err_t='The test could not start'; ct_err_game='This game is running: {0}. Close it and try again.'; ct_err_compile='The load component could not be prepared; see the log for details.'; ct_run='Full load running · {0} seconds left'; ct_work='Work done'; ct_temp='Processor temperature'; ct_clock='Clock speed'; ct_power='Power'; ct_limit='limit {0} °C'; ct_pct='{0}%'; ct_s='{0} s'; ct_first='First 10 s'; ct_last='Last 10 s'; ct_r_ok='No slowdown'; ct_r_limit='The processor runs at its heat limit; no slowdown was measured during the test'; ct_r_heat='The processor slows down because of heat: work done fell by {0}'; ct_r_power='The processor most likely hits a power limit: work done fell by {0}'; ct_r_unclear='The processor slowed down but the cause is uncertain: work done fell by {0}'; ct_r_notemp='The processor slowed down, cause unknown: work done fell by {0}'; ct_d_drop='Work done fell by {1} over {0} seconds of full load.'; ct_d_tmax='Highest temperature {0} °C; limit {1} °C.'; ct_d_tmax0='Highest temperature {0} °C; limit unknown.'; ct_d_not='Temperature could not be read.'; ct_d_watt='Power fell from {0} W to {1} W.'; ct_d_early='The test ended after {0} seconds because it stayed at the heat limit.'; ct_a_heat_t='What can be done?'; ct_a_heat_d='Check that the cooler and fans work and are free of dust. If the computer is a few years old, replacing the thermal paste may help. Then repeat the test and compare the results.'; ct_a_limit_t='This can be normal'; ct_a_limit_d='Some processors are designed to run at this limit under full load. The speed may also have been reduced in the very first second, which this test cannot see. Better cooling may raise the speed.'; ct_a_power_t='This may not be a fault'; ct_a_power_d='Many processors use high power only for a short time; this drop is normal on laptops. If your laptop is on battery, plug it in and repeat.'; ct_a_unclear_t='Repeat the test'; ct_a_unclear_d='The measured values were not enough to tell heat from a power limit, or another program interfered. Close other programs and measure again.'; ct_n_share='Other programs used about {0} of the processor during the test; the result is less reliable.'; ct_n_bat='The test ran on battery; speed may be higher when plugged in.'; ct_foot='The result applies to this test load; the processor may still slow down under a heavier one. Work done is a percentage of the best speed in the first seconds.'
         ss_title='🛡️ System and Security Details'; desc_title='Edit Description'; desc_deltip='Removes the description completely.'; gen_lowlatency='🎮 Gaming / Low Latency'; gen_lowlatency_desc='Reduce input lag, CPU/network optimization'
         mb_info='Information'; mb_warn='Warning'; mb_confirm='Confirm'; mb_success='Success'
@@ -1419,6 +1421,7 @@ $global:Strings = @{
         su_g_anticheat='Anti-triche'; su_g_anticheat_d='Si vous le désactivez, les jeux qui exigent cette protection peuvent ne pas démarrer. Un redémarrage peut être nécessaire après réactivation.'; su_g_guvenlik='Sécurité'; su_g_guvenlik_d='Si vous le désactivez, l''icône et les alertes de ce logiciel de sécurité peuvent ne plus s''afficher.'; su_g_defender='Sécurité'; su_g_defender_d='L''icône de Sécurité Windows dans la barre des tâches. La désactiver ne désactive pas Defender ; seule l''icône disparaît.'; su_g_ses='Audio'; su_g_ses_d='Si vous le désactivez, les effets sonores, le panneau audio ou la détection du casque peuvent ne plus fonctionner.'; su_g_dokunma='Pavé tactile'; su_g_dokunma_d='Si vous le désactivez, les gestes à plusieurs doigts et les réglages du pavé tactile peuvent ne plus fonctionner.'; su_g_note='Un badge signale les programmes connus dont la désactivation peut poser problème ; l''absence de badge ne signifie pas « sans risque ».'; su_del_title='Supprimer'; su_del_q='''{0}'' SERA SUPPRIMÉ DÉFINITIVEMENT ! Êtes-vous sûr ?'; su_del_tip='Si vous voulez seulement l''empêcher de démarrer avec Windows, désactivez-le au lieu de le supprimer ; c''est réversible.'
         au_e_list='La liste SHA256 n''a pas pu être téléchargée. Une mise à jour non vérifiable n''est pas installée.'; au_e_nosig='Cette version n''a pas de signature MrClean. La mise à jour n''a pas été installée.'; au_e_sig='La signature de la mise à jour ne correspond pas à la clé MrClean. Le fichier a peut-être été modifié ; la mise à jour n''a pas été installée.'; au_e_entry='La liste SHA256 ne contient pas {0}. La mise à jour n''a pas été installée.'; au_e_hash='L''empreinte SHA256 de {0} ne correspond pas. La mise à jour n''a pas été installée.'; au_e_fail='La mise à jour a échoué :'; au_sig_ok='Signature vérifiée'
         hw_sec_cpu='Processeur'; hw_cpu_cores='Cœurs'; hw_cpu_cores_v='{0} cœurs / {1} threads'; hw_cpu_base='Fréquence de base'; hw_cpu_l3='Cache L3'; hw_cpu_l3_one='partagé par tous les cœurs'; hw_cpu_l3_n='réparti entre groupes de cœurs'; hw_cpu_virt='Virtualisation'; hw_cpu_on='Activé'; hw_cpu_off='Désactivé'; hw_cpu_unk='Illisible'; hw_cpu_hvci='Intégrité de la mémoire'; hw_cpu_hvci_on='Active'; hw_cpu_hvci_d='fonction de sécurité (HVCI)'; hw_cpu_plan='Mode d''alimentation'; hw_cpu_ac='valeurs sur secteur'; hw_cpu_max='État maximal'; hw_cpu_min='État minimal'; hw_cpu_boost='Boost'; hw_cpu_cap='Limite de fréquence'; hw_cpu_cap_no='Aucune'; hw_cpu_epp='Préférence (EPP)'; hw_cpu_epp_d='0 = performances, 100 = économie'; hw_cpu_g_all='Cœurs'; hw_cpu_g_p='Cœurs P'; hw_cpu_g_e='Cœurs E'; hw_cpu_g_l='Cœurs LP-E'; hw_cpu_g_n='Groupe de cœurs {0} · {1} MB L3'; hw_cpu_fav='Cœur utilisé en priorité par Windows'; hw_cpu_park='Parqués (en veille lors de l''analyse) : {0} cœurs. Windows les réveille en cas de charge.'; hw_cpu_tip='Cœur {0} · {1} threads'; hw_cpu_tip_f='utilisé en priorité par Windows'; hw_cpu_tip_p='parqué'; hw_tag_power='Mode d''alimentation'; hw_sum_warn_pw='Dans le mode d''alimentation : {0}'; ha_cpu_ok_t='Le mode d''alimentation ne limite pas le processeur'; ha_cpu_boost_t='Le boost du processeur est désactivé'; ha_cpu_boost_d='Le processeur ne peut pas dépasser sa fréquence de base ({0} MHz). Cela vient du mode d''alimentation actif.'; ha_cpu_boost_s='boost désactivé'; ha_cpu_max_t='Le processeur est limité à {0} %'; ha_cpu_max_d='« État maximal du processeur » du mode d''alimentation actif n''est pas à 100 %. Même 99 % désactive le boost sur de nombreux processeurs.'; ha_cpu_cap_t='La fréquence du processeur est limitée à {0} MHz'; ha_cpu_cap_d='« Fréquence maximale du processeur » est définie dans le mode d''alimentation actif.'
+        to_mt='Test de la mémoire'; to_mt_d='Mesure la latence et la vitesse de la RAM et les compare à votre mesure précédente'; mt_title='Test de la mémoire'; mt_sub='Mesure la latence et la vitesse de la RAM.'; mt_b1='Dure en général de 5 à 15 secondes. L''ordinateur peut ralentir pendant ce temps.'; mt_b2='Utilise temporairement jusqu''à 2 Go de mémoire libre et les rend à la fin. Aucun réglage n''est modifié.'; mt_b3='Pour un résultat juste, fermez les jeux, le navigateur et les autres programmes de mesure.'; mt_b4='Lancez-le avant et après un changement XMP / EXPO ou de réglage de la RAM pour voir la différence.'; mt_last='Dernière mesure : {0} · {1} · latence {2} · lecture {3}'; mt_run0='Mesure de la latence de la RAM (1 / 3)'; mt_run1='Mesure de la lecture, de l''écriture et de la copie (2 / 3)'; mt_run2='Mesure de la latence du cache (3 / 3)'; mt_wait='N''ouvrez pas d''autre programme avant la fin du test.'; mt_lat='Latence de la RAM'; mt_rd='Lecture'; mt_wr='Écriture'; mt_cp='Copie'; mt_lat_s='latence'; mt_rd_s='lecture'; mt_wr_s='écriture'; mt_cp_s='copie'; mt_nodiff='Aucune différence'; mt_shorter='{0} plus courte'; mt_longer='{0} plus longue'; mt_faster='{0} plus rapide'; mt_slower='{0} plus lente'; mt_prev='Précédent : {0}'; mt_cache='Latence du cache du processeur'; mt_mem='Mémoire'; mt_type='Type et vitesse'; mt_mods='Modules'; mt_cpu='Processeur'; mt_foot='Une latence basse et une vitesse élevée sont préférables. Chaque programme mesure différemment : comparez les résultats à votre propre mesure précédente, pas aux valeurs de programmes comme AIDA64.'; mt_h_first='Latence de la RAM {0}, vitesse de lecture {1}'; mt_s_first='C''est votre première mesure. Changez un réglage de la RAM et relancez le test pour voir la différence ici.'; mt_h_same='Identique à la précédente : aucune différence mesurable'; mt_s_same='Les valeurs sont à moins de 5 % de la mesure précédente. Un écart aussi faible peut venir du test lui-même.'; mt_h_better='Mémoire plus rapide qu''avant : {0}'; mt_h_worse='Mémoire plus lente qu''avant : {0}'; mt_h_mixed='Certaines valeurs se sont améliorées, d''autres ont baissé'; mt_s_cfg='La mesure précédente était en {0}, celle-ci en {1}.'; mt_s_time='Mesure précédente : {0}.'; mt_s_fps='Cet écart concerne la vitesse de la mémoire ; mesurez l''écart de FPS en jeu avec Sessions de jeu.'; mt_s_worse='Si vous n''avez pas changé de réglage de la RAM, un programme en arrière-plan a pu baisser le résultat ; fermez-le et relancez le test.'; mt_n_spread='La latence a varié pendant le test. Fermez les programmes en arrière-plan et relancez le test.'; mt_n_bat='L''ordinateur est sur batterie. Branchez-le et relancez pour un résultat juste.'; mt_err_mem='Mémoire libre insuffisante : {0} Go. Fermez des programmes et réessayez.'; mt_err_compile='Le composant de mesure n''a pas pu être préparé ; voir le journal.'; mt_err_busy='Le test précédent se ferme encore. Réessayez dans quelques secondes.'
         to_ct='Test de charge du processeur'; to_ct_d='Mesure si le processeur ralentit à cause de la chaleur ou d''une limite de puissance pendant 60 secondes à pleine charge'; ct_title='Test de charge du processeur'; ct_sub='Mesure si le processeur ralentit sous une charge prolongée à cause de la chaleur ou d''une limite de puissance.'; ct_during='Pendant le test'; ct_b1='Le processeur tourne à pleine charge pendant 60 secondes ; les ventilateurs accélèrent et l''ordinateur peut ralentir.'; ct_b2='Le travail effectué, la fréquence, la température et la puissance sont mesurés. Aucun réglage n''est modifié.'; ct_b3='Pour un résultat juste, fermez les jeux et les programmes lourds. Branchez l''ordinateur portable.'; ct_b4='Vous pouvez arrêter à tout moment. Si le processeur reste à sa limite de température, le test se termine plus tôt.'; ct_start='Démarrer le test'; ct_src_on='La température est lue depuis Core Temp.'; ct_src_ab='La température est lue depuis Afterburner. Il n''indique pas la limite de température du processeur ; Core Temp donne un résultat plus sûr.'; ct_nt_t='Température du processeur illisible'; ct_nt_d='Le test mesure quand même le ralentissement, mais pas sa cause. Core Temp est nécessaire pour la température et la puissance.'; ct_nt_inst='Installer Core Temp'; ct_nt_open='Ouvrir Core Temp'; ct_err_t='Le test n''a pas pu démarrer'; ct_err_game='Ce jeu est ouvert : {0}. Fermez-le et réessayez.'; ct_err_compile='Le composant de charge n''a pas pu être préparé ; détails dans le journal.'; ct_run='Pleine charge en cours · {0} secondes restantes'; ct_work='Travail effectué'; ct_temp='Température du processeur'; ct_clock='Fréquence'; ct_power='Puissance'; ct_limit='limite {0} °C'; ct_pct='{0} %'; ct_s='{0} s'; ct_first='10 premières s'; ct_last='10 dernières s'; ct_r_ok='Aucun ralentissement'; ct_r_limit='Le processeur est à sa limite de température ; aucun ralentissement mesuré pendant le test'; ct_r_heat='Le processeur ralentit à cause de la chaleur : travail effectué en baisse de {0}'; ct_r_power='Le processeur atteint très probablement une limite de puissance : travail effectué en baisse de {0}'; ct_r_unclear='Le processeur a ralenti, mais la cause est incertaine : travail effectué en baisse de {0}'; ct_r_notemp='Le processeur a ralenti, cause inconnue : travail effectué en baisse de {0}'; ct_d_drop='Le travail effectué a baissé de {1} en {0} secondes à pleine charge.'; ct_d_tmax='Température maximale {0} °C ; limite {1} °C.'; ct_d_tmax0='Température maximale {0} °C ; limite inconnue.'; ct_d_not='La température n''a pas pu être lue.'; ct_d_watt='La puissance est passée de {0} W à {1} W.'; ct_d_early='Le test s''est terminé après {0} secondes, car la limite de température était maintenue.'; ct_a_heat_t='Que faire ?'; ct_a_heat_d='Vérifiez que le refroidisseur et les ventilateurs fonctionnent et ne sont pas poussiéreux. Si l''ordinateur a quelques années, remplacer la pâte thermique peut aider. Refaites ensuite le test et comparez.'; ct_a_limit_t='Cela peut être normal'; ct_a_limit_d='Certains processeurs sont conçus pour fonctionner à cette limite à pleine charge. La fréquence a aussi pu être réduite dès la première seconde, ce que ce test ne voit pas. Un meilleur refroidissement peut l''augmenter.'; ct_a_power_t='Ce n''est pas forcément une panne'; ct_a_power_d='De nombreux processeurs n''utilisent une puissance élevée que brièvement ; cette baisse est normale sur les portables. Si le vôtre est sur batterie, branchez-le et recommencez.'; ct_a_unclear_t='Refaites le test'; ct_a_unclear_d='Les valeurs mesurées ne suffisent pas à distinguer la chaleur d''une limite de puissance, ou un autre programme a interféré. Fermez les autres programmes et recommencez.'; ct_n_share='D''autres programmes ont utilisé environ {0} du processeur pendant le test ; le résultat est moins fiable.'; ct_n_bat='Le test a été fait sur batterie ; la vitesse peut être plus élevée sur secteur.'; ct_foot='Le résultat vaut pour cette charge de test ; le processeur peut tout de même ralentir sous une charge plus lourde. Le travail effectué est un pourcentage de la meilleure vitesse des premières secondes.'
         ss_title='🛡️ Détails système et sécurité'; desc_title='Modifier la description'; desc_deltip='Supprime complètement la description.'; gen_lowlatency='🎮 Jeu / Faible latence'; gen_lowlatency_desc='Réduction du lag, optimisation CPU/réseau'
         mb_info='Information'; mb_warn='Avertissement'; mb_confirm='Confirmation'; mb_success='Succès'
@@ -8010,6 +8013,9 @@ $xaml = @"
                                     <Button x:Name="btnCpuLoad" Style="{StaticResource ToolCardBtn}" ToolTip="@@to_ct_d@@">
                                         <StackPanel> <Border Style="{StaticResource ToolCardIconBox}"><TextBlock Style="{StaticResource ToolCardIcon}" Text="&#xE950;"/></Border> <TextBlock Text="@@to_ct@@" Style="{StaticResource ToolCardTitle}"/> <TextBlock Text="@@to_ct_d@@" Style="{StaticResource ToolCardDesc}"/> </StackPanel>
                                     </Button>
+                                    <Button x:Name="btnMemTest" Style="{StaticResource ToolCardBtn}" ToolTip="@@to_mt_d@@">
+                                        <StackPanel> <Border Style="{StaticResource ToolCardIconBox}"><TextBlock Style="{StaticResource ToolCardIcon}" Text="&#xE964;"/></Border> <TextBlock Text="@@to_mt@@" Style="{StaticResource ToolCardTitle}"/> <TextBlock Text="@@to_mt_d@@" Style="{StaticResource ToolCardDesc}"/> </StackPanel>
+                                    </Button>
                                 </UniformGrid>
                                 <TextBlock Text="@@to_grp_system@@" Style="{StaticResource NavCaption}" Margin="0,10,0,10"/>
                                 <UniformGrid Columns="3" Margin="0,0,-12,0">
@@ -10696,6 +10702,7 @@ $btnNetQuality   = $Win.FindName('btnNetQuality')
 $btnDpcLatency   = $Win.FindName('btnDpcLatency')
 $btnGameSessions = $Win.FindName('btnGameSessions')
 $btnCpuLoad      = $Win.FindName('btnCpuLoad')
+$btnMemTest      = $Win.FindName('btnMemTest')
 $btnAudioProfile = $Win.FindName('btnAudioProfile')
 $btnActivityLog = $Win.FindName('btnActivityLog')
 $btnDriverBackup = $Win.FindName('btnDriverBackup')
@@ -26510,6 +26517,404 @@ $($global:SubTheme)
     }
 }
 
+# ================= §207: Bellek Testi (Onizleme41 onayli) =================
+# RAM gecikmesi, okuma / yazma / kopyalama hizi, L1 / L2 / L3 gecikmesi. Ayar degistirmez; bellegi bitince geri verir.
+# RAM gecikmesi: 512 MB alan, 8 MB'lik bolgeler, bolge icinde her 128 baytta bir satir rastgele sirayla; her okuma oncekinin sonucuna baglidir,
+#   bu yuzden islemci siradakini onceden getiremez. Yol her adresi bir kez gezer (her olcumden once sayilir). 3 ayri alan x 5 tur, ortanca.
+# Adim ve bolge kucultulurse on getirme sonucu bozar (64 bayt adim: 42 ns, 32 KB bolge: 59 ns; dogrusu 67-68 ns).
+$script:MrCleanMemTestCode = @"
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Threading;
+
+public static unsafe class MrCleanMemTest {
+    [DllImport("kernel32.dll")] static extern IntPtr GetCurrentThread();
+    [DllImport("kernel32.dll")] static extern UIntPtr SetThreadAffinityMask(IntPtr h, UIntPtr m);
+    [DllImport("kernel32.dll")] static extern bool SetThreadInformation(IntPtr h, int cls, ref Qos q, int size);
+    [DllImport("kernel32.dll")] static extern bool GlobalMemoryStatusEx(ref Mse m);
+    [DllImport("kernel32.dll")] static extern bool GetLogicalProcessorInformationEx(int rel, IntPtr b, ref uint len);
+    [DllImport("kernel32.dll", EntryPoint = "RtlFillMemory")] static extern void Fill(byte* d, UIntPtr n, byte v);
+    [StructLayout(LayoutKind.Sequential)] struct Qos { public uint Version, ControlMask, StateMask; }
+    [StructLayout(LayoutKind.Sequential)] struct Mse { public uint Len, Load; public ulong Tot, Avail, TotP, AvailP, TotV, AvailV, Ext; }
+    class Halt : Exception { }
+
+    const long MB = 1048576;
+    static volatile bool stop;
+    static volatile bool running;
+    static volatile int phase, progress;
+    static volatile string error = "";
+    static long sink;
+    // Lat, Rd, Wr, Cp, L1, L2, L3, Spread (yuzde): olculmeyen 0
+    static double[] res = new double[8];
+    public static bool Running { get { return running; } }
+    public static int Phase { get { return phase; } }
+    public static int Progress { get { return progress; } }
+    public static string Error { get { return error; } }
+    public static double[] Results { get { return (double[])res.Clone(); } }
+    public static long AvailMB { get { Mse m = new Mse(); m.Len = 64; return GlobalMemoryStatusEx(ref m) ? (long)(Math.Min(m.Avail, m.AvailP) / 1048576) : 0; } }
+    public static void Stop() { stop = true; }
+
+    // Verilen mantiksal islemcinin (grup 0) L1 veri / L2 / L3 boyutu, bayt
+    public static long[] Caches(int lp) {
+        long[] c = new long[4]; uint n = 0; GetLogicalProcessorInformationEx(2, IntPtr.Zero, ref n);
+        if (n == 0) return c;
+        IntPtr p = Marshal.AllocHGlobal((int)n);
+        try {
+            if (GetLogicalProcessorInformationEx(2, p, ref n))
+                for (int i = 0; i < n; i += Marshal.ReadInt32(p, i + 4)) {
+                    int lv = Marshal.ReadByte(p, i + 8), ty = Marshal.ReadInt32(p, i + 16);
+                    if (lv < 1 || lv > 3 || ty == 1 || Marshal.ReadInt16(p, i + 48) != 0 || ((Marshal.ReadInt64(p, i + 40) >> lp) & 1) == 0) continue;
+                    c[lv] = (uint)Marshal.ReadInt32(p, i + 12);
+                }
+        } finally { Marshal.FreeHGlobal(p); }
+        return c;
+    }
+
+    static void Chk() { if (stop) throw new Halt(); }
+    static void NoThrottle() { try { Qos q = new Qos(); q.Version = 1; q.ControlMask = 1; q.StateMask = 0; SetThreadInformation(GetCurrentThread(), 3, ref q, 12); } catch { } }
+    static byte* Align(IntPtr p) { return (byte*)(((long)p + 65535) & ~65535L); }
+    static double Med(double[] v) { double[] s = (double[])v.Clone(); Array.Sort(s); return s[s.Length / 2]; }
+
+    // Bir alandaki gecikme (ns)
+    static double Chain(long bytes, int win, int stride, int steps, int rounds, int seed) {
+        int per = win / stride, wn = (int)(bytes / win); long n = (long)per * wn;
+        Random r = new Random(seed); int[] o = new int[per];
+        IntPtr h = Marshal.AllocHGlobal(new IntPtr(bytes + 65536));
+        try {
+            byte* b = Align(h); byte* first = null; byte* prev = null;
+            for (int w = 0; w < wn; w++) {
+                Chk(); byte* wb = b + (long)w * win; Fill(wb, (UIntPtr)(uint)win, 1);
+                for (int i = 0; i < per; i++) o[i] = i;
+                for (int i = per - 1; i > 0; i--) { int j = r.Next(i + 1); int t = o[i]; o[i] = o[j]; o[j] = t; }
+                for (int i = 0; i < per; i++) { byte* c = wb + (long)o[i] * stride; if (prev == null) first = c; else *(void**)prev = c; prev = c; }
+            }
+            *(void**)prev = first;
+            void** q = (void**)first; long seen = 0;
+            do { q = (void**)*q; seen++; } while (q != (void**)first && seen <= n);
+            if (seen != n) throw new InvalidOperationException("zincir " + seen + " / " + n);
+            double[] v = new double[rounds];
+            for (int z = 0; z < rounds; z++) {
+                Chk(); long t0 = Stopwatch.GetTimestamp();
+                for (int i = 0; i < steps; i += 8) { q = (void**)*q; q = (void**)*q; q = (void**)*q; q = (void**)*q; q = (void**)*q; q = (void**)*q; q = (void**)*q; q = (void**)*q; }
+                v[z] = (Stopwatch.GetTimestamp() - t0) * 1e9 / Stopwatch.Frequency / steps;
+            }
+            sink += (long)q; return Med(v);
+        } finally { Marshal.FreeHGlobal(h); }
+    }
+
+    static void Read(long* p, long n) {
+        long a = 0, b = 0, c = 0, d = 0; long* e = p + n;
+        for (; p < e; p += 8) { a += p[0] + p[1]; b += p[2] + p[3]; c += p[4] + p[5]; d += p[6] + p[7]; }
+        Interlocked.Add(ref sink, a + b + c + d);
+    }
+    static void Pass(int mode, byte* s, byte* d, long per, int z) {
+        if (mode == 0) Read((long*)s, per / 8); else if (mode == 1) Fill(s, (UIntPtr)(ulong)per, (byte)z); else Buffer.MemoryCopy(s, d, per, per);
+    }
+    // 0 okuma, 1 yazma, 2 kopyalama: GB/s (10^9 bayt; kopyalamada kopyalanan bayt). 7 turun ortancasi
+    static double Speed(int mode, IntPtr[] src, IntPtr[] dst, long per) {
+        int th = src.Length; double[] v = new double[7];
+        for (int k = 0; k < v.Length; k++) {
+            Chk(); Thread[] t = new Thread[th]; Exception bad = null;
+            using (ManualResetEvent go = new ManualResetEvent(false)) using (CountdownEvent rdy = new CountdownEvent(th)) {
+                for (int i = 0; i < th; i++) {
+                    int x = i;
+                    t[i] = new Thread(() => { NoThrottle(); rdy.Signal(); go.WaitOne(); try { for (int z = 0; z < 3 && !stop; z++) Pass(mode, Align(src[x]), Align(dst[x]), per, z); } catch (Exception e) { bad = e; } });
+                    t[i].IsBackground = true; t[i].Start();
+                }
+                rdy.Wait(); long t0 = Stopwatch.GetTimestamp(); go.Set(); foreach (Thread y in t) y.Join();
+                v[k] = (double)per * th * 3 / ((Stopwatch.GetTimestamp() - t0) / (double)Stopwatch.Frequency) / 1e9;
+            }
+            if (bad != null) throw bad;
+        }
+        return Med(v);
+    }
+
+    static void Measure(int lp, int threads, long copyMB) {
+        long[] c = Caches(lp); double[] m = new double[3];
+        Chain(16384, 16384, 64, 40000000, 1, 1);    // islemciyi tam hiza cikar
+        phase = 0;
+        for (int i = 0; i < 3; i++) { m[i] = Chain(512 * MB, (int)(8 * MB), 128, 2097152, 5, 7 + i); progress = 14 * (i + 1); }
+        res[0] = Med(m); Array.Sort(m); res[7] = 100 * (m[2] - m[0]) / m[1];
+        phase = 1; long per = (copyMB * MB / threads) & ~65535L;
+        IntPtr[] s = new IntPtr[threads], d = new IntPtr[threads];
+        try {
+            for (int i = 0; i < threads; i++) {
+                Chk(); s[i] = Marshal.AllocHGlobal(new IntPtr(per + 65536)); d[i] = Marshal.AllocHGlobal(new IntPtr(per + 65536));
+                Fill(Align(s[i]), (UIntPtr)(ulong)per, 1); Fill(Align(d[i]), (UIntPtr)(ulong)per, 1);
+            }
+            for (int k = 0; k < 3; k++) { res[1 + k] = Speed(k, s, d, per); progress = 42 + 15 * (k + 1); }
+        } finally { for (int i = 0; i < threads; i++) { if (s[i] != IntPtr.Zero) Marshal.FreeHGlobal(s[i]); if (d[i] != IntPtr.Zero) Marshal.FreeHGlobal(d[i]); } }
+        phase = 2;
+        long b1 = c[1] / 2, b2 = c[2] / 2, b3 = Math.Min(c[2] * 4, c[3] / 2);
+        if (b1 >= 8192) res[4] = Chain(b1, (int)b1, 64, 8000000, 5, 3);
+        progress = 91;
+        if (b2 > c[1]) res[5] = Chain(b2, (int)b2, 64, 4000000, 5, 4);
+        progress = 95;
+        if (b3 > c[2]) { b3 &= ~65535L; res[6] = Chain(b3, (int)b3, 64, 4000000, 5, 5); }
+        progress = 100;
+    }
+
+    // lp: gecikmenin olculecegi mantiksal islemci (grup 0)
+    public static bool Start(int lp, int threads, long copyMB) {
+        if (running) return false;
+        running = true; stop = false; error = ""; phase = 0; progress = 0; res = new double[8];
+        Thread t = new Thread(() => {
+            try {
+                NoThrottle(); SetThreadAffinityMask(GetCurrentThread(), (UIntPtr)(1UL << lp)); Thread.Sleep(0);
+                Measure(lp, threads, copyMB);
+            }
+            catch (Halt) { error = "stop"; }
+            catch (OutOfMemoryException) { error = "mem"; }
+            catch (Exception e) { error = e.Message; }
+            finally { running = false; }
+        });
+        t.IsBackground = true; t.Priority = ThreadPriority.AboveNormal; t.Start(); return true;
+    }
+}
+"@
+function Initialize-MrCleanMemTestType {
+    if ('MrCleanMemTest' -as [type]) { return $true }
+    try {
+        $cp = New-Object System.CodeDom.Compiler.CompilerParameters; $cp.CompilerOptions = '/optimize+ /unsafe'; $cp.GenerateInMemory = $true
+        foreach ($r in 'System.dll', 'System.Core.dll') { [void]$cp.ReferencedAssemblies.Add($r) }
+        Add-Type -TypeDefinition $script:MrCleanMemTestCode -CompilerParameters $cp -ErrorAction Stop; return $true
+    } catch { WpfLog "[Bellek Testi] derlenemedi: $($_.Exception.Message)"; return $false }
+}
+# Gecikme en hizli cekirdek turunde (Intel'de P), olabilirse ilk cekirdek disinda olculur
+function Get-MrCleanMemTestCpu {
+    $r = @{ Lp = 0; Cores = [math]::Max(1, [int]([Environment]::ProcessorCount / 2)); L3 = 0 }
+    try {
+        $c = @([MrCleanCpuTopo]::Read() | Where-Object { $_[0] -eq 0 -and $_[1] -lt 64 })
+        if ($c.Count) {
+            $r.Cores = @($c | ForEach-Object { $_[2] } | Sort-Object -Unique).Count
+            $mx = ($c | ForEach-Object { $_[3] } | Measure-Object -Maximum).Maximum
+            $p = @($c | Where-Object { $_[3] -eq $mx } | Sort-Object { $_[1] }); $q = @($p | Where-Object { $_[2] -ne $p[0][2] })
+            $r.Lp = if ($q.Count) { $q[0][1] } else { $p[0][1] }
+            $r.L3 = [int](($c | Where-Object { $_[6] -ge 0 } | Group-Object { $_[6] } | ForEach-Object { $_.Group[0][7] } | Measure-Object -Sum).Sum)
+        }
+    } catch {}
+    return $r
+}
+function Get-MrCleanMemTestInfo {
+    $r = @{ Cpu = ''; Type = ''; Speed = 0; Mods = '' }
+    try { $r.Cpu = ("$((Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -ErrorAction Stop).ProcessorNameString)".Trim() -replace '\s+', ' ') -replace '\s+\d+-Core Processor.*$', '' } catch {}
+    try {
+        $m = @(Get-CimInstance Win32_PhysicalMemory -ErrorAction Stop)
+        if ($m.Count) {
+            $r.Type = Get-MrCleanDdrName ([int]$m[0].SMBIOSMemoryType); $r.Speed = [int]($m | Measure-Object ConfiguredClockSpeed -Minimum).Minimum
+            $r.Mods = @($m | Group-Object Capacity | ForEach-Object { '{0} × {1:N0} GB' -f $_.Count, ([double]$_.Name / 1GB) }) -join ' + '
+        }
+    } catch { WpfLog "[Bellek Testi] modul bilgisi okunamadi: $($_.Exception.Message)" }
+    return $r
+}
+function Get-MrCleanMemLabel($R) { $t = if ($R.Type) { "$($R.Type)" } else { 'RAM' }; if ([int]$R.Speed -gt 0) { return "$t-$($R.Speed)" }; return $t }
+# Gecmis: %APPDATA%\MrClean\mem_test.json, eskiden yeniye en cok 20 kayit
+function Get-MrCleanMemHistory {
+    $p = Join-Path $AppDataPath 'mem_test.json'
+    if (-not (Test-Path -LiteralPath $p)) { return }
+    try { $j = [IO.File]::ReadAllText($p) | ConvertFrom-Json; foreach ($q in $j) { if ([double]$q.Lat -gt 0 -and [double]$q.Rd -gt 0) { $q } } } catch { WpfLog "[Bellek Testi] gecmis okunamadi: $($_.Exception.Message)" }
+}
+# Yalniz hesap. Fark %5'ten kucukse "yok" (0); 1 = iyi, -1 = kotu. Kind: first | same | better | worse | mixed
+function Get-MrCleanMemCompare($Now, $Old) {
+    $r = @{ Kind = 'first'; Sign = @{}; Pct = @{} }
+    if (-not $Old) { return $r }
+    foreach ($k in 'Lat', 'Rd', 'Wr', 'Cp') {
+        $o = [double]$Old.$k; $p = if ($o -gt 0) { 100 * ([double]$Now.$k - $o) / $o } else { 0.0 }
+        $r.Pct[$k] = $p; $r.Sign[$k] = if ([math]::Abs($p) -lt 5) { 0 } elseif (($p -lt 0) -eq ($k -eq 'Lat')) { 1 } else { -1 }
+    }
+    $u = $r.Sign.Values -contains 1; $d = $r.Sign.Values -contains -1
+    $r.Kind = if ($u -and $d) { 'mixed' } elseif ($u) { 'better' } elseif ($d) { 'worse' } else { 'same' }
+    return $r
+}
+function Format-MrCleanMemVal([string]$K, $V) { if ($K -eq 'Lat') { return '{0:N1} ns' -f [double]$V }; return '{0:N0} GB/s' -f [double]$V }
+
+function New-MtText([string]$T, [double]$Fs, [string]$Fg, [string]$Fw = 'Normal', [string]$M = '0') { $k = New-HwdText $T $Fs $Fg $Fw; $k.TextWrapping = 'Wrap'; $k.Margin = $M; return $k }
+function New-MtTile([string]$K, $Now, $Old, $Cmp) {
+    $c = New-DpcCard; $c.Padding = '16,14'; $c.Margin = '0,0,10,0'; $s = New-Object System.Windows.Controls.StackPanel
+    [void]$s.Children.Add((New-MtText (T "mt_$($K.ToLowerInvariant())") 13 '#8A919C'))
+    $v = (Format-MrCleanMemVal $K $Now.$K) -split ' ', 2
+    $h = New-Object System.Windows.Controls.StackPanel; $h.Orientation = 'Horizontal'; $h.Margin = '0,6,0,0'
+    [void]$h.Children.Add((New-HwdText $v[0] 28 '#E6E8EB' 'SemiBold')); $b = New-HwdText $v[1] 13 '#8A919C'; $b.Margin = '6,0,0,5'; $b.VerticalAlignment = 'Bottom'; [void]$h.Children.Add($b); [void]$s.Children.Add($h)
+    if ($Old) {
+        $g = $Cmp.Sign[$K]
+        if ($g -eq 0) { $m = T 'mt_nodiff'; $f = '#8A919C' }
+        else {
+            $w = if ($K -eq 'Lat') { if ($g -gt 0) { 'mt_shorter' } else { 'mt_longer' } } else { if ($g -gt 0) { 'mt_faster' } else { 'mt_slower' } }
+            $m = (T $w) -f ((T 'ct_pct') -f ('{0:N0}' -f [math]::Abs($Cmp.Pct[$K]))); $f = if ($g -gt 0) { '#7BD88F' } else { '#F2C46D' }
+        }
+        [void]$s.Children.Add((New-MtText $m 13 $f 'SemiBold' '0,6,0,0')); [void]$s.Children.Add((New-MtText ((T 'mt_prev') -f (Format-MrCleanMemVal $K $Old.$K)) 12 '#6B7280' 'Normal' '0,2,0,0'))
+    }
+    $c.Child = $s; return $c
+}
+function New-MtRowCard([string]$Head, $Rows) {
+    $c = New-DpcCard; $c.Padding = '18,14,18,8'; $s = New-Object System.Windows.Controls.StackPanel; [void]$s.Children.Add((New-MtText $Head 14 '#E6E8EB' 'SemiBold' '0,0,0,10'))
+    foreach ($q in $Rows) {
+        $g = New-CtGrid 'Auto', '*'; $g.Margin = '0,0,0,7'; [void]$g.Children.Add((New-HwdText $q[0] 13 '#A9AFB8'))
+        $k = New-MtText $q[1] 13 '#E6E8EB' 'Normal' '12,0,0,0'; $k.TextAlignment = 'Right'; [System.Windows.Controls.Grid]::SetColumn($k, 1); [void]$g.Children.Add($k); [void]$s.Children.Add($g)
+    }
+    $c.Child = $s; return $c
+}
+
+# Govde: $State.View = start | run | result
+function Update-MtBody($State) {
+    $W = $State.Win; $p = $W.FindName('pnlMt'); $p.Children.Clear()
+    $bc = New-Object System.Windows.Media.BrushConverter
+    $W.FindName('pnlMtHdr').Visibility = $(if ($State.View -eq 'result') { 'Visible' } else { 'Collapsed' })
+    if ($State.View -eq 'start') {
+        if ($State.Err) { $ea = New-HwdAlert 'warn' (T 'ct_err_t') $State.Err; $ea.Margin = '0,0,0,12'; [void]$p.Children.Add($ea) }
+        $c = New-DpcCard; $s = New-Object System.Windows.Controls.StackPanel; [void]$s.Children.Add((New-MtText (T 'ct_during') 15 '#E6E8EB' 'SemiBold'))
+        foreach ($i in 1..4) { [void]$s.Children.Add((New-MtText ([string][char]0x2022 + '  ' + (T "mt_b$i")) 13 '#A9AFB8' 'Normal' '0,7,0,0')) }
+        $b = New-DpcBtn (T 'ct_start') $true { Start-MtMeasure $script:MtState }; $b.HorizontalAlignment = 'Left'; $b.Margin = '0,18,0,0'; [void]$s.Children.Add($b); $c.Child = $s; [void]$p.Children.Add($c)
+        $l = @(Get-MrCleanMemHistory) | Select-Object -Last 1
+        if ($l) { [void]$p.Children.Add((New-MtText ((T 'mt_last') -f $l.Time, (Get-MrCleanMemLabel $l), (Format-MrCleanMemVal 'Lat' $l.Lat), (Format-MrCleanMemVal 'Rd' $l.Rd)) 12 '#6B7280' 'Normal' '2,10,0,0')) }
+        return
+    }
+    if ($State.View -eq 'run') {
+        $c = New-DpcCard; $c.Padding = '18,14'; $g = New-CtGrid '*', 'Auto'; $s = New-Object System.Windows.Controls.StackPanel; $s.Margin = '0,0,18,0'
+        $tt = New-MtText (T 'mt_run0') 15 '#E6E8EB' 'SemiBold'; [void]$s.Children.Add($tt)
+        $pb = New-Object System.Windows.Controls.ProgressBar; $pb.Height = 6; $pb.Margin = '0,12,0,0'; $pb.BorderThickness = 0; $pb.Background = $bc.ConvertFromString('#252A33'); $pb.Foreground = $bc.ConvertFromString('#4C8DFF'); [void]$s.Children.Add($pb); [void]$g.Children.Add($s)
+        $b = New-DpcBtn (T 'dpc_stop') $false { [MrCleanMemTest]::Stop(); $this.IsEnabled = $false }; $b.VerticalAlignment = 'Center'; [System.Windows.Controls.Grid]::SetColumn($b, 1); [void]$g.Children.Add($b)
+        $c.Child = $g; [void]$p.Children.Add($c); [void]$p.Children.Add((New-MtText (T 'mt_wait') 12 '#6B7280' 'Normal' '2,10,0,0'))
+        $State.Ui = @{ Tt = $tt; Pb = $pb }; return
+    }
+    # --- sonuc ---
+    $n = $State.Now; $o = $State.Old; $k = $State.Cmp
+    $cl = if ($k.Kind -eq 'better') { '#13201A', '#22402C', '#1B2E22', '#7BD88F', [string][char]0x2713 } elseif ($k.Kind -eq 'worse') { '#1E1B15', '#4A3D24', '#33291A', '#F2C46D', '!' } else { '#161B24', '#243047', '#1C2433', '#8CB4FF', 'i' }
+    $b = New-Object System.Windows.Controls.Border; $b.CornerRadius = 10; $b.Padding = '18,14'; $b.BorderThickness = 1; $b.Margin = '0,0,0,12'; $b.Background = $bc.ConvertFromString($cl[0]); $b.BorderBrush = $bc.ConvertFromString($cl[1])
+    $g = New-CtGrid 'Auto', '*'
+    $ci = New-Object System.Windows.Controls.Border; $ci.Width = 34; $ci.Height = 34; $ci.CornerRadius = 17; $ci.VerticalAlignment = 'Top'; $ci.Background = $bc.ConvertFromString($cl[2])
+    $ct = New-HwdText $cl[4] 16 $cl[3] 'Bold'; $ct.HorizontalAlignment = 'Center'; $ct.VerticalAlignment = 'Center'; $ci.Child = $ct; [void]$g.Children.Add($ci)
+    $s = New-Object System.Windows.Controls.StackPanel; $s.Margin = '14,0,0,0'; [System.Windows.Controls.Grid]::SetColumn($s, 1)
+    [void]$s.Children.Add((New-MtText $State.Head 15.5 '#E6E8EB' 'SemiBold')); [void]$s.Children.Add((New-MtText $State.Sub 13 '#A9AFB8' 'Normal' '0,3,0,0')); [void]$g.Children.Add($s); $b.Child = $g; [void]$p.Children.Add($b)
+    foreach ($q in $State.Notes) { $a = New-HwdAlert 'warn' $q ''; $a.Margin = '0,0,0,12'; [void]$p.Children.Add($a) }
+    $u = New-Object System.Windows.Controls.Primitives.UniformGrid; $u.Columns = 4; $u.Margin = '0,0,-10,12'
+    foreach ($q in 'Lat', 'Rd', 'Wr', 'Cp') { [void]$u.Children.Add((New-MtTile $q $n $o $k)) }
+    [void]$p.Children.Add($u)
+    $g = New-CtGrid '*', '12', '*'
+    [void]$g.Children.Add((New-MtRowCard (T 'mt_cache') @(foreach ($q in 'L1', 'L2', 'L3') { , @($q, $(if ($n.$q -gt 0) { '{0:N1} ns' -f $n.$q } else { [string][char]0x2014 })) })))
+    $c = New-MtRowCard (T 'mt_mem') @(@((T 'mt_type'), (Get-MrCleanMemLabel $n)), @((T 'mt_mods'), $(if ($n.Mods) { $n.Mods } else { [string][char]0x2014 })), @((T 'mt_cpu'), $n.Cpu)); [System.Windows.Controls.Grid]::SetColumn($c, 2); [void]$g.Children.Add($c); [void]$p.Children.Add($g)
+    [void]$p.Children.Add((New-MtText (T 'mt_foot') 12 '#6B7280' 'Normal' '2,12,0,0'))
+}
+
+function Start-MtMeasure($State) {
+    if ($State.View -eq 'run') { return }
+    $State.Err = ''; $W = $State.Win; $W.Cursor = [System.Windows.Input.Cursors]::Wait
+    try {
+        $gm = @(Get-MrCleanGameRecGames | ForEach-Object { $_.Name })
+        $run = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $gm -contains $_.ProcessName } | Select-Object -ExpandProperty ProcessName -Unique)
+        if ($run.Count) { $State.Err = (T 'ct_err_game') -f ($run -join ', '); WpfLog "[Bellek Testi] baslatilmadi: oyun acik ($($run -join ', '))"; Update-MtBody $State; return }
+        if (-not (Initialize-MrCleanMemTestType)) { $State.Err = T 'mt_err_compile'; Update-MtBody $State; return }
+        $c = Get-MrCleanMemTestCpu; $av = [MrCleanMemTest]::AvailMB; $cm = Get-MrCleanMemTestSize $av $c.L3
+        if (-not $cm) { $State.Err = (T 'mt_err_mem') -f ('{0:N1}' -f ($av / 1024)); WpfLog "[Bellek Testi] baslatilmadi: bos bellek $av MB, L3 $($c.L3) MB"; Update-MtBody $State; return }
+        $State.Info = Get-MrCleanMemTestInfo; $State.CopyMB = $cm
+        WpfLog "[Bellek Testi] basladi: $($State.Info.Cpu), $(Get-MrCleanMemLabel $State.Info), $($State.Info.Mods); islemci $($c.Lp), $($c.Cores) is parcacigi, kopya $cm MB, bos bellek $av MB, L3 $($c.L3) MB"
+        if (-not [MrCleanMemTest]::Start($c.Lp, $c.Cores, $cm)) { $State.Err = T 'mt_err_busy'; Update-MtBody $State; return }
+        $State.View = 'run'; Update-MtBody $State
+        $t = New-Object System.Windows.Threading.DispatcherTimer; $t.Interval = [TimeSpan]::FromMilliseconds(150)
+        $t.Add_Tick({
+            $s = $script:MtState; if (-not $s) { $this.Stop(); return }
+            try {
+                if ([MrCleanMemTest]::Running) { $s.Ui.Pb.Value = [MrCleanMemTest]::Progress; $s.Ui.Tt.Text = T "mt_run$([MrCleanMemTest]::Phase)"; return }
+                $this.Stop(); Complete-MtMeasure $s
+            } catch { $this.Stop(); [MrCleanMemTest]::Stop(); WpfLog "[Bellek Testi] HATA: $($_.Exception.Message) (satir $($_.InvocationInfo.ScriptLineNumber))"; $s.Err = $_.Exception.Message; $s.View = 'start'; Update-MtBody $s }
+        })
+        $State.Timer = $t; $t.Start()
+    } catch { if ('MrCleanMemTest' -as [type]) { [MrCleanMemTest]::Stop() }; WpfLog "[Bellek Testi] HATA baslatilamadi: $($_.Exception.Message)"; $State.Err = $_.Exception.Message; $State.View = 'start'; Update-MtBody $State }
+    finally { $W.Cursor = $null }
+}
+function Complete-MtMeasure($State) {
+    $e = [MrCleanMemTest]::Error
+    if ($e) {
+        WpfLog "[Bellek Testi] $(if ($e -eq 'stop') { 'kullanici durdurdu' } else { "HATA: $e" })"
+        $State.Err = if ($e -eq 'stop') { '' } elseif ($e -eq 'mem') { (T 'mt_err_mem') -f ('{0:N1}' -f ([MrCleanMemTest]::AvailMB / 1024)) } else { $e }
+        $State.View = 'start'; Update-MtBody $State; return
+    }
+    $r = [MrCleanMemTest]::Results; $i = $State.Info
+    $n = [pscustomobject][ordered]@{ Time = (Get-Date).ToString('yyyy-MM-dd HH:mm'); Cpu = $i.Cpu; Type = $i.Type; Speed = $i.Speed; Mods = $i.Mods
+        Lat = [math]::Round($r[0], 2); Rd = [math]::Round($r[1], 2); Wr = [math]::Round($r[2], 2); Cp = [math]::Round($r[3], 2); L1 = [math]::Round($r[4], 2); L2 = [math]::Round($r[5], 2); L3 = [math]::Round($r[6], 2) }
+    $h = @(Get-MrCleanMemHistory); $o = $h | Select-Object -Last 1; $k = Get-MrCleanMemCompare $n $o
+    $State.Now = $n; $State.Old = $o; $State.Cmp = $k
+    Set-MtResultText $State
+    $State.Notes = @()
+    if ($r[7] -ge 8) { $State.Notes += T 'mt_n_spread' }
+    if ('MrCleanCpuLoad' -as [type] -or (Initialize-MrCleanCpuLoadType)) { if ([MrCleanCpuLoad]::OnBattery) { $State.Notes += T 'mt_n_bat' } }
+    try { [IO.File]::WriteAllText((Join-Path $AppDataPath 'mem_test.json'), (ConvertTo-Json -InputObject @(@($h) + $n | Select-Object -Last 20) -Depth 3), (New-Object Text.UTF8Encoding($false))) }
+    catch { WpfLog "[Bellek Testi] gecmis yazilamadi: $($_.Exception.Message)" }
+    $rp = New-Object System.Collections.Generic.List[string]
+    $rp.Add("MrClean $($global:AppVersion) - $(T 'mt_title')  $($n.Time)"); $rp.Add($State.Head); $rp.Add($State.Sub); foreach ($q in $State.Notes) { $rp.Add($q) }
+    $rp.Add("$($n.Cpu) | $(Get-MrCleanMemLabel $n) | $($n.Mods)")
+    foreach ($q in 'Lat', 'Rd', 'Wr', 'Cp') { $rp.Add(('{0,-24} {1,12}{2}' -f (T "mt_$($q.ToLowerInvariant())"), (Format-MrCleanMemVal $q $n.$q), $(if ($o) { '   ' + ((T 'mt_prev') -f (Format-MrCleanMemVal $q $o.$q)) } else { '' }))) }
+    $rp.Add(('L1 / L2 / L3               {0:N1} / {1:N1} / {2:N1} ns' -f $n.L1, $n.L2, $n.L3)); $State.Report = $rp -join "`r`n"
+    WpfLog ("[Bellek Testi] bitti: gecikme {0:N1} ns (alanlar arasi oynama %{1:N1}), okuma {2:N1}, yazma {3:N1}, kopyalama {4:N1} GB/s, L1 {5:N2} L2 {6:N2} L3 {7:N2} ns; onceki {8:N1} ns / {9:N1} GB/s, sonuc {10}" -f $r[0], $r[7], $r[1], $r[2], $r[3], $r[4], $r[5], $r[6], $o.Lat, $o.Rd, $k.Kind)
+    $State.View = 'result'; Update-MtBody $State
+}
+function Set-MtResultText($State) {
+    $n = $State.Now; $o = $State.Old; $k = $State.Cmp
+    if ($k.Kind -eq 'first') { $State.Head = (T 'mt_h_first') -f (Format-MrCleanMemVal 'Lat' $n.Lat), (Format-MrCleanMemVal 'Rd' $n.Rd); $State.Sub = T 'mt_s_first'; return }
+    if ($k.Kind -eq 'same') { $State.Head = T 'mt_h_same'; $State.Sub = T 'mt_s_same'; return }
+    $w = if ($k.Kind -eq 'worse') { -1 } else { 1 }
+    $q = @('Lat', 'Rd', 'Wr', 'Cp' | Where-Object { $k.Sign[$_] -eq $w })[0]
+    $a = '{0} {1} {2} {3}' -f (T "mt_$($q.ToLowerInvariant())_s"), (Format-MrCleanMemVal $q $o.$q), [char]0x2192, (Format-MrCleanMemVal $q $n.$q)
+    $State.Head = if ($k.Kind -eq 'mixed') { T 'mt_h_mixed' } else { (T "mt_h_$($k.Kind)") -f $a }
+    $l0 = Get-MrCleanMemLabel $o; $l1 = Get-MrCleanMemLabel $n
+    $State.Sub = $(if ($l0 -ne $l1) { (T 'mt_s_cfg') -f $l0, $l1 } else { (T 'mt_s_time') -f $o.Time }) + ' ' + (T $(if ($k.Kind -eq 'worse') { 'mt_s_worse' } else { 'mt_s_fps' }))
+}
+# Okuma / yazma icin alan (MB): L3'un en az 8 kati olmali, yoksa sonuc onbellekten gelir (96 MB L3'te 256 MB ile okuma 91 GB/s, dogrusu 69).
+# Kopyalama iki kati kullanir; gecikme olcumu 512 MB ister. Donus 0 = bos bellek yetmiyor
+function Get-MrCleanMemTestSize([long]$AvailMB, [int]$L3MB) {
+    foreach ($s in 1024, 512, 256) { if ($s -ge [math]::Min(1024, 8 * $L3MB) -and $AvailMB -ge [math]::Max(512, 2 * $s) + 600) { return $s } }
+    return 0
+}
+
+function Show-MemoryTest {
+    $xamlMt = @"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@mt_title@@" Height="620" Width="820" MinWidth="700" MinHeight="420"
+        Background="#0F1115" Foreground="#E6E8EB" FontFamily="{DynamicResource UiFont}" FontSize="14" WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow" ResizeMode="CanResize">
+    <Window.Resources>
+$($global:SubTheme)
+    </Window.Resources>
+    <Grid Margin="24,18,24,16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="@@mt_title@@" Style="{StaticResource SwTitle}"/>
+                <TextBlock Text="@@mt_sub@@" Foreground="#8A919C" FontSize="13" Margin="0,4,16,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel x:Name="pnlMtHdr" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                <Button x:Name="btnMtCopy" Content="@@hw_copy_report@@" Style="{StaticResource SwBtn}" Height="34" Padding="14,0"/>
+                <Button x:Name="btnMtAgain" Content="@@dpc_again@@" Style="{StaticResource SwBtn}" Height="34" Padding="14,0" Margin="8,0,0,0"/>
+            </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="pnlMt"/>
+        </ScrollViewer>
+        <Button x:Name="btnMtClose" Grid.Row="2" Content="@@m_close@@" Style="{StaticResource SwBtn}" Height="34" MinWidth="100" HorizontalAlignment="Right" Margin="0,12,0,0"/>
+    </Grid>
+</Window>
+"@
+    try {
+        $reader = New-Object System.Xml.XmlNodeReader ([xml](Localize-Xaml $xamlMt))
+        $w = [Windows.Markup.XamlReader]::Load($reader)
+        $w.Owner = $script:Win
+        Initialize-SubWindow $w
+        $script:MtState = @{ Win = $w; View = 'start'; Err = ''; Now = $null; Old = $null; Cmp = $null; Head = ''; Sub = ''; Notes = @(); Info = $null; Report = ''; Timer = $null; Ui = $null; CopyMB = 0 }
+        Update-MtBody $script:MtState
+        $w.FindName('btnMtCopy').Add_Click({ try { [System.Windows.Clipboard]::SetText("$($script:MtState.Report)"); $this.Content = T 'hw_copied' } catch {} })
+        $w.FindName('btnMtAgain').Add_Click({ $script:MtState.View = 'start'; $script:MtState.Win.FindName('btnMtCopy').Content = T 'hw_copy_report'; Update-MtBody $script:MtState })
+        $w.FindName('btnMtClose').Add_Click({ $script:MtState.Win.Close() })
+        $w.Add_Closed({ try { if ('MrCleanMemTest' -as [type]) { [MrCleanMemTest]::Stop() }; if ($script:MtState.Timer) { $script:MtState.Timer.Stop() } } catch {}; $script:MtState = $null })
+        $w.ShowDialog() | Out-Null
+    } catch {
+        if ('MrCleanMemTest' -as [type]) { [MrCleanMemTest]::Stop() }
+        [void](Show-MrCleanMessage -Text "Pencere acilamadi: $($_.Exception.Message)" -Title "Hata" -Icon Error)
+    }
+}
+
 # ---- Oyun Oturumlari (§192, ZETX plani H9a, Onizleme32) ----
 # Salt okur: oyun kaydedicisinin (olcum_araclari\oyun_kaydedici, gorev MrClean-OyunKaydi) %LOCALAPPDATA%\MrClean\OyunKaydi altindaki
 # ozet (_ozet.txt) ve saniyelik cizelge (_zaman.csv) dosyalarini ve ice aktarilan kare suresi CSV'lerini (PresentMon / CapFrameX /
@@ -36665,6 +37070,7 @@ if ($btnNetQuality) { $btnNetQuality.Add_Click({ try { Show-NetworkQualityTest }
 if ($btnDpcLatency) { $btnDpcLatency.Add_Click({ try { Show-DpcLatencyTest } catch { WpfLog "[DPC] Hata: $($_.Exception.Message)" } }) }   # §191
 if ($btnGameSessions) { $btnGameSessions.Add_Click({ try { Show-GameSessions } catch { WpfLog "[Oyun Oturumlari] Hata: $($_.Exception.Message)" } }) }   # §192
 if ($btnCpuLoad) { $btnCpuLoad.Add_Click({ try { Show-CpuLoadTest } catch { WpfLog "[CPU Yuk] Hata: $($_.Exception.Message)" } }) }   # §199
+if ($btnMemTest) { $btnMemTest.Add_Click({ try { Show-MemoryTest } catch { WpfLog "[Bellek Testi] Hata: $($_.Exception.Message)" } }) }   # §207
 $btnTimerResTest.Add_Click({
     Show-TimerResolutionTest
 })
