@@ -2,7 +2,9 @@
 
 Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClean/releases).
 
-## Yayınlanmadı
+## v2.0.12 (2026-12-22)
+
+Bu sürümde RAM'inizin gecikmesini ve hızını ölçen Bellek Testi var; Winget toplu güncellemesinin paket atlaması da düzeltildi.
 
 ### Yeni: Bellek Testi (Araçlar > Ölçüm ve Test)
 - RAM gecikmesini, okuma / yazma / kopyalama hızını ve işlemci önbelleklerinin gecikmesini ölçer; sonucu önceki ölçümle karşılaştırır. Hiçbir ayarı değiştirmez.
@@ -11,6 +13,10 @@ Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClea
 - Winget toplu güncellemesi, listede sütun arası tek boşluk kalan paketleri atlıyordu; tek güncelleme varken "hepsi güncel" diyebiliyordu. Artık bütün paketler okunur.
 - Genel Bakış'taki "N paket güncellemesi var" sayısı Winget güncelleme / kurulum / kaldırma bitince yenilenir. Eskiden güncellemeden sonra da eski sayı görünüyordu.
 - Öneri satırlarındaki "az önce" gibi süreler Genel Bakış'a dönünce yeniden hesaplanır.
+
+### Kurulum ve lisans
+- MrClean artık PowerShell'de tek komutla kurulabilir. Komut, kurmadan önce imzayı ve SHA256 özetini doğrular; ayrıntısı proje sayfasında.
+- MrClean artık GPL-3.0 lisanslı açık kaynak bir programdır.
 
 ## v2.0.11 (2026-12-20)
 

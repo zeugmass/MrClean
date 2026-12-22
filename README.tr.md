@@ -38,7 +38,7 @@ irm https://raw.githubusercontent.com/zeugmass/MrClean/main/Kur.ps1 | iex
 | **Tweaks** | Gizlilik, telemetri, güncelleme, ağ, ses ve oyun için 200'den fazla Windows ayarı. Her birinin bilgisayarınızdaki durumu, açıklaması ve risk etiketi görünür. |
 | **Temizlik** | Tarayıcı, uygulama ve sistem artıkları. Silmeden önce neyin silineceğini ve ne kadar yer açılacağını görürsünüz. |
 | **Onarım** | SFC, DISM, ağ ve DNS sıfırlama tek tıkla. |
-| **Ölçüm** | Oyun oturumları (FPS, %1 low, takılmalar), sürücü adıyla DPC / ISR gecikmesi, işlemci yükü, yük altında ağ kalitesi, zamanlayıcı çözünürlüğü. |
+| **Ölçüm** | Oyun oturumları (FPS, %1 low, takılmalar), sürücü adıyla DPC / ISR gecikmesi, işlemci yükü, RAM gecikmesi ve hızı, yük altında ağ kalitesi, zamanlayıcı çözünürlüğü. |
 | **Winget** | Uygulamaları güncelleme, kaldırma ve toplu kurma. |
 | **Başlangıç** | Windows ile açılan program ve görevleri görme, kapatma. |
 | **Analiz** | En büyük dosya ve klasörler; uygulama ve sistem çökmeleri, olası nedeniyle. |

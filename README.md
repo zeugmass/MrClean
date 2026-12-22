@@ -38,7 +38,7 @@ You can also download `TemizlikAsistani.exe` from the [latest release](https://g
 | **Tweaks** | 200+ Windows settings for privacy, telemetry, updates, network, audio and gaming. Each one shows its current state on your PC, a description and a risk label. |
 | **Cleanup** | Browser, app and system leftovers. You see what will be removed, and how much space it frees, before anything is deleted. |
 | **Repair** | SFC, DISM, network and DNS reset with one click. |
-| **Measure** | Game sessions (FPS, 1% lows, stutters), DPC / ISR latency by driver, processor load, network quality under load, timer resolution. |
+| **Measure** | Game sessions (FPS, 1% lows, stutters), DPC / ISR latency by driver, processor load, RAM latency and speed, network quality under load, timer resolution. |
 | **Winget** | Update, remove and batch-install apps. |
 | **Startup** | See and turn off programs and tasks that start with Windows. |
 | **Analysis** | Largest files and folders, and app and system crashes with their likely cause. |

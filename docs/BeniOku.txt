@@ -1,4 +1,4 @@
-MRCLEAN SİSTEM BAKIM ARACI - KULLANIM KILAVUZU (v2.0.11)
+MRCLEAN SİSTEM BAKIM ARACI - KULLANIM KILAVUZU (v2.0.12)
 =========================================================
 
 1. PROGRAM NEDİR?
@@ -29,7 +29,7 @@ ONARIM
 
 ARAÇLAR
   - Ölçüm ve test: benchmark, timer testi, ağ kalite testi, DPC / ISR gecikmesi,
-    oyun oturumları, işlemci yük testi.
+    oyun oturumları, işlemci yük testi, bellek testi.
   - Sistem ve geçmiş: otomatik ses (EQ), Defender istisnaları, aktivite geçmişi,
     sürücü yedeği, tanı raporu.
 
