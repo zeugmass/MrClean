@@ -10633,8 +10633,8 @@ $pbDashDisk = $Win.FindName('pbDashDisk')
 foreach ($dn in @('txtDashHero', 'txtDashHeroSub', 'txtDashHwAge', 'pnlDashRec', 'cardDashRec', 'cardDashDisk', 'txtDashRamInfo', 'txtDashLivePingUnit', 'bdDashHist', 'pnlDashHist', 'bdDashHw', 'bdDashHwPill', 'txtDashHwPill', 'pnlDashHwTiles', 'btnDashHwMore')) {
     Set-Variable -Name $dn -Value $Win.FindName($dn) -Scope Script
 }
-$script:WgUpdateCachePath = Join-Path $CacheDir 'wg_upgrade.json'
-$script:WgUpdateCache = $null
+$script:WgUpdateCache = $null   # §214: yalniz oturum icinde; her acilista yeniden denetlenir (disaridan guncellenen paket eski sayiyi birakmasin)
+try { $wgOld = Join-Path $CacheDir 'wg_upgrade.json'; if (Test-Path -LiteralPath $wgOld) { Remove-Item -LiteralPath $wgOld -Force -ErrorAction Stop } } catch {}   # eski surumun okunamayan kaydi
 $script:WgUpdateChecking = $false
 $script:WgUpdateAgain = $false   # §210
 
@@ -25333,7 +25333,8 @@ function Get-MrCleanGpuAibInfo {
     }
     return @{ Aib = (Get-GpuAibMap); Vram = (Get-GpuVramMap) }
 }
-function Get-MrCleanDdrName([int]$t) { switch ($t) { 19 { 'DDR2' } 24 { 'DDR3' } 26 { 'DDR4' } 27 { 'LPDDR4' } 28 { 'LPDDR4X' } 29 { 'DDR5' } 34 { 'DDR5' } 35 { 'LPDDR5' } default { '' } } }
+# SMBIOS bellek turu kodlari (LPDDR4X de 30, LPDDR5X de 35 olarak bildirilir)
+function Get-MrCleanDdrName([int]$t) { switch ($t) { 19 { 'DDR2' } 24 { 'DDR3' } 26 { 'DDR4' } 27 { 'LPDDR' } 28 { 'LPDDR2' } 29 { 'LPDDR3' } 30 { 'LPDDR4' } 34 { 'DDR5' } 35 { 'LPDDR5' } default { '' } } }
 
 # Pencerenin govdesini (ozet + bolumler) ciz. $State: @{ Win; D; Report (kopyalama metni) }
 function Update-HwDetailBody($State) {
@@ -29383,25 +29384,9 @@ function Get-DashStartupEnabledCount {
     return $n
 }
 
-function Read-WingetUpdateCache {
-    if ($script:WgUpdateCache) { return $script:WgUpdateCache }
-    if ($script:WgUpdateCachePath -and (Test-Path $script:WgUpdateCachePath)) {
-        try {
-            $j = Get-Content -LiteralPath $script:WgUpdateCachePath -Raw -Encoding UTF8 | ConvertFrom-Json
-            $script:WgUpdateCache = [PSCustomObject]@{ Status = [string]$j.Status; Count = [int]$j.Count; Time = [datetime]$j.Time }
-            return $script:WgUpdateCache
-        } catch {}
-    }
-    return $null
-}
+function Read-WingetUpdateCache { return $script:WgUpdateCache }
 
-function Save-WingetUpdateCache($obj) {
-    $script:WgUpdateCache = $obj
-    try {
-        if (-not (Test-Path $CacheDir)) { New-Item -ItemType Directory -Path $CacheDir -Force | Out-Null }
-        $obj | ConvertTo-Json | Set-Content -LiteralPath $script:WgUpdateCachePath -Encoding UTF8
-    } catch {}
-}
+function Save-WingetUpdateCache($obj) { $script:WgUpdateCache = $obj }
 
 # §210: zamanlayicinin GetNewClosure blogunda $script: kapanisin kendi kapsamidir; "suruyor" isareti orada sifirlanamaz
 # (sayi oturumda bir kez denetleniyordu). Sonucu bu fonksiyon yazar. Denetim surerken yenisi istendiyse ardindan baslatir.

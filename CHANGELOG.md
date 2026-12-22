@@ -2,6 +2,11 @@
 
 Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClean/releases).
 
+## Yayınlanmadı
+
+### Düzeltmeler
+- Donanım Detayı ve Bellek Testi, LPDDR4 ve daha eski LPDDR belleklerin türünü doğru gösterir. Eskiden LPDDR4 boş, LPDDR3 "DDR5" görünüyordu.
+
 ## v2.0.12 (2026-12-22)
 
 Bu sürümde RAM'inizin gecikmesini ve hızını ölçen Bellek Testi var; Winget toplu güncellemesinin paket atlaması da düzeltildi.

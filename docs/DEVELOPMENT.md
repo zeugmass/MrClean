@@ -58,7 +58,11 @@ EXE depo köküne yazılır. Kökte EXE varken `Baslat.cmd` betiği değil onu a
    ```
 
 4. GitHub Actions sözdizimini, sürüm / etiket eşleşmesini ve imza anahtarlarını denetler, EXE'yi derler, özetleri çıkarır ve **taslak** sürüm açar.
-5. `.\build\Surum-Imza.ps1` derlemeyi etiketteki kaynakla karşılaştırır, imzalar ve yayınlar. İmzasız sürümü program kurmaz.
+5. İmzalama betiği derlemeyi etiketteki kaynakla karşılaştırır, imzalar ve yayınlar. İmzasız sürümü program kurmaz.
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\build\Surum-Imza.ps1
+   ```
 
 ## Güncelleme güvenliği
 

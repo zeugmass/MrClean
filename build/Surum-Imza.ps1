@@ -6,6 +6,7 @@
 #   .\build\Surum-Imza.ps1                     AppVersion'daki sürümün taslağını denetle, imzala, yayınla
 #   .\build\Surum-Imza.ps1 -Etiket v2.0.11     belirli bir etiket
 #   .\build\Surum-Imza.ps1 -Yedek              yedek anahtarla imzala
+# "running scripts is disabled" hatası çıkarsa: powershell -NoProfile -ExecutionPolicy Bypass -File .\build\Surum-Imza.ps1
 #
 # Gizli anahtarlar: %USERPROFILE%\MrClean-Imza\*.anahtar (parolayla şifreli: PBKDF2-SHA256, AES-256, HMAC).
 # GitHub'a yüklenmez. Programın içinde yalnız açık anahtarlar vardır ($global:UpdatePublicKeys).
