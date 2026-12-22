@@ -10636,6 +10636,7 @@ foreach ($dn in @('txtDashHero', 'txtDashHeroSub', 'txtDashHwAge', 'pnlDashRec',
 $script:WgUpdateCachePath = Join-Path $CacheDir 'wg_upgrade.json'
 $script:WgUpdateCache = $null
 $script:WgUpdateChecking = $false
+$script:WgUpdateAgain = $false   # §210
 
 # --- BAŞLANGIÇ YÖNETİCİSİ KONTROLLERİ ---
 $lvStartup = $Win.FindName('lvStartup')
@@ -21884,6 +21885,8 @@ function Start-Worker-Process($ScriptContent, $activeBtn, $type, $TimeoutSeconds
         if ($type -match "WINGET|KURULUM|KALDIRMA") {
             try { Refresh-Winget-Status -Silent $true } catch { WpfLog "[HATA] Winget durumu: $($_.Exception.Message)" }
         }
+        # §210: Genel Bakis'taki "N paket guncellemesi var" sayisi winget isinden sonra yeniden denetlenir
+        if ($type -in @("GÜNCELLEME", "KURULUM", "KALDIRMA")) { try { Start-WingetUpdateCheck -Force } catch {} }
 
         # v1.2.8: AĞ SIFIRLAMA tamamlandığında tweak cache + Dashboard cache invalidate
         # (DNS / TCP optimization tweak'leri silindi — switch'ler stale göstermesin)
@@ -29400,10 +29403,20 @@ function Save-WingetUpdateCache($obj) {
     } catch {}
 }
 
-function Start-WingetUpdateCheck {
-    if ($script:WgUpdateChecking) { return }
+# §210: zamanlayicinin GetNewClosure blogunda $script: kapanisin kendi kapsamidir; "suruyor" isareti orada sifirlanamaz
+# (sayi oturumda bir kez denetleniyordu). Sonucu bu fonksiyon yazar. Denetim surerken yenisi istendiyse ardindan baslatir.
+function Complete-WingetUpdateCheck([string]$status, [int]$count) {
+    $script:WgUpdateChecking = $false
+    Save-WingetUpdateCache ([PSCustomObject]@{ Status = $status; Count = $count; Time = Get-Date })
+    if ($script:WgUpdateAgain) { $script:WgUpdateAgain = $false; Start-WingetUpdateCheck -Force }
+    try { Update-DashRecommendations } catch {}
+}
+
+# -Force: 6 saatlik kayda bakmaz (Winget guncelleme / kurulum / kaldirma bitince)
+function Start-WingetUpdateCheck([switch]$Force) {
+    if ($script:WgUpdateChecking) { if ($Force) { $script:WgUpdateAgain = $true }; return }
     $cur = Read-WingetUpdateCache
-    if ($cur -and $cur.Time -and ((Get-Date) - $cur.Time).TotalHours -lt 6) { return }
+    if (-not $Force -and $cur -and $cur.Time -and ((Get-Date) - $cur.Time).TotalHours -lt 6) { return }
     $wg = Get-Command winget -ErrorAction SilentlyContinue
     if (-not $wg) {
         Save-WingetUpdateCache ([PSCustomObject]@{ Status = 'fail'; Count = 0; Time = Get-Date })
@@ -29433,14 +29446,9 @@ function Start-WingetUpdateCheck {
             Stop-MrCleanMeasure 'Winget güncelleme denetimi'   # v1.3.0 (§87)
             $st = if ($r -and $r.Ok) { 'ok' } else { 'fail' }
             $c = if ($r) { [int]$r.Count } else { 0 }
-            Save-WingetUpdateCache ([PSCustomObject]@{ Status = $st; Count = $c; Time = Get-Date })
-        } catch {
-            Save-WingetUpdateCache ([PSCustomObject]@{ Status = 'fail'; Count = 0; Time = Get-Date })
-        } finally {
-            $rs.Dispose()
-            $script:WgUpdateChecking = $false
-            try { Update-DashRecommendations } catch {}
-        }
+        } catch { $st = 'fail'; $c = 0 }
+        try { $rs.Dispose() } catch {}
+        Complete-WingetUpdateCheck $st $c
     }.GetNewClosure())
     $tm.Start()
 }
@@ -37719,9 +37727,30 @@ $btnWingetUpdateAll.Add_Click({
         }
     }
 
-    # v1.2.30: Paket ID tespiti (winget upgrade tablosundan). ID her zaman Id/Version/Available/Source
-    # dizisinde; kolon-ayrimi 2+ bosluk, ID nokta+harf iceren token (saf surum haric).
-    $isId = { param($c) $c -match '^[A-Za-z0-9][\w.+-]*\.[\w.+-]+$' -and $c -match '[A-Za-z]' -and $c -notmatch '^\d+(\.\d+)+$' -and $c -notmatch '^(winget|msstore)$' }
+    # §211: Paket ID tespiti (winget upgrade tablosundan). Sutun arasi TEK bosluk olabilir (en uzun ad / kisa liste); bu yuzden
+    # ID, baslik satirindaki 2. ve 3. sutunun yerinden okunur (baslik dili onemsiz). Genis karakterli adlarda (or. Cince)
+    # sutun kayar: o satirda ID sagdan sola, bicimiyle aranir. msstore kimlikleri noktasizdir (12-14 buyuk harf / rakam).
+    function Get-UpgradeIds($lines) {
+        $isId = { param($c) $c -cmatch '^[A-Z0-9]{12,14}$' -or ($c -match '^[A-Za-z0-9][\w.+-]*\.[\w.+-]*\w$' -and $c -match '[A-Za-z]' -and $c -notmatch '^v?\d+(\.\d+)+') }
+        $prev = ''; $c2 = -1; $c3 = -1
+        foreach ($ln in $lines) {
+            $l = ("$ln".TrimEnd() -split "`r")[-1]
+            if ($l -match '^-{10,}$') {
+                $h = [regex]::Matches($prev, '\S+')
+                if ($h.Count -ge 4) { $c2 = $h[1].Index; $c3 = $h[2].Index } else { $c2 = -1 }
+                continue
+            }
+            $prev = $l
+            if ($c2 -lt 1) { continue }
+            $id = $null
+            if ($l.Length -gt $c3 -and $l[$c2 - 1] -eq ' ' -and $l[$c3 - 1] -eq ' ') { $id = $l.Substring($c2, $c3 - $c2).Trim() }
+            if (-not $id -or -not (& $isId $id)) {
+                $id = $null; $t = @($l.Trim() -split '\s+')
+                if ($t.Count -ge 4) { for ($i = $t.Count - 2; $i -ge 1; $i--) { if (& $isId $t[$i]) { $id = $t[$i]; break } } }
+            }
+            if ($id) { $id }
+        }
+    }
     try {
         WS 'Kaynaklar guncelleniyor...'
         Log 'BILGI: Kaynaklar guncelleniyor...'
@@ -37731,24 +37760,14 @@ $btnWingetUpdateAll.Add_Click({
         Log 'BILGI: Yukseltilebilir paketler tespit ediliyor...'
         $listOut = & $w upgrade --include-unknown --accept-source-agreements --disable-interactivity 2>&1
 
-        $ids = New-Object System.Collections.Generic.List[string]
-        foreach ($ln in $listOut) {
-            $l = $ln.ToString()
-            if ($l -match 'upgrades available' -or $l -match '^\s*Name\s' -or $l -match '^[-\s]+$' -or $l -match 'install location' -or $l -match '^\s*-\s') { continue }
-            $cols = $l -split '\s{2,}'
-            if ($cols.Count -lt 3) { continue }
-            $cand = $null
-            for ($i=1; $i -lt $cols.Count; $i++) {
-                $full=$cols[$i].Trim(); $first=($full -split '\s+')[0]
-                if (& $isId $full) { $cand=$full; break }
-                if (& $isId $first) { $cand=$first; break }
-            }
-            if ($cand) { [void]$ids.Add($cand) }
-        }
-        $ids = @($ids | Select-Object -Unique)
+        $ids = @(Get-UpgradeIds $listOut | Select-Object -Unique)
         Log '----------------------------------------'
 
-        if ($ids.Count -eq 0) {
+        if ($ids.Count -eq 0 -and ($listOut | Out-String) -match '(?m)^-{10,}\s*$') {
+            # §211: tablo var ama okunamadi: "hepsi guncel" denmez, winget'in kendi toplu guncellemesi calisir
+            Log 'BILGI: Paket listesi okunamadi; winget toplu guncellemesi calistiriliyor...'
+            & $w upgrade --all --silent --accept-source-agreements --accept-package-agreements --disable-interactivity 2>&1 | ForEach-Object { Process-Output $_ }
+        } elseif ($ids.Count -eq 0) {
             Log 'BILGI: Yukseltilebilir paket bulunamadi (hepsi guncel).'
         } else {
             Log ("BILGI: $($ids.Count) paket TEK TEK guncellenecek (biri hata verse digerleri devam eder). Bu islem birkac dakika surebilir...")
@@ -38490,6 +38509,10 @@ $tabControl.Add_SelectionChanged({
         if ($header -eq "Tweaks" -or ($tabTweaks -and $tabTweaks.IsSelected)) {
             if (-not $script:TweakTreeReady) { try { Load-Tweak-Tree } catch {} }
             try { Complete-TweakTreeFirstVisit } catch {}
+        }
+        elseif ($tabDashboard -and $tabDashboard.IsSelected) {
+            # §210: oneri satirlarindaki sureler ("az once") sayfaya donunce yeniden yazilir; 6 saat dolduysa winget sayisi denetlenir
+            if ($global:DashCache) { try { Update-DashRecommendations } catch {}; try { Start-WingetUpdateCheck } catch {} }
         }
         elseif ($tabWinget -and $tabWinget.IsSelected) {
             try { Ensure-WingetAppxLoaded } catch {}
