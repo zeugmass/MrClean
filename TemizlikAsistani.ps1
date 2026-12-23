@@ -2079,6 +2079,40 @@ public class SpiFx {
 					@{ Key="HKCU:\Software\Microsoft\Windows\CurrentVersion\SearchSettings"; ValueName="IsDeviceSearchHistoryEnabled"; Type="DWord"; Data=0; Undo=1 }
 				)
 			},
+			# §222: Overrides\8 = ViVeTool /disable /id:37926450 karsiligi (1694661260 = ayni kimligin kayit bicimi). Belgesiz; olcum: 6 surec 310 MB -> 0 surec 180 MB (26300)
+			@{
+				Name="Başlat Aramasında Gizli Tarayıcıyı Kapat (WebView2)";
+				SubCategory="Arama"; Since="2.0.13"; MinBuild=22621;
+				Risk="Medium"; RestartExplorer=$false; RequiresReboot=$true;
+				Description="Başlat menüsü araması, web sonuçları için arka planda gizli bir tarayıcı (Edge WebView2) çalıştırır. Bu ayar onu kapatır; uygulama, dosya ve ayar araması çalışmaya devam eder. Bilgisayar yeniden başlatılınca geçerli olur.`n`n📊 Ölçüm (tek bilgisayar, Windows 11 26300): gizli tarayıcı 6 süreçten 0'a indi, aramanın toplam belleği 310 MB'tan 180 MB'a düştü. Boşta işlemci kullanımı iki durumda da 0'dı; FPS artışı beklemeyin.`n`n⚠️ Microsoft'un belgelemediği bir ayardır. Bazı Windows sürümlerinde etkisi olmayabilir, bir Windows güncellemesi ayarı sıfırlayabilir. Program ayarın yazılı olduğunu denetler, tarayıcının gerçekten kapandığını denetlemez. Aramada sorun görürseniz geri alıp yeniden başlatın.`n📚 Kaynak: Win11Debloat.";
+				DetectScript='
+					$v = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8\1694661260" -Name "EnabledState" -ErrorAction SilentlyContinue).EnabledState
+					return ("$v" -eq "1")
+				';
+				Command='
+					$k = "HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8\1694661260"
+					try {
+						$v = (Get-ItemProperty -Path $k -Name "EnabledState" -ErrorAction SilentlyContinue).EnabledState
+						if ("$v" -eq "1") { Write-Host "[Arama] Gizli tarayici zaten kapali yazili."; return }
+						Backup-TweakRegValue "SearchWebView2" $k "EnabledState"
+						if (-not (Test-Path $k)) {
+							New-Item -Path $k -Force -ErrorAction Stop | Out-Null
+							foreach ($n in @("EnabledStateOptions", "Variant", "VariantPayload", "VariantPayloadKind")) { New-ItemProperty -Path $k -Name $n -Value 0 -PropertyType DWord -Force -ErrorAction Stop | Out-Null }
+						}
+						New-ItemProperty -Path $k -Name "EnabledState" -Value 1 -PropertyType DWord -Force -ErrorAction Stop | Out-Null
+						Write-Host "[Arama] Gizli tarayici kapatildi; bilgisayar yeniden baslatilinca gecerli olur."
+					} catch { Write-Host "[Arama] Yazilamadi: $($_.Exception.Message)" }
+				';
+				UndoCommand='
+					$k = "HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8\1694661260"
+					try {
+						# Uygulamadan once baska bir deger varsa o doner; yoksa anahtar silinir ve Windows varsayilani gecerli olur
+						Restore-TweakRegValue "SearchWebView2" $k "EnabledState"
+						if ((Test-Path $k) -and $null -eq (Get-ItemProperty -Path $k -Name "EnabledState" -ErrorAction SilentlyContinue).EnabledState) { Remove-Item -Path $k -Recurse -Force -ErrorAction Stop }
+						Write-Host "[Arama] Geri alindi; bilgisayar yeniden baslatilinca gecerli olur."
+					} catch { Write-Host "[Arama] Geri alinamadi: $($_.Exception.Message)" }
+				'
+			},
 			@{
 				Name="Arama Vurgularını (Search Highlights) Kapat";
 				SubCategory="Arama"; Since="2.0.0";
@@ -3502,11 +3536,13 @@ public class SpiFx {
                 Batch=@(
                     @{ Key="HKCU:\System\GameConfigStore"; ValueName="GameDVR_Enabled"; Type="DWord"; Data=0; Undo=1 },
                     @{ Key="HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR"; ValueName="AppCaptureEnabled"; Type="DWord"; Data=0; Undo=1 },
-                    @{ Key="HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR"; ValueName="HistoricalCaptureEnabled"; Type="DWord"; Data=0; Undo=1 }
+                    @{ Key="HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR"; ValueName="HistoricalCaptureEnabled"; Type="DWord"; Data=0; Undo="DELETE_VALUE" }   # §221: 1 yazmak arka plan kaydini aciyordu; Windows varsayilani kapali
                 );
                 DetectScript='
+                    # §221: uc deger de bakilir (eskiden yalniz ilki); HistoricalCaptureEnabled yoksa arka plan kaydi zaten kapali sayilir
                     $v = (Get-ItemProperty -Path "HKCU:\System\GameConfigStore" -Name "GameDVR_Enabled" -ErrorAction SilentlyContinue).GameDVR_Enabled
-                    return ("$v" -eq "0")
+                    $g = Get-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR" -ErrorAction SilentlyContinue
+                    return ("$v" -eq "0" -and "$($g.AppCaptureEnabled)" -eq "0" -and "$($g.HistoricalCaptureEnabled)" -ne "1")
                 '
             },
             @{
@@ -19905,6 +19941,7 @@ function Show-MrCleanDriftFixNotes {
 # =========================================================
 $script:MrCleanVersionChanges = @(
     @{ Version = "2.0.13"; Kind = "info"; Tweak = ""; Title = "Oyunlara Yüksek İşlemci Önceliği Ver (Deneysel)"; Condition = { @((Get-Item -LiteralPath $global:MrCleanPrioBackup -ErrorAction SilentlyContinue).Property | Where-Object { "$_".Contains([string][char]0x131) }).Count -gt 0 }; Text = "Adında büyük I geçen bir oyun yanlış adla kaydedilmiş, öncelik ona uygulanmamış. Bu ayarı geri alıp yeniden uygularsanız düzelir." },
+    @{ Version = "2.0.13"; Kind = "reapply"; Tweak = "Xbox Game DVR Kapat"; Text = "Program artık bu ayarın üç parçasını da denetliyor (eskiden yalnız birine bakıyordu). Sizde en az biri yeniden açılmış; yeniden uygulanınca kapanır." },
     @{ Version = "2.0.13"; Kind = "reapply"; Tweak = "İşlemci Minimum Durumu %100 — Yalnız Oyun Açıkken (Prizde)"; Text = "Oyun listenizde adında büyük I geçen bir oyun yanlış yazılmış, bu yüzden açıldığı algılanmıyor. Yeniden uygulanınca liste düzelir." },
     @{ Version = "2.0.4"; Kind = "reapply"; Tweak = "İşlemci Minimum Durumu %100 — Yalnız Oyun Açıkken (Prizde)"; Text = "Oyun ajanı artık oyun açıkken EPP'yi de 0 yapıyor. Sizdeki ajan eski sürümden; yeni hali yeniden uygulanınca kurulur." },
     @{ Version = "2.0.7"; Kind = "info"; Tweak = "Pano Geçmişini (Win+V) Kapat"; Text = "Uygulama ve geri almada artık pano servisi yeniden başlatılır ve Gezgin'in yeniden başlatılması sorulur (eskiden geri alınca Win+V çalışmıyor, Ayarlar'daki anahtar gri kalıyordu). Sizde şu an bir sorun yok." },

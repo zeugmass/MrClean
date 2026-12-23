@@ -6,6 +6,7 @@ Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClea
 
 ### Yeni
 - Winget sayfasında Everything (hızlı dosya arama) var.
+- Yeni ayar: "Başlat Aramasında Gizli Tarayıcıyı Kapat (WebView2)" (Kişiselleştirme > Arama). Ölçülen bilgisayarda aramanın belleği 310 MB'tan 180 MB'a düştü. Yeniden başlatma ister; Microsoft'un belgelemediği bir ayardır.
 - Oyun Oturumları penceresi, kayıtların diskte ne kadar yer tuttuğunu ve silinmeyi bekleyen geçici dosyayı gösterir.
 
 ### Düzeltmeler
@@ -14,6 +15,7 @@ Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClea
 - Winget listesinden silinen hazır uygulama, program yeniden açılınca geri gelmez.
 - Oyun kaydedicisi büyük ham kare dosyasını, oturum özeti yazılınca hemen siler (eskiden sonraki oturuma kadar dururdu). Kurulu kaydedici, Oyun Oturumları penceresindeki **Güncelle** ile yenilenir.
 - Oyun Oturumları'nda iki saatlik oturum "1 sa 60 dk" yerine "2 sa 0 dk" yazar.
+- "Xbox Game DVR Kapat" ayarının üç parçası da denetlenir. Eskiden biri yeniden açılsa da "etkin" görünebiliyordu. Geri alınınca arka plan kaydını artık açmaz.
 - Güncelleme inerken ve geri bildirim gönderilirken pencere donmaz; sunucu yanıt vermezse 30 saniye sonra hata gösterilir.
 
 ## v2.0.12 (2026-12-22)
