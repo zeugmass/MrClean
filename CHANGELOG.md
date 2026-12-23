@@ -4,8 +4,14 @@ Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClea
 
 ## Yayınlanmadı
 
+### Yeni
+- Winget sayfasında Everything (hızlı dosya arama) var.
+
 ### Düzeltmeler
 - Donanım Detayı ve Bellek Testi, LPDDR4 ve daha eski LPDDR belleklerin türünü doğru gösterir. Eskiden LPDDR4 boş, LPDDR3 "DDR5" görünüyordu.
+- Türkçe Windows'ta büyük "I" / "İ" ile küçük "i" artık eşleşir: tweak, aktivite ve kilitlenme aramaları, HIFIMAN ve Sennheiser IE kulaklıkların bulunması, oyun dosyalarının tanınması.
+- Winget listesinden silinen hazır uygulama, program yeniden açılınca geri gelmez.
+- Güncelleme inerken ve geri bildirim gönderilirken pencere donmaz; sunucu yanıt vermezse 30 saniye sonra hata gösterilir.
 
 ## v2.0.12 (2026-12-22)
 

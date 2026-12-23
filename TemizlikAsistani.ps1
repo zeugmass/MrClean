@@ -793,6 +793,7 @@ $global:Blacklist = @()
 $global:PathOverrides = @{} 
 $global:CustomRules = @()
 $global:CustomAppx = [ordered]@{}
+$global:WingetRemoved = @()   # §216: kullanicinin listeden sildigi hazir Winget satirlari (acilista geri eklenmez)
 $global:MyProfile = @()
 $global:AppCounter = 0
 $global:StopOperation = $false   # script: → global: (btnRun.Add_Click ve Process-Tree farklı scope)
@@ -6699,6 +6700,7 @@ function Get-Default-WingetApps {
         "Discord"           	 = "Discord.Discord"
         "Notepad++"        		 = "Notepad++.Notepad++"
         "Python 3"         	 	 = "Python.Python.3"
+        "Everything"        	 = "voidtools.Everything"
         "Logitech G Hub"    	 = "Logitech.GHUB"
         "PotPlayer"         	 = "Daum.PotPlayer"
         "ProtonVPN"         	 = "Proton.ProtonVPN"
@@ -12071,6 +12073,7 @@ function Load-All-Settings {
                 $wingetFromConfig = [ordered]@{}
                 $json.WingetApps.PSObject.Properties | ForEach-Object { $wingetFromConfig[$_.Name] = $_.Value }
             }
+            if ($json.WingetRemoved) { $global:WingetRemoved = @($json.WingetRemoved | ForEach-Object { "$_" }) }
             if ($json.CustomAppx) { 
                 $global:CustomAppx = [ordered]@{}
                 $json.CustomAppx.PSObject.Properties | ForEach-Object { $global:CustomAppx[$_.Name] = $_.Value }
@@ -12091,7 +12094,8 @@ function Load-All-Settings {
     if ($wingetFromConfig) {
         $global:WingetApps = $wingetFromConfig
         foreach ($appName in $defaultWinget.Keys) {
-            if (-not $global:WingetApps.Contains($appName)) {
+            # §216: kullanicinin sildigi satir ya da ayni paketi baska adla iceren liste -> yeniden ekleme
+            if (-not $global:WingetApps.Contains($appName) -and $global:WingetRemoved -notcontains $appName -and @($global:WingetApps.Values) -notcontains $defaultWinget[$appName]) {
                 $global:WingetApps[$appName] = $defaultWinget[$appName]
             }
         }
@@ -12253,6 +12257,7 @@ function Save-User-Config {
         "PathOverrides"      = $global:PathOverrides
         "CustomRules"        = $global:CustomRules
         "WingetApps"         = $global:WingetApps
+        "WingetRemoved"      = @($global:WingetRemoved)
         "Tweaks"             = $global:TweakList
         "CustomAppx"         = $global:CustomAppx
         "MyProfile"          = $global:MyProfile
@@ -13352,7 +13357,7 @@ function Get-MrCleanDnsGuard([switch]$Fresh) {
     $procMap = @{ "yogadns" = "YogaDNS"; "nextdns" = "NextDNS"; "dnscrypt-proxy" = "dnscrypt-proxy"; "goodbyedpi" = "GoodbyeDPI"; "winws" = "zapret"
                   "ctrld" = "Control D"; "adguard" = "AdGuard"; "adguardsvc" = "AdGuard"; "ciadpi" = "ByeDPI"; "spoofdpi" = "SpoofDPI"; "powertunnel" = "PowerTunnel" }
     foreach ($pr in @([System.Diagnostics.Process]::GetProcesses())) {
-        $n = "$($pr.ProcessName)".ToLower()
+        $n = "$($pr.ProcessName)".ToLowerInvariant()
         if ($procMap.ContainsKey($n) -and -not $found.Contains($procMap[$n])) { $found.Add($procMap[$n]) }
     }
     try {
@@ -13702,7 +13707,7 @@ function Get-MrCleanGameExeNames {
     $known = @("cs2.exe","cod.exe","bf6.exe","bf2042.exe","bf1.exe","bf4.exe","bfv.exe","tslgame.exe","valorant-win64-shipping.exe","r5apex.exe","r5apex_dx12.exe",
                "fortniteclient-win64-shipping.exe","rainbowsix.exe","rainbowsix_be.exe","rainbowsix_vulkan.exe","overwatch.exe","marvel-win64-shipping.exe","deltaforceclient-win64-shipping.exe",
                "escapefromtarkov.exe","rustclient.exe","hunt.exe","thefinals.exe","dota2.exe","leagueoflegends.exe","league of legends.exe","gta5.exe","gta5_enhanced.exe","cyberpunk2077.exe")
-    $found = @(); try { $found = @(Get-MrCleanGameExes | ForEach-Object { [IO.Path]::GetFileName("$_").ToLower() }) } catch {}
+    $found = @(); try { $found = @(Get-MrCleanGameExes | ForEach-Object { [IO.Path]::GetFileName("$_").ToLowerInvariant() }) } catch {}
     return @(@($known) + @($found) | Where-Object { $_ -match "\.exe$" -and $_ -notmatch "'" } | Select-Object -Unique)
 }
 
@@ -13712,7 +13717,11 @@ function Test-MrCleanGameCpuAgent {
         $t = $svc.GetFolder("\").GetTask($global:MrCleanGameCpuTask)
         $sp = Join-Path $global:MrCleanGameCpuDir "GameCpuAgent.ps1"
         # §171: EPP icermeyen eski ajan "pasif" gorunur — yeniden Uygula yeni betigi kurar
-        return ($t -and $t.Enabled -and (Test-Path $sp) -and ([IO.File]::ReadAllText($sp) -match "36687f9e"))
+        if (-not ($t -and $t.Enabled -and (Test-Path $sp))) { return $false }
+        $src = [IO.File]::ReadAllText($sp)
+        if (-not $src.Contains("36687f9e")) { return $false }
+        # §216: eski ajan exe adindaki I harfini Turkce Windows ta "ı" yaziyordu; o oyun algilanmiyordu (yeni ajanda §216 isareti var)
+        return ($src.Contains("§216") -or -not ([IO.File]::ReadAllText((Join-Path $global:MrCleanGameCpuDir "games.txt")).Contains([string][char]0x131)))
     } catch { return $false }
 }
 
@@ -13723,13 +13732,14 @@ function Install-MrCleanGameCpuAgent {
     [IO.File]::WriteAllLines((Join-Path $dir "games.txt"), [string[]]$games)
     $agent = @'
 # MrClean — oyunda islemci minimum %100 + EPP 0 (prizde). Oyun acilinca ikisi de yazilir, son oyun kapaninca onceki degerler. Yonetici gerektirmez.
+# §216: oyun adlari kulturden bagimsiz kucuk harf.
 # §171: EPP (islemci enerji performansi tercihi, 36687f9e) eklendi; state.txt = plan|min|epp (eski surum: plan|min).
 $ErrorActionPreference = "SilentlyContinue"
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$games = @(Get-Content (Join-Path $dir "games.txt") | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
+$games = @(Get-Content (Join-Path $dir "games.txt") | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $sub = "54533251-82be-4824-96c1-47b60b740d00"; $set = "893dee8e-2bef-41e0-89c6-b55d0929964c"; $epp = "36687f9e-e3a5-4dbf-b1dc-15eb381c6863"
 $state = Join-Path $dir "state.txt"
-function Get-Scheme { $o = "$(& powercfg /getactivescheme)"; if ($o -match "([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})") { $Matches[1].ToLower() } }
+function Get-Scheme { $o = "$(& powercfg /getactivescheme)"; if ($o -match "([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})") { $Matches[1].ToLowerInvariant() } }
 function Get-Ac([string]$g, [string]$s = $set) {
     $h = @(& powercfg /qh $g $sub $s | ForEach-Object { if ("$_" -match ":\s*0x([0-9a-fA-F]+)\s*$") { [Convert]::ToInt32($Matches[1], 16) } })
     if ($h.Count -ge 2) { $h[$h.Count - 2] }
@@ -13759,7 +13769,7 @@ function Down {
     Remove-Item -LiteralPath $state -Force
 }
 $run = @{}
-foreach ($pr in Get-Process) { if ($games -contains ("$($pr.ProcessName).exe").ToLower()) { $run[$pr.Id] = 1 } }
+foreach ($pr in Get-Process) { if ($games -contains ("$($pr.ProcessName).exe").ToLowerInvariant()) { $run[$pr.Id] = 1 } }
 if ($run.Count) { Up } else { Down }
 if (-not $games.Count) { exit }
 $w = ($games | ForEach-Object { "TargetInstance.Name='" + $_ + "'" }) -join " OR "
@@ -14801,6 +14811,48 @@ function Test-MrCleanUpdateSignature([byte[]]$Sums, [string]$SigText, [string]$T
     return $false
 }
 
+# §216: ağ isteği ayrı iş parçacığında; beklerken arayüz çalışır. Ad çözümleme ve bağlantı da orada yapılır.
+# $Path verilirse dosyaya yazar, verilmezse byte[] döner. $Body verilirse POST. $IdleSec boyunca veri gelmezse hata verir.
+# $OnProgress: { param($okunan, $toplam) } — toplam bilinmiyorsa 0.
+function Invoke-MrCleanWebRequest {
+    param([Parameter(Mandatory=$true)][string]$Url, [string]$Path = "", [byte[]]$Body = $null, [string]$ContentType = "", [int]$IdleSec = 30, [scriptblock]$OnProgress = $null)
+    $st = [hashtable]::Synchronized(@{ Url = $Url; Path = $Path; Body = $Body; Type = $ContentType; Ms = $IdleSec * 1000; Read = [long]0; Total = [long]0; Data = $null; Error = ""; Req = $null })
+    $ps = [powershell]::Create()
+    [void]$ps.AddScript({
+        param($st)
+        $resp = $null; $in = $null; $out = $null
+        try {
+            $req = [Net.HttpWebRequest][Net.WebRequest]::Create([string]$st.Url); $st.Req = $req
+            $req.UserAgent = "MrClean-App"; $req.Timeout = $st.Ms; $req.ReadWriteTimeout = $st.Ms
+            if ($null -ne $st.Body) {
+                $req.Method = "POST"; $req.ContentType = $st.Type; $req.ContentLength = $st.Body.Length
+                $rs = $req.GetRequestStream(); try { $rs.Write($st.Body, 0, $st.Body.Length) } finally { $rs.Close() }
+            }
+            $resp = $req.GetResponse(); $st.Total = [Math]::Max([long]0, [long]$resp.ContentLength)
+            $in = $resp.GetResponseStream()
+            $out = if ($st.Path) { [IO.File]::Create($st.Path) } else { New-Object IO.MemoryStream }
+            $buf = New-Object byte[] 65536
+            while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) { $out.Write($buf, 0, $n); $st.Read = [long]$st.Read + $n }
+            if ($st.Total -gt 0 -and $st.Read -ne $st.Total) { throw "Indirme yarim kaldi ($($st.Read) / $($st.Total) byte)" }
+            if (-not $st.Path) { $st.Data = $out.ToArray() }
+        } catch {
+            $e = $_.Exception; while ($e.InnerException) { $e = $e.InnerException }; $st.Error = "$($e.Message)"
+            if (-not $st.Error) { $st.Error = "Ag hatasi" }
+        } finally { if ($out) { $out.Dispose() }; if ($in) { $in.Dispose() }; if ($resp) { $resp.Close() } }
+    }).AddArgument($st)
+    $h = $ps.BeginInvoke(); $seen = [long]-1; $sw = [Diagnostics.Stopwatch]::StartNew()
+    while (-not $h.IsCompleted) {
+        if ([long]$st.Read -ne $seen) { $seen = [long]$st.Read; $sw.Restart(); if ($OnProgress) { & $OnProgress $seen ([long]$st.Total) } }
+        # Istegin kendi suresi ad cozumlemeyi saymaz: takilirsa beklemeyi birak (is parcacigi arkada kendiliginden biter)
+        if ($sw.Elapsed.TotalSeconds -gt ($IdleSec + 5)) { try { $st.Req.Abort() } catch {}; [void]$ps.BeginStop($null, $null); throw "Sunucu $IdleSec saniye yanit vermedi." }
+        Do-Events; Start-Sleep -Milliseconds 15
+    }
+    try { [void]$ps.EndInvoke($h) } finally { $ps.Dispose() }
+    if ($st.Error) { throw $st.Error }
+    if ($OnProgress) { & $OnProgress ([long]$st.Read) ([long]$st.Total) }
+    if (-not $Path) { return ,([byte[]]$st.Data) }
+}
+
 # Indir + imza ve SHA256 dogrula + updater spawn et + ana programi kapat
 # Caller (Show-AppUpdateWindow) bunu cagirinca tum download flow calisir.
 # Hata durumunda $false doner, basari durumunda program zaten kapanir (return olmaz).
@@ -14827,16 +14879,12 @@ function Invoke-AppUpdate {
     & $ProgressCallback 5 "SHA256 listesi indiriliyor..."
     $sums = $null; $sig = ''
     try {
-        $wc = New-Object System.Net.WebClient
-        $wc.Headers.Add("User-Agent", "MrClean-App")
-        $sums = $wc.DownloadData([string]$upd.HashUrl)
+        $sums = Invoke-MrCleanWebRequest -Url ([string]$upd.HashUrl)
     } catch { WpfLog "[Update] SHA256SUMS.txt: $($_.Exception.Message)" }
     if (-not $sums -or -not $sums.Length) { & $fail (T 'au_e_list'); return $false }
     if (-not $upd.SigUrl) { & $fail (T 'au_e_nosig'); return $false }
     try {
-        $wc = New-Object System.Net.WebClient
-        $wc.Headers.Add("User-Agent", "MrClean-App")
-        $sig = [Text.Encoding]::ASCII.GetString($wc.DownloadData([string]$upd.SigUrl))
+        $sig = [Text.Encoding]::ASCII.GetString((Invoke-MrCleanWebRequest -Url ([string]$upd.SigUrl)))
     } catch { WpfLog "[Update] SHA256SUMS.txt.sig: $($_.Exception.Message)"; & $fail "SHA256SUMS.txt.sig: $($_.Exception.Message)"; return $false }
     $sigOk = $false
     try { $sigOk = Test-MrCleanUpdateSignature $sums $sig "$($upd.Tag)" $global:UpdatePublicKeys } catch { WpfLog "[Update] imza denetimi: $($_.Exception.Message)" }
@@ -14862,9 +14910,10 @@ function Invoke-AppUpdate {
         & $ProgressCallback $stepBase ("{0} indiriliyor..." -f $d.Name)
         $target = Join-Path $global:UpdateStagingDir $d.Name
         try {
-            $wc = New-Object System.Net.WebClient
-            $wc.Headers.Add("User-Agent", "MrClean-App")
-            $wc.DownloadFile($d.Url, $target)
+            Invoke-MrCleanWebRequest -Url ([string]$d.Url) -Path $target -OnProgress {
+                param($rd, $tot)
+                if ($tot -gt 0) { & $ProgressCallback ([int]($stepBase + ($perFile / 2) * $rd / $tot)) ("{0} indiriliyor... {1:N1} / {2:N1} MB" -f $d.Name, ($rd / 1MB), ($tot / 1MB)) }
+            }
 
             # Boyut sanity check (en az 50 KB ve <100 MB)
             $actualSize = (Get-Item $target).Length
@@ -15565,12 +15614,12 @@ function Get-Tweak-IsActive($tweak) {
             if (-not $script:NetshTcpGlobalOutput) { Refresh-NetshTcp-Cache }
             $autoTuneVal = ""
             if ($script:NetshTcpGlobalOutput -match "Auto-Tuning Level\s*:\s*(\S+)") {
-                $autoTuneVal = $Matches[1].Trim().ToLower()
+                $autoTuneVal = $Matches[1].Trim().ToLowerInvariant()
             }
 
             # v1.3.0 (4. tur): RSC durumu netsh ciktisindan (dil bagimsiz: "Receive Segment Coalescing State : disabled")
             $rscVal = ""
-            if ($script:NetshTcpGlobalOutput -match "(?im)^.*Coalescing.*:\s*(\S+)") { $rscVal = $Matches[1].Trim().ToLower() }
+            if ($script:NetshTcpGlobalOutput -match "(?im)^.*Coalescing.*:\s*(\S+)") { $rscVal = $Matches[1].Trim().ToLowerInvariant() }
             $sysResp = (Get-ItemProperty -Path $pathMM -Name "SystemResponsiveness" -ErrorAction SilentlyContinue).SystemResponsiveness
             # [SIFIRLA] Windows Varsayılanları: autotune=normal, throttle=10, TcpWindowSize yok, MinRto yok
             if ($tweak.Name -match "Varsayılan") {
@@ -16222,8 +16271,8 @@ function Test-TweakIsNew($tweak) {
 # Arama icin metni katlar: kucuk harf + Turkce karakterler ASCII'ye (sifre → Şifresiz'i bulur, I/ı/İ/i esit).
 function Normalize-SearchText([string]$s) {
     if (-not $s) { return "" }
-    # ToLowerInvariant: I→i, İ→i (Turkce kultur tuzagi yok). -creplace: kultur-bagimsiz, buyuk/kucuk duyarli eslesme.
-    $s = $s.ToLowerInvariant()
+    # ToLowerInvariant: I→i (Turkce kultur tuzagi yok) ama İ'yi degistirmez -> once elle (§216). -creplace: kultur-bagimsiz, buyuk/kucuk duyarli.
+    $s = $s.Replace([string][char]0x130, 'i').ToLowerInvariant()
     return ($s -creplace 'ı', 'i' -creplace 'ş', 's' -creplace 'ğ', 'g' -creplace 'ü', 'u' -creplace 'ö', 'o' -creplace 'ç', 'c')
 }
 
@@ -19855,6 +19904,8 @@ function Show-MrCleanDriftFixNotes {
 # Version: degisikligin geldigi surum; LastRunVersion < Version <= AppVersion olan satirlar gosterilir. Metinler yalniz Turkce.
 # =========================================================
 $script:MrCleanVersionChanges = @(
+    @{ Version = "2.0.13"; Kind = "info"; Tweak = ""; Title = "Oyunlara Yüksek İşlemci Önceliği Ver (Deneysel)"; Condition = { @((Get-Item -LiteralPath $global:MrCleanPrioBackup -ErrorAction SilentlyContinue).Property | Where-Object { "$_".Contains([string][char]0x131) }).Count -gt 0 }; Text = "Adında büyük I geçen bir oyun yanlış adla kaydedilmiş, öncelik ona uygulanmamış. Bu ayarı geri alıp yeniden uygularsanız düzelir." },
+    @{ Version = "2.0.13"; Kind = "reapply"; Tweak = "İşlemci Minimum Durumu %100 — Yalnız Oyun Açıkken (Prizde)"; Text = "Oyun listenizde adında büyük I geçen bir oyun yanlış yazılmış, bu yüzden açıldığı algılanmıyor. Yeniden uygulanınca liste düzelir." },
     @{ Version = "2.0.4"; Kind = "reapply"; Tweak = "İşlemci Minimum Durumu %100 — Yalnız Oyun Açıkken (Prizde)"; Text = "Oyun ajanı artık oyun açıkken EPP'yi de 0 yapıyor. Sizdeki ajan eski sürümden; yeni hali yeniden uygulanınca kurulur." },
     @{ Version = "2.0.7"; Kind = "info"; Tweak = "Pano Geçmişini (Win+V) Kapat"; Text = "Uygulama ve geri almada artık pano servisi yeniden başlatılır ve Gezgin'in yeniden başlatılması sorulur (eskiden geri alınca Win+V çalışmıyor, Ayarlar'daki anahtar gri kalıyordu). Sizde şu an bir sorun yok." },
     @{ Version = "2.0.7"; Kind = "info"; Tweak = ""; Title = "Masaüstü kısayolu"; Condition = { (Get-ItemProperty -Path "HKCU:\Software\MrClean" -Name "AdminLauncher" -ErrorAction SilentlyContinue).AdminLauncher -eq 1 }; Text = "Kısayol artık en son açtığınız MrClean dosyasını (EXE ya da Baslat.cmd ile betik) açar; Program Files'taki eski kopya silinir." }
@@ -20924,7 +20975,7 @@ function Update-Cache {
 # Bu helper bilinen tarayicilarin gercek exe'sini arar; bulamazsa $false (= kalinti). Bilinmeyen
 # vendor'da $true doner (false-positive "kalinti" damgasi vurmamak icin — guvenli taraf).
 function Test-BrowserInstalled([string]$vendor) {
-    $v = $vendor.ToLower()
+    $v = $vendor.ToLowerInvariant()
     # vendor -> aday exe yollari (biri bile varsa kurulu)
     $map = @{
         'yandex'    = @("$env:LOCALAPPDATA\Yandex\YandexBrowser\Application\browser.exe")
@@ -21477,7 +21528,7 @@ function Resolve-ComplexPath {
     $expandedCheck = $expandedCheck.TrimEnd('\', '/')
     
     foreach ($protected in $protectedRoots) {
-        if ($protected -and $expandedCheck.ToLower() -eq $protected.ToLower()) {
+        if ($protected -and $expandedCheck.ToLowerInvariant() -eq $protected.ToLowerInvariant()) {
             if ($chkDebug.IsChecked) { WpfLog "[GÜVENLİK] Korunan klasör atlandı: $rawPathPattern" }
             if ($CalculateSizeOnly) { return [PSCustomObject]@{ SizeBytes = 0; FileCount = 0 } }
             return 0
@@ -22011,7 +22062,7 @@ function Get-InstalledAppRegistry {
 function Normalize-AppNameForMatch {
     param([string]$Text)
     if ([string]::IsNullOrEmpty($Text)) { return "" }
-    return ($Text -replace '[\s\-_\.\(\)]', '').ToLower()
+    return ($Text -replace '[\s\-_\.\(\)]', '').ToLowerInvariant()
 }
 
 function Refresh-Winget-Status {
@@ -23801,7 +23852,7 @@ function Send-Feedback {
         # KRITIK: PS5.1 Invoke-RestMethod string body'i ANSI olarak encode eder.
         # Turkce/emoji karakterler bozulur -> Discord 400 "Bad Request". UTF-8 byte array zorunlu.
         $payloadBytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
-        Invoke-RestMethod -Uri $global:FeedbackWebhookUrl -Method Post -Body $payloadBytes -ContentType 'application/json; charset=utf-8' -ErrorAction Stop | Out-Null
+        [void](Invoke-MrCleanWebRequest -Url $global:FeedbackWebhookUrl -Body $payloadBytes -ContentType 'application/json; charset=utf-8')
         return @{ Success = $true }
     } catch {
         return @{ Success = $false; Error = $_.Exception.Message }
@@ -24505,7 +24556,8 @@ function Show-FeedbackWindow {
             $lblStat.Foreground = '#888'; $lblStat.Text = "Gönderiliyor..."
             Do-Events
 
-            $result = Send-Feedback -Type $tag -Title $titleVal -Body $bodyVal -Email $email.Text.Trim() -IncludeSystemInfo $chkSys.IsChecked
+            $script:FeedbackBusy = $true
+            try { $result = Send-Feedback -Type $tag -Title $titleVal -Body $bodyVal -Email $email.Text.Trim() -IncludeSystemInfo $chkSys.IsChecked } finally { $script:FeedbackBusy = $false }
 
             if ($result.Success) {
                 $lblStat.Foreground = '#90EE90'; $lblStat.Text = "✅ Gönderildi. Teşekkürler!"
@@ -24518,6 +24570,8 @@ function Show-FeedbackWindow {
             }
         })
 
+        $script:FeedbackBusy = $false   # §216: gönderirken arayüz canlı; yarıda kapatılmasın
+        $winFb.Add_Closing({ if ($script:FeedbackBusy) { $_.Cancel = $true } })
         $winFb.ShowDialog() | Out-Null
     } catch {
         WpfLog "[HATA] Geri Bildirim penceresi: $($_.Exception.Message)"
@@ -24681,7 +24735,8 @@ $($global:SubTheme)
             # Async olarak download flow'u baslat
             $dispatcher = $winAU.Dispatcher
             $dispatcher.Invoke([action]{
-                $ok = Invoke-AppUpdate -ProgressCallback $progressCb
+                $script:AppUpdateBusy = $true
+                try { $ok = Invoke-AppUpdate -ProgressCallback $progressCb } finally { $script:AppUpdateBusy = $false }
                 if ($ok) {
                     $txtProgress.Text = "✓ Hazir. Program yeniden baslatiliyor..."
                     Start-Sleep -Milliseconds 800
@@ -24697,6 +24752,10 @@ $($global:SubTheme)
                 }
             }) | Out-Null
         })
+
+        # §216: indirirken arayüz canlı; yarıda kapatılmasın
+        $script:AppUpdateBusy = $false
+        $winAU.Add_Closing({ if ($script:AppUpdateBusy) { $_.Cancel = $true } })
 
         # Bellek sizinti koruma
         $winAU.Add_Closed({
@@ -25302,7 +25361,7 @@ function Get-MrCleanGpuAibInfo {
                 foreach ($hwId in $dev.HardwareID) {
                     # Ornek: PCI\VEN_10DE&DEV_2C02&SUBSYS_89D71043&REV_A1
                     if ($hwId -match "SUBSYS_([0-9A-Fa-f]{4})([0-9A-Fa-f]{4})") {
-                        $subVendorId = $Matches[2].ToUpper()   # son 4 hane = AIB
+                        $subVendorId = $Matches[2].ToUpperInvariant()   # son 4 hane = AIB
                         if ($aibTable.ContainsKey($subVendorId)) {
                             $map[$dev.Name] = $aibTable[$subVendorId]
                         }
@@ -32059,7 +32118,7 @@ function Install-MrCleanZipMember([string]$Url, [string]$Member, [string]$Dest, 
         if ($data.Length -ne $hit.USize -or $data[0] -ne 0x4D -or $data[1] -ne 0x5A) { throw "dosya dogrulanamadi" }
         if ($Sha256) {
             $h = [BitConverter]::ToString((New-Object Security.Cryptography.SHA256Managed).ComputeHash($data)).Replace("-", "")
-            if ($h -ne $Sha256.ToUpper()) { throw "SHA-256 uyusmuyor (test edilen surum degil)" }
+            if ($h -ne $Sha256.ToUpperInvariant()) { throw "SHA-256 uyusmuyor (test edilen surum degil)" }
         }
         $dir = Split-Path -Parent $Dest; if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
         [IO.File]::WriteAllBytes($Dest, $data)
@@ -32285,9 +32344,9 @@ function Get-MrCleanSpatialFormat([string]$Guid) {
               "4444ACB0-8DC0-4C2C-A0D8-2C76DB470F86" = "DTS Headphone:X"; "ADAFD3C6-AC4C-404A-836A-9615E9060564" = "DTS:X Ultra"; "10201B4A-3322-4967-BF40-2CAA9BAFCA44" = "DTS:X (Ev Sineması)" }
     try {
         $null = [Windows.Media.Audio.SpatialAudioDeviceConfiguration, Windows.Media.Audio, ContentType = WindowsRuntime]
-        $id = "\\?\SWD#MMDEVAPI#{0.0.0.00000000}.$($Guid.ToLower())#{e6327cad-dcec-4949-ae8a-991e976a79d2}"
+        $id = "\\?\SWD#MMDEVAPI#{0.0.0.00000000}.$($Guid.ToLowerInvariant())#{e6327cad-dcec-4949-ae8a-991e976a79d2}"
         $c = [Windows.Media.Audio.SpatialAudioDeviceConfiguration]::GetForDeviceId($id)
-        $f = "$($c.ActiveSpatialAudioFormat)".Trim("{}").ToUpper()
+        $f = "$($c.ActiveSpatialAudioFormat)".Trim("{}").ToUpperInvariant()
         if ($f -and $f -ne "00000000-0000-0000-0000-000000000000") { if ($map.ContainsKey($f)) { return $map[$f] }; return "Uzamsal ses ($f)" }
     } catch {}
     return ""
@@ -32305,7 +32364,7 @@ function Get-MrCleanAudioDevices([switch]$NoSpatial) {
         foreach ($k in @(Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\$flow" -ErrorAction SilentlyContinue)) {
             $st = (Get-ItemProperty $k.PSPath -ErrorAction SilentlyContinue).DeviceState
             if ($st -ne 1 -and $st -ne 8) { continue }
-            $g = $k.PSChildName.ToLower()
+            $g = $k.PSChildName.ToLowerInvariant()
             $pr = Get-ItemProperty "$($k.PSPath)\Properties" -ErrorAction SilentlyContinue
             $name = "$($pr.'{a45c254e-df1c-4efd-8020-67d146a850e0},2')"; $desc = "$($pr.'{b3f8fa53-0004-438e-9003-51a46e139bfc},6')"
             $ff = $pr.'{1da5d803-d492-4edd-8c23-e0c0ffee7f0e},0'; $bus = "$($pr.'{a45c254e-df1c-4efd-8020-67d146a850e0},24')"
@@ -32371,12 +32430,12 @@ function Get-MrCleanAutoEqIndex([switch]$Offline) {
 # Aygit adindan AutoEq modeli: tum anlamli kelimeler eslesmeli. Kaynak onceligi oratory1990 > crinacle > 5128 > Rtings;
 # Bluetooth aygitta Bluetooth olcumu, kablolu / 2.4 GHz te "(wired)" tercih edilir. Tek kelimelik adlar (orn. "Yeti") eslenmez.
 function Find-MrCleanAutoEqMatch([string]$Text, [bool]$Bluetooth, $Index) {
-    $t = ($Text -replace "\([^)]*\)", " ") -replace "(?i)\b(headphones?|headset|earphones?|speakers?|hoparl\w*|kulakl\w*|game|chat|stereo|hands-free|audio|usb|gaming|digital|output|device|high definition|realtek|nvidia|amd|intel)\b", " " -replace "(?i)2\.4\s*ghz|2\.4g", " " -replace "[^\w\s\-+]", " "
-    $tok = @($t.ToLower() -split "\s+" | Where-Object { $_.Length -ge 2 } | Select-Object -Unique)
+    $t = ($Text.ToLowerInvariant() -replace "\([^)]*\)", " ") -replace "(?i)\b(headphones?|headset|earphones?|speakers?|hoparl\w*|kulakl\w*|game|chat|stereo|hands-free|audio|usb|gaming|digital|output|device|high definition|realtek|nvidia|amd|intel)\b", " " -replace "(?i)2\.4\s*ghz|2\.4g", " " -replace "[^\w\s\-+]", " "
+    $tok = @($t.ToLowerInvariant() -split "\s+" | Where-Object { $_.Length -ge 2 } | Select-Object -Unique)
     if ($tok.Count -lt 2) { return $null }
     $best = $null; $bs = -999
     foreach ($e in $Index) {
-        $n = $e.Name.ToLower(); $ok = $true
+        $n = $e.Name.ToLowerInvariant(); $ok = $true
         foreach ($w in $tok) { if ($n -notmatch ("(^|[^a-z0-9])" + [regex]::Escape($w) + "([^a-z0-9]|$)")) { $ok = $false; break } }
         if (-not $ok) { continue }
         $sc = 100 - 3 * ([Math]::Max(0, [regex]::Matches($n, "[a-z0-9]+").Count - $tok.Count))
@@ -32623,7 +32682,7 @@ function Test-MrCleanEapoDevices($Devs) {
     try { $msgs = @([MrCleanAudioV2.Native]::ProbeEapo($pipe, [string[]]@($Devs | Where-Object { $_.State -eq 1 } | ForEach-Object { $_.FullId }), 3000)) }
     finally { Remove-ItemProperty -Path "HKLM:\SOFTWARE\EqualizerAPO" -Name "DeviceTestPipeName" -ErrorAction SilentlyContinue }
     $ok = @()
-    foreach ($m in $msgs) { if ($m -match '"deviceGuid"\s*:\s*"\{?([0-9a-fA-F\-]{36})') { $ok += $Matches[1].ToLower() } }
+    foreach ($m in $msgs) { if ($m -match '"deviceGuid"\s*:\s*"\{?([0-9a-fA-F\-]{36})') { $ok += $Matches[1].ToLowerInvariant() } }
     return @($ok | Select-Object -Unique)
 }
 
@@ -32887,10 +32946,10 @@ function Write-MrCleanAudioConfig($Plans, $Settings, [bool]$HasClip) {
     # v1.3.0 (10. tur) HATA DUZELTMESI: kurulu ama SU AN bagli olmayan aygit (kapali soundbar, cikarilmis kulaklik) config.txt den
     # dusuyordu; tekrar takilinca EQ gelmiyordu (Maintain kayit zaten var diye yeniden yazmaz). Plan listesinde olmayan, tercihi
     # "etkin" ve dosyasi duran aygitlar korunur. Planda olup kapatilanlar (Enabled = false) eklenmez.
-    $inPlan = @($Plans | ForEach-Object { "$($_.Dev.Guid)".Trim("{}").ToLower() })
+    $inPlan = @($Plans | ForEach-Object { "$($_.Dev.Guid)".Trim("{}").ToLowerInvariant() })
     foreach ($df in @(Get-ChildItem $cfg -Filter "MrClean-dev-*.txt" -ErrorAction SilentlyContinue)) {
         $g2 = $df.BaseName.Substring(12)
-        if ($inPlan -contains $g2.ToLower()) { continue }
+        if ($inPlan -contains $g2.ToLowerInvariant()) { continue }
         $pref = Get-MrCleanAudioDevicePref $g2
         if (-not ($pref -and $pref.Enabled)) { continue }
         $inc = if (Test-Path (Join-Path $cfg "MrClean-gate-$g2.txt")) { "MrClean-gate-$g2.txt" } else { $df.Name }
@@ -32909,8 +32968,8 @@ function Register-MrCleanAudioModeTask([string[]]$Games = @(), [switch]$NoGames)
     $known = @("cs2.exe","cod.exe","bf6.exe","bf2042.exe","bf1.exe","bf4.exe","bfv.exe","tslgame.exe","valorant-win64-shipping.exe","r5apex.exe","r5apex_dx12.exe",
                "fortniteclient-win64-shipping.exe","rainbowsix.exe","rainbowsix_be.exe","overwatch.exe","marvel-win64-shipping.exe","deltaforceclient-win64-shipping.exe",
                "escapefromtarkov.exe","rustclient.exe","hunt.exe","thefinals.exe","dota2.exe","leagueoflegends.exe","league of legends.exe")
-    $found = @($Games | ForEach-Object { "$_".ToLower() })
-    if ($found.Count -eq 0) { try { $found = @(Get-MrCleanGameExes | ForEach-Object { [IO.Path]::GetFileName("$_").ToLower() }) } catch {} }
+    $found = @($Games | ForEach-Object { "$_".ToLowerInvariant() })
+    if ($found.Count -eq 0) { try { $found = @(Get-MrCleanGameExes | ForEach-Object { [IO.Path]::GetFileName("$_").ToLowerInvariant() }) } catch {} }
     $games = @(@($known) + @($found) | Where-Object { $_ -match "\.exe$" -and $_ -notmatch "'" } | Select-Object -Unique)
     if ($NoGames) { $games = @() }
     [IO.File]::WriteAllLines((Join-Path $cfg "MrClean-games.txt"), [string[]]$games)
@@ -32918,7 +32977,7 @@ function Register-MrCleanAudioModeTask([string[]]$Games = @(), [switch]$NoGames)
 # MrClean Ses Modu — oyun acilinca kulaklik EQ "Oyun", kapaninca varsayilan mod. Olay tabanli (WMI process trace), yoklama yok.
 $ErrorActionPreference = "SilentlyContinue"
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$games = @(Get-Content (Join-Path $dir "MrClean-games.txt") | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
+$games = @(Get-Content (Join-Path $dir "MrClean-games.txt") | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $null = [Windows.Media.Audio.SpatialAudioDeviceConfiguration, Windows.Media.Audio, ContentType = WindowsRuntime]
 $gates = @{}; $gateScan = 0
 function Sync-Gates {
@@ -32934,7 +32993,7 @@ function Sync-Gates {
     foreach ($g in @($script:gates.Keys)) {
         $o = $script:gates[$g]; $sp = $false
         try {
-            if (-not $o.Cfg) { $o.Cfg = [Windows.Media.Audio.SpatialAudioDeviceConfiguration]::GetForDeviceId("\\?\SWD#MMDEVAPI#{0.0.0.00000000}.{" + $g.ToLower() + "}#{e6327cad-dcec-4949-ae8a-991e976a79d2}") }
+            if (-not $o.Cfg) { $o.Cfg = [Windows.Media.Audio.SpatialAudioDeviceConfiguration]::GetForDeviceId("\\?\SWD#MMDEVAPI#{0.0.0.00000000}.{" + $g.ToLowerInvariant() + "}#{e6327cad-dcec-4949-ae8a-991e976a79d2}") }
             $f = "$($o.Cfg.ActiveSpatialAudioFormat)"; $sp = ($f -and $f -notmatch '^\{?0{8}-')
         } catch { $o.Cfg = $null }
         $want = if ($sp) { "# Uzamsal ses (Dolby / Sonic) acik: MrClean bu aygitta devre disi (cift islem olmasin)" } else { "Include: MrClean-dev-$g.txt" }
@@ -32950,7 +33009,7 @@ function Set-Mode([string]$m) {
     if ($t -ne $c) { [IO.File]::WriteAllText($dst, $t) }
 }
 $run = @{}
-foreach ($p in Get-Process) { if ($games -contains ("$($p.ProcessName).exe").ToLower()) { $run[$p.Id] = 1 } }
+foreach ($p in Get-Process) { if ($games -contains ("$($p.ProcessName).exe").ToLowerInvariant()) { $run[$p.Id] = 1 } }
 if ($run.Count) { Set-Mode "game" } else { Set-Mode (Get-Def) }
 # 1. tercih: cekirdek surec olaylari (yonetici; sifir yoklama). Yetki yoksa: WMI __Instance olaylari (3 sn de bir WMI ici kontrol).
 if ($games.Count) { try {
@@ -33128,7 +33187,7 @@ function ConvertFrom-MrCleanEqLine([string]$line) {
     $ic = [Globalization.CultureInfo]::InvariantCulture
     if ($line -match "(?i)^\s*Filter\s*\d*\s*:\s*ON\s+(PK|LSC|HSC|LS|HS)\s+Fc\s+([\d.]+)\s*Hz\s+Gain\s+(-?[\d.]+)\s*dB(?:\s+Q\s+([\d.]+))?") {
         $q = if ($Matches[4]) { [double]::Parse($Matches[4], $ic) } else { 0.707 }
-        $t = $Matches[1].ToUpper(); if ($t -eq "LS") { $t = "LSC" }; if ($t -eq "HS") { $t = "HSC" }
+        $t = $Matches[1].ToUpperInvariant(); if ($t -eq "LS") { $t = "LSC" }; if ($t -eq "HS") { $t = "HSC" }
         return [pscustomobject]@{ T = $t; F = [double]::Parse($Matches[2], $ic); G = [double]::Parse($Matches[3], $ic); Q = $q }
     }
     return $null
@@ -33581,7 +33640,7 @@ $($global:SubTheme)
                "    • Ses 2-3 sn kesilir; bilgisayarı / MrClean'i yeniden başlatmak GEREKMEZ`n" +
                "`nHer şey 'Hepsini Geri Al' ile geri alınır. Devam edilsin mi?"
         if ((Show-MrCleanMessage -Text $msg -Title "Otomatik Ses" -Buttons YesNo -Icon Question) -ne "Yes") { return }
-        $games = @(); try { $games = @(Get-MrCleanGameExes | ForEach-Object { [IO.Path]::GetFileName("$_").ToLower() }) } catch {}
+        $games = @(); try { $games = @(Get-MrCleanGameExes | ForEach-Object { [IO.Path]::GetFileName("$_").ToLowerInvariant() }) } catch {}
         $settings = @{ DefaultMode = "$($cbAsMode.SelectedItem.Tag)"; GameCurve = "$($cbAsGame.SelectedItem.Tag)"; MicEngine = "$($cbAsMicEng.SelectedItem.Tag)"; MicLevel = [bool]$chkAsMicLvl.IsChecked; MicAtten = [int](Get-MrCleanAudioSettings).MicAtten; AutoGame = [bool]$chkAsAuto.IsChecked; Bass = [double]$sldAsBass.Value; Boost = [int]$cbAsBoost.SelectedItem.Tag; Leveler = "$($cbAsLev.SelectedItem.Tag)"; Games = $games }
         $txtAsLog.Clear(); & $log "Başlıyor..."
         & $runWorker "setup" $plans $settings $false
@@ -33840,14 +33899,16 @@ function Get-AllDetectedGames([switch]$Fresh) {
 function Get-MrCleanGameExes {
     $known = "(?i)^(cs2|bf1|bf4|bf2042|bf6|bfv|cod|TslGame|r5apex|RainbowSix|RainbowSix_Vulkan|VALORANT-Win64-Shipping|FortniteClient-Win64-Shipping|GTA5|GTA5_Enhanced|RDR2|eldenring|Overwatch|dota2|witcher3|Cyberpunk2077|RocketLeague|EscapeFromTarkov|Rust|Smite2|AssettoCorsa|acs)\.exe$"
     $skip  = "(?i)unins|setup|install|redist|vcredist|vc_redist|dxsetup|directx|crash|report|bugsplat|easyanticheat|eac_|beservice|battleye|uplay|upc|origin|eadesktop|eabackground|steam|cefprocess|helper|update|prereq|dotnet|QtWebEngine|cleanup|activation|touchup|webhelper|launcher"
+    # §216: -match tr-TR'de "Installer" ile "install"ı eşleştirmez -> kültürden bağımsız eşleşme
+    $ci = [Text.RegularExpressions.RegexOptions]"IgnoreCase, CultureInvariant"
     $out = New-Object System.Collections.Generic.List[string]
     foreach ($g in @(Get-AllDetectedGames -Fresh)) {   # v1.3.0 (§90): uygularken taze liste
         if (-not $g.Path -or -not (Test-Path $g.Path)) { continue }
         if ("$($g.Path)" -match "(?i)Steamworks Shared|SteamVR|Proton|_CommonRedist") { continue }   # Steam ortak bilesenleri oyun degil
-        $exes = @(Get-ChildItem -Path $g.Path -Filter "*.exe" -Recurse -Depth 4 -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch "(?i)\\(_CommonRedist|Redist|redistributables|Installers?|Support|DirectX|vcredist)\\" -and $_.Name -notmatch "(?i)^NDP\d|KB\d{6,}" })
-        $pick = @($exes | Where-Object { $_.Name -match $known -or $_.Name -match "(?i)-Win64-Shipping\.exe$" })
+        $exes = @(Get-ChildItem -Path $g.Path -Filter "*.exe" -Recurse -Depth 4 -File -ErrorAction SilentlyContinue | Where-Object { -not [regex]::IsMatch($_.FullName, "\\(_CommonRedist|Redist|redistributables|Installers?|Support|DirectX|vcredist)\\", $ci) -and $_.Name -notmatch "(?i)^NDP\d|KB\d{6,}" })
+        $pick = @($exes | Where-Object { [regex]::IsMatch($_.Name, $known, $ci) -or [regex]::IsMatch($_.Name, "-Win64-Shipping\.exe$", $ci) })
         if ($pick.Count -eq 0) {
-            $pick = @($exes | Where-Object { $_.Name -notmatch $skip -and $_.Length -gt 8MB } | Sort-Object Length -Descending | Select-Object -First 2)
+            $pick = @($exes | Where-Object { -not [regex]::IsMatch($_.Name, $skip, $ci) -and $_.Length -gt 8MB } | Sort-Object Length -Descending | Select-Object -First 2)
         }
         foreach ($e in $pick) { if (-not $out.Contains($e.FullName)) { $out.Add($e.FullName) } }
     }
@@ -34043,7 +34104,7 @@ $($global:SubTheme)
                 if (-not $allow.ContainsKey($g.Launcher)) { continue }
                 $isExc = $false
                 foreach ($e in $script:DEExclusions) {
-                    if ($e -and $g.Path -and ($e.TrimEnd('\').ToLower() -eq $g.Path.TrimEnd('\').ToLower())) {
+                    if ($e -and $g.Path -and ($e.TrimEnd('\').ToLowerInvariant() -eq $g.Path.TrimEnd('\').ToLowerInvariant())) {
                         $isExc = $true; break
                     }
                 }
@@ -34058,11 +34119,11 @@ $($global:SubTheme)
             # eskiden listede gorunmedikleri icin buradan kaldirilamiyordu. Oyun filtrelerine bagli degil, oyunlar filtreyle gizli olsa da eslesme bozulmaz.
             # §127: "Manuel" kutusu kapaliyken satirlar gizlenir; sayi durum satirinda yine yazar.
             $gamePaths = @{}
-            foreach ($g in $script:DEAllGames) { if ($g.Path) { $gamePaths[$g.Path.TrimEnd('\').ToLower()] = $true } }
+            foreach ($g in $script:DEAllGames) { if ($g.Path) { $gamePaths[$g.Path.TrimEnd('\').ToLowerInvariant()] = $true } }
             $manual = 0
             foreach ($e in $script:DEExclusions) {
                 if (-not $e) { continue }
-                if ($gamePaths.ContainsKey("$e".TrimEnd('\').ToLower())) { continue }
+                if ($gamePaths.ContainsKey("$e".TrimEnd('\').ToLowerInvariant())) { continue }
                 # Ad metinden alinir: Split-Path "C:" gibi kok surucuyu o anki klasore cozuyordu
                 $trim = "$e".TrimEnd('\'); $cut = $trim.LastIndexOf('\')
                 $leaf = if ($cut -ge 0 -and $cut -lt $trim.Length - 1) { $trim.Substring($cut + 1) } else { "$e" }
@@ -34372,14 +34433,14 @@ $($global:SubTheme)
                             else { $null }
             $fromDate = if ($dpFrom.SelectedDate) { $dpFrom.SelectedDate } else { $null }
             $toDate   = if ($dpTo.SelectedDate)   { $dpTo.SelectedDate.AddDays(1).AddSeconds(-1) } else { $null }
-            $search   = $txtSearch.Text.Trim().ToLower()
+            $search   = Normalize-SearchText $txtSearch.Text.Trim()   # §216: Türkçe i / I
 
             $shown = 0
             foreach ($e in $script:ALAllEntries) {
                 if ($actionFilter -and $e.Action -ne $actionFilter) { continue }
                 if ($fromDate -and $e.DateTime -lt $fromDate) { continue }
                 if ($toDate   -and $e.DateTime -gt $toDate)   { continue }
-                if ($search -and ($e.TweakName.ToLower().IndexOf($search) -lt 0)) { continue }
+                if ($search -and (-not (Normalize-SearchText "$($e.TweakName)").Contains($search))) { continue }
                 $lv.Items.Add($e) | Out-Null
                 $shown++
             }
@@ -36344,7 +36405,7 @@ $btnScanCrashes.Add_Click({
         $appRows = @()
         $crashEvents = Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error'; Id = 1000; StartTime = $startTime }
         foreach ($e in $crashEvents) {
-            $app = Get-Prop $e 0; $mod = Get-Prop $e 3; $ex = (Get-Prop $e 6).ToLower() -replace '^0x', ''
+            $app = Get-Prop $e 0; $mod = Get-Prop $e 3; $ex = (Get-Prop $e 6).ToLowerInvariant() -replace '^0x', ''
             $appPath = Get-Prop $e 10; $modPath = Get-Prop $e 11
             if (-not $app) { $app = '?' }
             if (-not $mod) { $mod = '?' }
@@ -36701,9 +36762,9 @@ function Test-CrashVisible($it) {
         }
         if ($it.Kind -notin $kinds) { return $false }
     }
-    $q = if ($txtCrashFilter) { $txtCrashFilter.Text.Trim().ToLower() } else { '' }
+    $q = if ($txtCrashFilter) { Normalize-SearchText $txtCrashFilter.Text.Trim() } else { '' }   # §216: Türkçe i / I
     if ($q -eq '') { return $true }
-    $hay = ("{0} {1} {2} {3} {4} {5} {6}" -f $it.TitleText, $it.Category, $it.FaultingModule, $it.Description, $it.Hint, $it.RawMessage, $it.App).ToLower()
+    $hay = Normalize-SearchText ("{0} {1} {2} {3} {4} {5} {6}" -f $it.TitleText, $it.Category, $it.FaultingModule, $it.Description, $it.Hint, $it.RawMessage, $it.App)
     return $hay.Contains($q)
 }
 
@@ -37664,7 +37725,10 @@ $btnManageWinget.Add_Click({
             $newList = [ordered]@{}
             foreach ($i in $lst.Items) { $p = $i -split ' \| '; if ($p.Count -eq 2) { $newList[$p[0]] = $p[1] } }
             
-            if ($rbW.IsChecked) { $global:WingetApps = $newList } 
+            if ($rbW.IsChecked) {
+                $global:WingetApps = $newList
+                $global:WingetRemoved = @((Get-Default-WingetApps).Keys | Where-Object { -not $newList.Contains($_) })   # §216
+            }
             else { $global:CustomAppx = $newList }
             
             Mark-ConfigDirty; Load-Winget-Tree; $winW.Close() 
@@ -38105,7 +38169,7 @@ $btnSettings.Add_Click({
                     if ($json.Blacklist) { $global:Blacklist = $json.Blacklist; $count++ }
                     if ($json.PathOverrides) { $global:PathOverrides = @{}; $json.PathOverrides.PSObject.Properties | ForEach-Object { $global:PathOverrides[$_.Name] = $_.Value }; $count++ }
                     if ($json.CustomRules) { $global:CustomRules = @($json.CustomRules); $count++ }
-                    if ($json.WingetApps) { $temp = [ordered]@{}; $json.WingetApps.PSObject.Properties | ForEach-Object { $temp[$_.Name] = $_.Value }; $global:WingetApps = $temp; $count++ }
+                    if ($json.WingetApps) { $temp = [ordered]@{}; $json.WingetApps.PSObject.Properties | ForEach-Object { $temp[$_.Name] = $_.Value }; $global:WingetApps = $temp; $global:WingetRemoved = @($json.WingetRemoved | Where-Object { $_ }); $count++ }
                     if ($json.Tweaks) { $tempTw = [ordered]@{}; foreach ($prop in $json.Tweaks.PSObject.Properties) { $tempTw[$prop.Name] = $prop.Value }; $global:TweakList = $tempTw; $count++ }
                     if ($json.MyProfile) { $global:MyProfile = $json.MyProfile; $count++ }
                     
@@ -38132,7 +38196,7 @@ $btnSettings.Add_Click({
                         if ($cBl.IsChecked) { $exportData["Blacklist"] = $global:Blacklist }
                         if ($cPo.IsChecked) { $exportData["PathOverrides"] = $global:PathOverrides }
                         if ($cCr.IsChecked) { $exportData["CustomRules"] = $global:CustomRules }
-                        if ($cWi.IsChecked) { $exportData["WingetApps"] = $global:WingetApps }
+                        if ($cWi.IsChecked) { $exportData["WingetApps"] = $global:WingetApps; $exportData["WingetRemoved"] = @($global:WingetRemoved) }
                         if ($cTw.IsChecked) { $exportData["Tweaks"] = $global:TweakList }
                         if ($cPr.IsChecked) { $exportData["MyProfile"] = $global:MyProfile }
                         
