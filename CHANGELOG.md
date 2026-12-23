@@ -6,11 +6,14 @@ Her sürümün indirme dosyaları: [Releases](https://github.com/zeugmass/MrClea
 
 ### Yeni
 - Winget sayfasında Everything (hızlı dosya arama) var.
+- Oyun Oturumları penceresi, kayıtların diskte ne kadar yer tuttuğunu ve silinmeyi bekleyen geçici dosyayı gösterir.
 
 ### Düzeltmeler
 - Donanım Detayı ve Bellek Testi, LPDDR4 ve daha eski LPDDR belleklerin türünü doğru gösterir. Eskiden LPDDR4 boş, LPDDR3 "DDR5" görünüyordu.
 - Türkçe Windows'ta büyük "I" / "İ" ile küçük "i" artık eşleşir: tweak, aktivite ve kilitlenme aramaları, HIFIMAN ve Sennheiser IE kulaklıkların bulunması, oyun dosyalarının tanınması.
 - Winget listesinden silinen hazır uygulama, program yeniden açılınca geri gelmez.
+- Oyun kaydedicisi büyük ham kare dosyasını, oturum özeti yazılınca hemen siler (eskiden sonraki oturuma kadar dururdu). Kurulu kaydedici, Oyun Oturumları penceresindeki **Güncelle** ile yenilenir.
+- Oyun Oturumları'nda iki saatlik oturum "1 sa 60 dk" yerine "2 sa 0 dk" yazar.
 - Güncelleme inerken ve geri bildirim gönderilirken pencere donmaz; sunucu yanıt vermezse 30 saniye sonra hata gösterilir.
 
 ## v2.0.12 (2026-12-22)
