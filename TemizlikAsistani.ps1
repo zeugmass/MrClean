@@ -818,7 +818,7 @@ $global:DetectedGpuVendors = $null
 # AppVersion: Mevcut programin SemVer numarasi. Her release'de elle artirilir + GitHub'a tag olarak push edilir.
 # GitHub Actions tag'i alir, PS2EXE ile EXE compile eder, Release olusturur, SHA256SUMS yazar.
 # Program acilis kontrolu bu sayiyi GitHub'taki en son release tag'i ile karsilastirir.
-$global:AppVersion = "2.0.12"
+$global:AppVersion = "2.0.13"
 
 # v1.3.0: Windows surum bilgisi — Tweaks sekmesi uyumluluk filtresi (tweak.MinBuild / tweak.MaxBuild) ve
 # ust bilgi bandi icin. 24H2=26100, 25H2=26200, 26H2=26300 (ortak servis dali, eKB ile surum degisir).
@@ -19940,6 +19940,7 @@ function Show-MrCleanDriftFixNotes {
 # Version: degisikligin geldigi surum; LastRunVersion < Version <= AppVersion olan satirlar gosterilir. Metinler yalniz Turkce.
 # =========================================================
 $script:MrCleanVersionChanges = @(
+    @{ Version = "2.0.13"; Kind = "info"; Tweak = ""; Title = "Otomatik ses (EQ)"; Condition = { (Get-ItemProperty -Path "HKCU:\Software\MrClean\Audio" -Name "Configured" -ErrorAction SilentlyContinue).Configured -eq 1 }; Text = "Kulaklık modeli bazı kulaklıklarda yanlış seçiliyordu (örneğin Arctis 7 yerine Nova Pro). Araçlar > Otomatik ses (EQ) penceresinde modelinizi denetleyin, yanlışsa '🔍 Model' ile seçip 'Otomatik Kur / Güncelle'ye basın." },
     @{ Version = "2.0.13"; Kind = "info"; Tweak = ""; Title = "Oyunlara Yüksek İşlemci Önceliği Ver (Deneysel)"; Condition = { @((Get-Item -LiteralPath $global:MrCleanPrioBackup -ErrorAction SilentlyContinue).Property | Where-Object { "$_".Contains([string][char]0x131) }).Count -gt 0 }; Text = "Adında büyük I geçen bir oyun yanlış adla kaydedilmiş, öncelik ona uygulanmamış. Bu ayarı geri alıp yeniden uygularsanız düzelir." },
     @{ Version = "2.0.13"; Kind = "reapply"; Tweak = "Xbox Game DVR Kapat"; Text = "Program artık bu ayarın üç parçasını da denetliyor (eskiden yalnız birine bakıyordu). Sizde en az biri yeniden açılmış; yeniden uygulanınca kapanır." },
     @{ Version = "2.0.13"; Kind = "reapply"; Tweak = "İşlemci Minimum Durumu %100 — Yalnız Oyun Açıkken (Prizde)"; Text = "Oyun listenizde adında büyük I geçen bir oyun yanlış yazılmış, bu yüzden açıldığı algılanmıyor. Yeniden uygulanınca liste düzelir." },
@@ -32235,8 +32236,8 @@ function Get-MrCleanEndpointFormat([string]$Flow, [string]$Guid) {
 
 # Mikrofon turu: headset (kulaklik / boom / Bluetooth / 3.5 mm), desk (USB masaustu), laptop (dahili dizi / webcam)
 function Get-MrCleanMicType($Dev) {
-    $t = "$($Dev.Name) $($Dev.Desc)"
-    if ($Dev.Bus -match "(?i)BTH" -or $t -match "(?i)hands-free|headset|kulakl|arctis|cloud|blackshark|kraken|virtuoso|\bhs\d{2}|g ?pro|pro x|inzone|maxwell|airpods|stealth|nova|barracuda|astro") { return "headset" }
+    $t = "$($Dev.Name) $($Dev.Desc)".ToLowerInvariant()
+    if ($Dev.Bus -match "(?i)BTH" -or $t -match "(?i)hands-free|headset|kulakl|arctis|cloud|blackshark|kraken|virtuoso|\bhs\d{2}|\bg ?pro|pro x|\bg[3-9]\d{2}s?\b|inzone|maxwell|airpods|stealth|nova|barracuda|astro") { return "headset" }
     if ($t -match "(?i)array|dizi|camera|kamera|webcam|brio|c9\d\d|kiyo|facecam|integrated|dahili") { return "laptop" }
     if ($Dev.Bus -match "(?i)USB" -and $t -notmatch "(?i)realtek") { return "desk" }
     return "headset"
@@ -32285,7 +32286,7 @@ function Get-MrCleanMicChainLines($Pl, $Settings) {
     $type = if ($Pl.MicType -in @("headset", "desk", "laptop")) { $Pl.MicType } else { Get-MrCleanMicType $Pl.Dev }
     $fmt = Get-MrCleanEndpointFormat "Capture" $Pl.Dev.Guid
     $hp = @{ headset = 100; desk = 80; laptop = 120 }[$type]
-    $l = @("# Mikrofon ($type) - $($Pl.Dev.Name) ($($Pl.Dev.Desc)) - $($fmt.Rate) Hz / $($fmt.Channels) kanal" -replace "[^\x20-\x7E]", "")
+    $l = @("# Mikrofon ($type) - $($Pl.Dev.Name) ($($Pl.Dev.Desc)) - $($fmt.Rate) Hz / $($fmt.Channels) kanal" -creplace "[^\x20-\x7E]", "")
     if ($fmt.Channels -eq 2) { $l += "Copy: L=0.5*L+0.5*R R=0.5*L+0.5*R" }      # iki kanal ayni karari versin (EAPO kanal basina ayri ornek acar)
     $l += "Preamp: 0 dB"
     $l += ("Filter: ON HPQ Fc {0} Hz Q 0.5412" -f $hp); $l += ("Filter: ON HPQ Fc {0} Hz Q 1.3066" -f $hp)    # 24 dB/oktav: ugultu + P/B patlamasi
@@ -32469,14 +32470,14 @@ function Get-MrCleanAudioDevices([switch]$NoSpatial) {
             $isDef = [bool](($flow -eq "Render" -and $defR -and $defR -like "*$g*") -or ($flow -eq "Capture" -and $defC -and $defC -like "*$g*"))
             $isComm = [bool]($flow -eq "Render" -and $defComm -and $defComm -like "*$g*")
             $kind = "Speaker"
-            $txt = "$name $desc"
+            $txt = "$name $desc".ToLowerInvariant()     # §226: Turkce kulturde (?i) "INZONE" / "VIRTUAL" yakalamiyor
             if ($flow -eq "Capture") { $kind = "Mic" }
             elseif ($txt -match "(?i)sonar|virtual|voicemeeter|vb-audio|cable (in|out)|broadcast|steam streaming|oculus|nahimic mirroring|wave link") { $kind = "Virtual" }
             elseif ($bus -match "(?i)BTHHFENUM" -or $txt -match "(?i)hands-free|eller serbest|headset earphone") { $kind = "HandsFree" }
             elseif ($ff -eq 8) { $kind = "Digital" }
             elseif ($ff -in @(3, 5)) { $kind = "Headphones" }
             elseif ($txt -match "(?i)\bchat\b|sohbet|communication") { $kind = "Voice" }     # kulaklik sohbet kanali (Arctis / INZONE / Maxwell Game + Chat)
-            elseif ($txt -match "(?i)arctis|cloud ?(ii|iii|alpha|flight|stinger|mix)|blackshark|kraken|barracuda|nari|virtuoso|\bhs\d{2}|void|g ?pro|pro x|astro a\d|inzone|maxwell|airpods|stealth|recon|quantum|h\d{3}|wh-1000|bose|sennheiser|beyerdynamic|hyperx|corsair hs|yeti|quadcast|wave:\d|snowball") { $kind = "Headphones" }   # USB mikrofonlarin kulaklik cikisi da kulaklik
+            elseif ($ff -ne 9 -and $txt -match "(?i)arctis|cloud ?(ii|iii|alpha|flight|stinger|mix)|blackshark|kraken|barracuda|nari|virtuoso|\bhs\d{2}|\bvoid\b|\bg ?pro|pro x|\bg[3-9]\d{2}s?\b|astro a\d|inzone|maxwell|airpods|stealth|recon|quantum|\bh\d{3}\b|wh-1000|bose|sennheiser|beyerdynamic|hyperx|corsair hs|yeti|quadcast|wave:\d|snowball") { $kind = "Headphones" }   # USB mikrofonlarin kulaklik cikisi da kulaklik
             $out += [pscustomobject]@{ Flow = $flow; Guid = $g; FullId = $(if ($flow -eq "Render") { "{0.0.0.00000000}.$g" } else { "{0.0.1.00000000}.$g" })
                 Name = $name; Desc = $desc; FormFactor = $ff; Bus = $bus; State = $st; HasFx = [bool]$fx; Eapo = $eapo
                 Vendor = (@($vendor | Select-Object -Unique) -join ", "); Combined = [bool]($null -ne $pr.($C.Combined)); Default = $isDef; Comm = $isComm; Kind = $kind; Spatial = "" }
@@ -32515,23 +32516,39 @@ function Get-MrCleanAutoEqIndex([switch]$Offline) {
 
 # Aygit adindan AutoEq modeli: tum anlamli kelimeler eslesmeli. Kaynak onceligi oratory1990 > crinacle > 5128 > Rtings;
 # Bluetooth aygitta Bluetooth olcumu, kablolu / 2.4 GHz te "(wired)" tercih edilir. Tek kelimelik adlar (orn. "Yeti") eslenmez.
+# §226: tek haneli model numarasi da kelimedir (eskiden "Arctis 7" -> Nova Pro oluyordu); addaki fazla kelime kaynaktan agir basar;
+# tam eslesme yoksa model kodu (g933, wh-1000xm4) aranir; marka adi yazmiyorsa ve adaylar farkli markalardansa eslenmez.
 function Find-MrCleanAutoEqMatch([string]$Text, [bool]$Bluetooth, $Index) {
-    $t = ($Text.ToLowerInvariant() -replace "\([^)]*\)", " ") -replace "(?i)\b(headphones?|headset|earphones?|speakers?|hoparl\w*|kulakl\w*|game|chat|stereo|hands-free|audio|usb|gaming|digital|output|device|high definition|realtek|nvidia|amd|intel)\b", " " -replace "(?i)2\.4\s*ghz|2\.4g", " " -replace "[^\w\s\-+]", " "
-    $tok = @($t.ToLowerInvariant() -split "\s+" | Where-Object { $_.Length -ge 2 } | Select-Object -Unique)
-    if ($tok.Count -lt 2) { return $null }
-    $best = $null; $bs = -999
-    foreach ($e in $Index) {
-        $n = $e.Name.ToLowerInvariant(); $ok = $true
-        foreach ($w in $tok) { if ($n -notmatch ("(^|[^a-z0-9])" + [regex]::Escape($w) + "([^a-z0-9]|$)")) { $ok = $false; break } }
-        if (-not $ok) { continue }
-        $sc = 100 - 3 * ([Math]::Max(0, [regex]::Matches($n, "[a-z0-9]+").Count - $tok.Count))
-        if ($e.Src -match "^oratory1990") { $sc += 30 } elseif ($e.Src -match "^crinacle") { $sc += 20 } elseif ($e.Src -match "5128") { $sc += 12 } elseif ($e.Src -match "^Rtings") { $sc += 8 }
-        if ($Bluetooth) { if ($n -match "bluetooth") { $sc += 15 }; if ($n -match "anc off") { $sc += 3 } }
-        else { if ($n -match "bluetooth") { $sc -= 40 }; if ($n -match "wired") { $sc += 10 } }
-        if ($n -match "anc on") { $sc -= 5 }
-        if ($sc -gt $bs) { $bs = $sc; $best = $e }
+    $t = ($Text.ToLowerInvariant() -replace "^\s*\d+\s*-\s+", "" -replace "\([^)]*\)", " ") -replace "\b(headphones?|headset|earphones?|speakers?|hoparl\w*|kulakl\w*|game|chat|stereo|hands-free|audio|usb|gaming|digital|output|device|receiver|dongle|high definition|realtek|nvidia|amd|intel)\b", " " -replace "2\.4\s*ghz|2\.4g|\b[257]\.1\b", " " -replace "[^\w\s\-+]", " "
+    $tok = @($t -split "\s+" | Where-Object { $_.Length -ge 2 -or $_ -match "^[a-z0-9]$" } | Select-Object -Unique)
+    if ($tok.Count -eq 0) { return $null }
+    $sets = @()
+    if ($tok.Count -ge 2 -and @($tok | Where-Object { $_ -match "[a-z]{3}" }).Count) { $sets += ,$tok }
+    foreach ($c in @($tok | Where-Object { $_.Length -ge 4 -and $_ -match "[a-z]" -and $_ -match "\d" })) { $sets += ,@($c) }
+    foreach ($set in $sets) {
+        $best = $null; $bs = -999; $brands = @{}; $named = $false
+        foreach ($e in $Index) {
+            $n = $e.Name.ToLowerInvariant(); $ok = $true
+            foreach ($w in $set) { if (-not $n.Contains($w)) { $ok = $false; break } }
+            if (-not $ok) { continue }
+            foreach ($w in $set) { if ($n -notmatch ("(^|[^a-z0-9+])" + [regex]::Escape($w) + "([^a-z0-9+]|$)")) { $ok = $false; break } }
+            if (-not $ok) { continue }
+            $br = ($n -split "\s+")[0]; $isBr = $tok -contains $br
+            if ($isBr -and -not $named) { $named = $true; $best = $null; $bs = -999 }     # adinda markasi gecen adaylar oncelikli
+            if ($named -and -not $isBr) { continue }
+            $brands[$br] = 1
+            $main = $n -replace "\([^)]*\)?", " "; $all = [regex]::Matches($n, "[a-z0-9+]+").Count; $mc = [regex]::Matches($main, "[a-z0-9+]+").Count
+            $soft = [regex]::Matches($main, "\b(20\d{2}|edition|wireless|rgb)\b").Count - @($set | Where-Object { $_ -match "^(20\d{2}|edition|wireless|rgb)$" }).Count     # surum / yil sozcukleri modeli degistirmez
+            $sc = 100 - 20 * [Math]::Max(0, $mc - $set.Count - $soft) - 5 * $soft - 4 * ($all - $mc)
+            if ($e.Src -match "^oratory1990") { $sc += 30 } elseif ($e.Src -match "^crinacle") { $sc += 20 } elseif ($e.Src -match "5128") { $sc += 12 } elseif ($e.Src -match "^Rtings") { $sc += 8 }
+            if ($Bluetooth) { if ($n -match "bluetooth") { $sc += 15 }; if ($n -match "anc off") { $sc += 3 } }
+            else { if ($n -match "bluetooth") { $sc -= 40 }; if ($n -match "wired") { $sc += 10 } }
+            if ($n -match "anc on") { $sc -= 5 }
+            if ($sc -gt $bs) { $bs = $sc; $best = $e }
+        }
+        if ($best -and ($named -or $brands.Count -eq 1)) { return $best }
     }
-    return $best
+    return $null
 }
 
 function Get-MrCleanAutoEqFilters([string]$Rel, [switch]$Offline) {
@@ -32912,7 +32929,7 @@ function Test-MrCleanGhubPresent {
 # Aygit icin varsayilan plan (kullanici tercihi yoksa)
 function Get-MrCleanAudioDevicePlan($Dev, $Index, [switch]$Offline) {
     $pref = Get-MrCleanAudioDevicePref $Dev.Guid
-    $kind = $Dev.Kind; $model = ""; $rel = ""; $en = $true
+    $kind = $Dev.Kind; $model = ""; $rel = ""; $en = $true; $dn = "$($Dev.Name) $($Dev.Desc)".ToLowerInvariant()
     if ($pref) { $en = $pref.Enabled; if ($pref.Kind) { $kind = $pref.Kind }; $model = $pref.Model; $rel = $pref.Rel }
     else {
         if ($kind -in @("Virtual", "HandsFree", "Digital")) { $en = $false }
@@ -32922,12 +32939,12 @@ function Get-MrCleanAudioDevicePlan($Dev, $Index, [switch]$Offline) {
         # (Yeti / QuadCast / Wave / Snowball) sadece varsayilan cikissa. Kullanicinin onceki secimi ($pref) her zaman korunur.
         if ($Dev.State -ne 1) { $en = $false }
         if ($kind -eq "Mic" -and -not $Dev.Default) { $en = $false }
-        if ($kind -eq "Headphones" -and "$($Dev.Name) $($Dev.Desc)" -match "(?i)yeti|quadcast|wave|snowball" -and -not $Dev.Default) { $en = $false }
+        if ($kind -eq "Headphones" -and $dn -match "(?i)yeti|quadcast|wave|snowball" -and -not $Dev.Default) { $en = $false }
         # Mikrofonun kendi isleme yazilimi KURULUYSA (Yeti / Blue -> G HUB Blue VO!CE) cift islem olmasin diye atlanir;
         # yazilim yoksa (kullanici G HUB i kaldirdiysa) MrClean temiz mikrofon EQ sunu uygular. Sanal mikrofonlar (Broadcast / Wave Link) hic ayarlanmaz.
-        if ($kind -eq "Mic" -and "$($Dev.Name) $($Dev.Desc)" -match "(?i)broadcast|wave link|voicemeeter|virtual") { $en = $false }
-        if ($kind -eq "Mic" -and "$($Dev.Name) $($Dev.Desc)" -match "(?i)yeti|blue" -and (Test-MrCleanGhubPresent)) { $en = $false }
-        if ($kind -in @("Headphones", "Speaker", "Voice") -and $Index) {
+        if ($kind -eq "Mic" -and $dn -match "(?i)broadcast|wave link|voicemeeter|virtual") { $en = $false }
+        if ($kind -eq "Mic" -and $dn -match "(?i)yeti|blue" -and (Test-MrCleanGhubPresent)) { $en = $false }
+        if ($kind -in @("Headphones", "Speaker", "Voice") -and $Dev.FormFactor -ne 9 -and $Index) {     # 9 = monitor / TV: kulaklik modeli aranmaz
             $m = Find-MrCleanAutoEqMatch $Dev.Desc ($Dev.Bus -match "(?i)BTH") $Index
             if (-not $m) { $m = Find-MrCleanAutoEqMatch $Dev.Name ($Dev.Bus -match "(?i)BTH") $Index }
             if ($m) { if ($kind -ne "Voice") { $kind = "Headphones" }; $model = "$($m.Name) ($($m.Src))"; $rel = $m.Rel }
@@ -32981,7 +32998,7 @@ function Write-MrCleanAudioConfig($Plans, $Settings, [bool]$HasClip) {
             Write-MrCleanAudioLog ("{0}: mikrofon ({1}), gurultu bastirma {2}{3}" -f $pl.Dev.Name, $mc.Type, $mc.Engine, $(if ($mc.Note) { " - " + $mc.Note } else { "" }))
             continue
         }
-        $dl = @("# $($pl.Dev.Name) ($($pl.Dev.Desc)) - $($pl.Kind)$(if ($pl.Model) { ' - ' + $pl.Model })" -replace "[^\x20-\x7E]", "")
+        $dl = @("# $($pl.Dev.Name) ($($pl.Dev.Desc)) - $($pl.Kind)$(if ($pl.Model) { ' - ' + $pl.Model })" -creplace "[^\x20-\x7E]", "")
         $aeq = @(); if ($pl.Kind -in @("Headphones", "Voice") -and $pl.Rel) { $aeq = @(Get-MrCleanAutoEqFilters $pl.Rel) }
         $peak = 0.0
         switch ($pl.Kind) {
@@ -33111,6 +33128,11 @@ if ($games.Count) { try {
 while ($true) {
     $e = Wait-Event -Timeout 2
     Sync-Gates
+    # Kapanis olayi kacarsa Oyun modunda takili kalmasin: kayitli oyun surecleri hala calisiyor mu (yalniz oyun acikken bakilir)
+    if ($run.Count) {
+        foreach ($k in @($run.Keys)) { $q = Get-Process -Id $k; if (-not $q -or $games -notcontains ("$($q.ProcessName).exe").ToLowerInvariant()) { $run.Remove($k) } }
+        if (-not $run.Count) { Set-Mode (Get-Def) }
+    }
     if (-not $e) { continue }
     $ne = $e.SourceEventArgs.NewEvent; $src = $e.SourceIdentifier
     $id = if ($null -ne $ne.TargetInstance) { [int]$ne.TargetInstance.ProcessId } else { [int]$ne.ProcessID }
@@ -33516,9 +33538,9 @@ $($global:SubTheme)
         $t = $d.FindName("t"); $l = $d.FindName("l"); $b = $d.FindName("b"); $o = $d.FindName("o"); $g = $d.FindName("g")
         $t.Text = "$($row.Plan.Dev.Desc)" -replace "(?i)\b(high definition audio|realtek|nvidia|usb audio)\b", ""
         $search = {
-            $idx = @(Get-MrCleanAutoEqIndex); $words = @("$($t.Text)".Trim() -split "\s+" | Where-Object { $_.Length -ge 2 })
+            $idx = @(Get-MrCleanAutoEqIndex); $words = @((Normalize-SearchText "$($t.Text)").Trim() -split "\s+" | Where-Object { $_.Length -ge 2 })   # §225: -match Turkce kulturde I / i eslemiyor
             $l.Items.Clear(); if ($words.Count -eq 0) { return }
-            foreach ($h in @($idx | Where-Object { $n = $_.Name; -not ($words | Where-Object { $n -notmatch [regex]::Escape($_) }) } | Select-Object -First 80)) {
+            foreach ($h in @($idx | Where-Object { $n = Normalize-SearchText $_.Name; -not ($words | Where-Object { -not $n.Contains($_) }) } | Select-Object -First 80)) {
                 $it = New-Object System.Windows.Controls.ListBoxItem; $it.Content = "$($h.Name)   —   $($h.Src)"; $it.Tag = $h; [void]$l.Items.Add($it)
             }
         }
@@ -33543,7 +33565,7 @@ $($global:SubTheme)
         if ($pl.Dev.Kind -eq "Virtual") { $notes += "sanal aygıt — ayarı bağlı olduğu fiziksel kulaklığa yapın" }
         if ($pl.Dev.Kind -eq "HandsFree") { $notes += "Bluetooth görüşme (Hands-Free) kanalı — müzik / oyun kanalı ayrıca listelenir" }
         if ($pl.Kind -eq "Mic") { $mf = Get-MrCleanEndpointFormat "Capture" $dv.Guid; if ($mf.Rate -gt 0) { $notes += "$($mf.Rate) Hz / $($mf.Channels) kanal$(if ($mf.Rate -ne 48000) { ' (RNNoise 48 kHz ister: Güçlü motor ya da 48000 Hz)' })" } }
-        if ($pl.Kind -eq "Mic" -and "$($dv.Name) $($dv.Desc)" -match "(?i)yeti|blue") { $notes += $(if (Test-MrCleanGhubPresent) { "G HUB kurulu: Blue VO!CE ya da MrClean — birini seçin (çift işlem olmasın)" } else { "G HUB yok: MrClean temiz mikrofon ayarı + Discord Krisp yeterli" }) }
+        if ($pl.Kind -eq "Mic" -and "$($dv.Name) $($dv.Desc)".ToLowerInvariant() -match "yeti|blue") { $notes += $(if (Test-MrCleanGhubPresent) { "G HUB kurulu: Blue VO!CE ya da MrClean — birini seçin (çift işlem olmasın)" } else { "G HUB yok: MrClean temiz mikrofon ayarı + Discord Krisp yeterli" }) }
         $row.Info.Text = (@($m) + @($notes) | Where-Object { $_ }) -join "  ·  "
         $row.ModelBtn.Visibility = $(if ($pl.Kind -in @("Headphones", "Voice")) { "Visible" } else { "Collapsed" })
     }
@@ -33574,10 +33596,21 @@ $($global:SubTheme)
             # ("her seyi isaretlemis"). Olay sadece kullanici turu DEGISTIRINCE (onceki secim varken) isler.
             $cb.Add_SelectionChanged({ param($s, $e) if ($e.RemovedItems.Count -eq 0) { return }; $r = $s.Tag; $k = "$($s.SelectedItem.Tag)"; if ($k -eq "Skip") { $r.Chk.IsChecked = $false } elseif ($k -like "Mic:*") { $r.Plan.Kind = "Mic"; $r.Plan.MicType = $k.Substring(4); $r.Chk.IsChecked = $true } else { $r.Plan.Kind = $k; $r.Chk.IsChecked = $true }; & $script:AsRenderRow $r })
             $mb.Add_Click({ param($s, $e) & $pickModel $s.Tag })
-            $chk.Add_Click({ param($s, $e) & $script:AsRenderRow $s.Tag })
+            $chk.Add_Click({ param($s, $e) $r = $s.Tag
+                # §226: tur "Ayarlama" iken isaretlenirse kurulum aygiti sessizce atliyordu -> uygun tur secilir
+                if ($s.IsChecked -and "$($r.Kind.SelectedItem.Tag)" -eq "Skip") {
+                    $tg = if ($r.Plan.Dev.Flow -eq "Capture") { "Mic:$(if ($r.Plan.MicType) { $r.Plan.MicType } else { 'headset' })" } elseif ($r.Plan.Kind -in @("Headphones", "Speaker", "Voice")) { $r.Plan.Kind } elseif ($r.Plan.Dev.Kind -eq "HandsFree") { "Headphones" } else { "Speaker" }
+                    foreach ($ci2 in @($r.Kind.Items)) { if ("$($ci2.Tag)" -eq $tg) { $r.Kind.SelectedItem = $ci2; break } }
+                }
+                & $script:AsRenderRow $r })
             & $script:AsRenderRow $row
             $script:AsRows.Add($row); [void]$spAsDevices.Children.Add($gr)
         }
+        & $script:AsUpdateStatus $devs $idx.Count
+    }
+
+    $script:AsUpdateStatus = {
+        param($devs, $modelCount)
         $inst = Get-MrCleanEapoInstallDir
         $clip = if ($inst) { Test-Path (Join-Path $inst "VSTPlugins\ClipOnly2.dll") } else { $false }
         $task = $null; try { $task = Get-ScheduledTask -TaskName $global:MrCleanEapoConst.TaskName -ErrorAction SilentlyContinue } catch {}
@@ -33586,7 +33619,7 @@ $($global:SubTheme)
             ("Equalizer APO : {0}" -f $(if ($inst) { "kurulu ($inst)" } else { "kurulu değil — '⚡ Otomatik Kur' indirip kurar (SourceForge, 12 MB, SHA-256 doğrulamalı)" })),
             ("Ses yükseltici: {0}" -f $(if ($clip) { "ClipOnly2 hazır" } else { "yok (gerekirse kurulumda ~100 KB indirilir)" })),
             ("Oyun modu     : {0}" -f $(if ($task) { "görev kurulu ($($task.State))" } else { "kurulu değil" })),
-            ("AutoEq        : {0} model listesi" -f $idx.Count),
+            ("AutoEq        : {0} model listesi" -f $modelCount),
             ("Mikrofon      : {0}" -f $(if ($st2 = Get-MrCleanAudioSettings) { if ($st2.MicFloor) { "oda $($st2.MicFloor) dBFS -> bastirma $($st2.MicAtten) dB (Mikrofon Testi ile olculdu)" } else { "bastirma $($st2.MicAtten) dB (varsayilan; '🎙 Mikrofon Testi' ile odaniza gore ayarlayin)" } })),
             $(if ($inst -and ((Test-Path (Join-Path $inst "Peace.exe")) -or (Test-Path (Join-Path (Get-MrCleanEapoConfigDir) "peace.txt")))) { "⚠ Peace kurulu: Peace'te bir ayar seçmek config.txt'yi yeniden yazar ve MrClean ayarını devre dışı bırakır. Birini kullanın; ince ayar için '✏ İnce Ayar' yeterli." }),
             $(if ($sp2.Count) { "⚠ Uzamsal ses açık: " + (($sp2 | ForEach-Object { "$($_.Name) → $($_.Spatial)" }) -join "; ") + " — açıkken MrClean bu aygıtta kendini devre dışı bırakır (çift işlem olmasın). MrClean ayarını duymak için '🔈 Uzamsal Ses Ayarı' ile 'Kapalı' yapın." })
@@ -33651,22 +33684,24 @@ $($global:SubTheme)
             } catch { [void]$sync.Log.Add("HATA: $($_.Exception.Message)") }
             $sync.Done = $true
         }).AddArgument($sync).AddArgument($Action).AddArgument($Plans).AddArgument($Settings).AddArgument($RemoveEapo)
-        $script:AsPS = $ps; $script:AsSync = $sync; $script:AsShown = 0
+        $script:AsPS = $ps; $script:AsSync = $sync; $script:AsShown = 0; $script:AsAction = $Action
         [void]$ps.BeginInvoke()
-        $btnAsSetup.IsEnabled = $false; $btnAsRemove.IsEnabled = $false
+        $btnAsSetup.IsEnabled = $false; $btnAsRemove.IsEnabled = $false; $btnAsMicTest.IsEnabled = $false
         $script:AsTimer = New-Object System.Windows.Threading.DispatcherTimer; $script:AsTimer.Interval = [TimeSpan]::FromMilliseconds(250)
         $script:AsTimer.Add_Tick({
             $sy = $script:AsSync
             while ($script:AsShown -lt $sy.Log.Count) { & $log $sy.Log[$script:AsShown]; try { WpfLog "[Ses] $($sy.Log[$script:AsShown])" } catch {}; $script:AsShown++ }
             if ($sy.Done) {
-                $script:AsTimer.Stop(); $btnAsSetup.IsEnabled = $true; $btnAsRemove.IsEnabled = $true
+                $script:AsTimer.Stop(); $btnAsSetup.IsEnabled = $true; $btnAsRemove.IsEnabled = $true; $btnAsMicTest.IsEnabled = $true
                 try { $script:AsPS.Dispose() } catch {}
                 & $log $(if ($sy.Ok) { "— Bitti." } else { "— Tamamlanamadı (yukarıdaki iletiye bakın)." })
-                & $script:AsLoadDevices
+                # §226: mikrofon testi ve basarisiz kurulum listeyi yeniden kurmaz (isaret / tur / model secimleri siliniyordu)
+                if ($sy.Ok -and $script:AsAction -ne "mictest") { & $script:AsLoadDevices }
                 if ($sy.Result) {
                     $m = $sy.Result; $script:AsMicSelected = $false
                     $k = $global:MrCleanEapoConst.SettingsKey; if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }
                     Set-ItemProperty -Path $k -Name "MicAtten" -Value ([int]$m.Atten) -Type DWord -Force; Set-ItemProperty -Path $k -Name "MicFloor" -Value "$($m.Floor)" -Type String -Force
+                    & $script:AsUpdateStatus @($script:AsRows | ForEach-Object { $_.Plan.Dev }) @(Get-MrCleanAutoEqIndex -Offline).Count
                     # 10. tur: mikrofon MrClean e zaten kuruluysa yeni bastirma gucu ANINDA uygulanir (sadece o mikrofonun dosyasi yeniden yazilir;
                     # EAPO dosya degisikligini kendisi yukler, ses servisi yeniden baslatilmaz). Kurulu degilse Otomatik Kur test sonucunu kullanir.
                     $applied = "Ayarın mikrofona işlemesi için '⚡ Otomatik Kur / Güncelle'ye basın (test sonucu kullanılacak)."
@@ -33719,7 +33754,7 @@ $($global:SubTheme)
         $kindTr = @{ Headphones = "kulaklık"; Speaker = "hoparlör / soundbar"; Voice = "sesli sohbet kanalı"; Mic = "mikrofon" }
         $devTxt = @($sel | ForEach-Object { "    – $($_.Dev.Name) ($($_.Dev.Desc)) → $($kindTr["$($_.Kind)"])" }) -join "`n"
         $msg = "📥 İNDİRİLECEK$(if ($dl.Count) { " ($($dl.Count))" }):`n" + $(if ($dl.Count) { (@($dl | ForEach-Object { "    • $_" }) -join "`n") } else { "    yok — gereken her şey zaten kurulu" }) + "`n" +
-               $(if ($dl.Count) { "    (resmi kaynaklardan, SHA-256 doğrulamalı)`n" } else { "" }) +
+               $(if ($dl.Count) { "    (resmi kaynaklardan; Airwindows dışındakiler SHA-256 doğrulamalı)`n" } else { "" }) +
                $(if ($got.Count) { "`n✔ ZATEN KURULU (tekrar indirilmez):`n    " + ($got -join ", ") + "`n" } else { "" }) +
                "`n⚙ YAPILACAK:`n    • Ayarlanacak aygıtlar ($($sel.Count)):`n$devTxt`n" +
                $(if ($chkAsAuto.IsChecked) { "    • Oyun açılınca kulaklık otomatik 'Oyun' moduna geçer`n" } else { "" }) +
